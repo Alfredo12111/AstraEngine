@@ -67,7 +67,34 @@ internal static partial class Program
             await Wait(() => window.LoadedPlate && window.Camera.SelectedIndex == 6, "Grid camera selection");
             window.Camera.SelectedIndex = 0;
             Click(window.Customize);
-            await Wait(() => window.Strip.Children.Count >= 3 && window.Strip.IsVisible, "Shortcut tiles");
+            // Windows can clamp a hidden window to the runner's small virtual display.
+            // Exercise both actual layout branches on a known-size preview area
+            // independent of the host monitor, then restore the responsive sizing.
+            var bed = window.PreviewBed;
+            async Task ExerciseStrip(int width, int height, bool expected)
+            {
+                bed.Width = width;
+                bed.Height = height;
+                window.UpdateLayout();
+                await Dispatcher.Yield(DispatcherPriority.ApplicationIdle);
+                Say($"Preview {bed.ActualWidth} x {bed.ActualHeight}, strip {window.Strip.Visibility}, {window.Strip.Children.Count} tiles");
+                Require(window.Strip.IsVisible == expected, "Incorrect shortcut visibility");
+                if (expected)
+                {
+                    Require(window.Strip.Children.Count == 4, "Expected four camera shortcuts");
+                    var shortcut = (Button)window.Strip.Children[1];
+                    Click(shortcut);
+                    await Wait(() => window.LoadedPlate && (string)window.Camera.SelectedValue == (string)shortcut.Tag,
+                        "Shortcut camera selection");
+                    window.Camera.SelectedIndex = 0;
+                    await Wait(() => window.LoadedPlate, "Restore opening plate");
+                }
+            }
+            await ExerciseStrip(640, 372, false);
+            await ExerciseStrip(640, 600, true);
+            bed.ClearValue(FrameworkElement.WidthProperty);
+            bed.ClearValue(FrameworkElement.HeightProperty);
+            window.UpdateLayout();
             await Snapshot("weather");
             Click(window.WallpaperNav); await Snapshot("wallpaper");
             Click(window.ExportNav); await Snapshot("export");
