@@ -230,7 +230,7 @@ int terminal(Options o){
     if(o.colors==Colors::Auto)o.colors=live?tty.detect():Colors::Mono;
     if(o.aspect==0)o.aspect=live?tty.aspect():1.9f;
     o.settings.ascii.uniformInk=o.colors==Colors::Mono;
-    Atlas font;font.build(o.font(),o.glyphW,o.glyphH,o.ramp);
+    Atlas font;o.makeAtlas(font);
     shellipc::event("stage","Preparing geometry");
     auto world=std::make_unique<Scene>(buildScene(o));
     auto active=std::make_unique<Session>(*world,o);Navigation nav(*world,o);
@@ -340,7 +340,7 @@ int terminal(Options o){
                 auto other=std::make_unique<Scene>(buildScene(candidate));
                 if(resume&&resume->state)resume->state->restore(*other);
                 auto camera=resume?resume->camera:Navigation(*other,candidate);
-                Atlas atlas;atlas.build(candidate.font(),candidate.glyphW,candidate.glyphH,candidate.ramp);
+                Atlas atlas;candidate.makeAtlas(atlas);
                 // There can only be one active Vulkan dispatch table.
                 active.reset();
                 auto pipeline=std::make_unique<Session>(*other,candidate);
@@ -358,7 +358,7 @@ int terminal(Options o){
         if(w!=w0||h!=h0){dirty=true;w0=w;h0=h;session.cut=true;tty.invalidate();}
         nav.update(scene,o,std::min(delta,.25));
         if(!o.paused||dirty||o.frames){
-            auto request=consoleLight(governor.effective(o.settings,o.minSamples),scene.climate.enabled);
+            auto request=consoleLight(governor.effective(o.settings,o.minSamples,scene.usesOptics()),scene.climate.enabled);
             auto& pipeline=*session.renderer;
             // One frame of overlap during motion. Input cuts, captures, pause
             // and missed deadlines consume the latest view without stale output.

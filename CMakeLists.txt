@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.24)
-project(AstraEngine VERSION 2.0.0 LANGUAGES C CXX)
+project(AstraEngine VERSION 2.1.0 LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -40,6 +40,15 @@ add_library(astra STATIC
   scenes/rt64/monument.cpp
   scenes/rt64/forest.cpp
   scenes/rt64/land.cpp
+  engine/environment/hydrology.cpp
+  engine/geometry/geology.cpp
+  engine/geometry/mineral.cpp
+  scenes/crystal-cavern/basin.cpp
+  scenes/crystal-cavern/minerals.cpp
+  scenes/crystal-cavern/passages.cpp
+  scenes/crystal-cavern/reef.cpp
+  scenes/crystal-cavern/water.cpp
+  scenes/crystal-cavern/cameras.cpp
   engine/core/performance.cpp engine/animation/clearance.cpp engine/scene/world.cpp engine/scene/project.cpp engine/geometry/builder.cpp scenes/studio.cpp
   engine/ascii/grid.cpp engine/ascii/mapper.cpp engine/render/cpu/bvh.cpp engine/assets/import.cpp
   engine/render/cpu/cpu.cpp engine/render/lighting.cpp engine/platform/output.cpp engine/platform/pacer.cpp engine/platform/ffmpeg.cpp apps/export.cpp apps/archive.cpp apps/preview.cpp apps/studio_link.cpp apps/library.cpp apps/config.cpp apps/app.cpp apps/terminal/terminal.cpp
@@ -109,8 +118,12 @@ if(BUILD_TESTING)
   if(Python3_Interpreter_FOUND)
     add_test(NAME output COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/exports.py" "$<TARGET_FILE:ascii-render>" cpu)
     add_test(NAME cli COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/cli.py" "$<TARGET_FILE:ascii-render>")
-    # Sanitized CLI jobs rebuild each project in a fresh process for every preset.
     set_tests_properties(output cli PROPERTIES TIMEOUT 420)
+    if(ASTRA_SANITIZERS)
+      # Every preset compiles the full scene and builds its BVH from scratch.
+      # Instrumented builds can spend over a minute in just one such process.
+      set_tests_properties(cli PROPERTIES TIMEOUT 1200 ENVIRONMENT "ASTRA_TEST_SANITIZED=1")
+    endif()
     if(UNIX)
       add_test(NAME posix COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/posix.py" "$<TARGET_FILE:ascii-render>")
       set_tests_properties(posix PROPERTIES TIMEOUT 60)
@@ -124,6 +137,11 @@ if(BUILD_TESTING)
   target_link_libraries(astra-scene-tests PRIVATE astra)
   astra_checks(astra-scene-tests)
   add_test(NAME meridian COMMAND astra-scene-tests)
+  add_executable(astra-cavern-tests tests/cavern.cpp)
+  target_link_libraries(astra-cavern-tests PRIVATE astra)
+  astra_checks(astra-cavern-tests)
+  add_test(NAME cavern COMMAND astra-cavern-tests)
+  set_tests_properties(cavern PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}" TIMEOUT 360)
   add_executable(astra-rt64-tests tests/observatory.cpp)
   target_link_libraries(astra-rt64-tests PRIVATE astra)
   astra_checks(astra-rt64-tests)

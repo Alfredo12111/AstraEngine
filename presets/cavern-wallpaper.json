@@ -1,0 +1,16 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "crystal-cavern",
+  "preset": "wallpaper",
+  "render": {
+    "quality": "wallpaper",
+    "quiet": true,
+    "wallpaperMode": true,
+    "adaptive": true,
+    "fps": 24,
+    "targetMs": 17,
+    "tour": true,
+    "loop": false
+  }
+}

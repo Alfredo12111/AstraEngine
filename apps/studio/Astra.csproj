@@ -6,7 +6,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>Astra</AssemblyName>
     <RootNamespace>Astra</RootNamespace>
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <Product>Astra</Product>
     <Description>Interactive ASCII scene library</Description>
     <ApplicationManifest>desktop.manifest</ApplicationManifest>

@@ -25,7 +25,8 @@ internal sealed record RenderPlan(Mode Mode, string Id, string Name, string[] Ar
         bool movie = export?.Video == true;
         string quality = desktop ? profile.WallpaperQuality : profile.Quality == "inherit" ? prefs.Quality : profile.Quality;
         string density = desktop ? profile.WallpaperDensity : profile.Density == "inherit" ? prefs.Density : profile.Density;
-        bool fine = export == null && quality == "original" && scene.BuiltIn && scene.Data.Base == "rt64";
+        bool fine = export == null && quality == "original" && scene.BuiltIn &&
+            (scene.Data.Base == "rt64" || scene.Data.Hydrology != null);
         var still = new ExportPlan
         {
             Path = outputPath,
@@ -42,7 +43,7 @@ internal sealed record RenderPlan(Mode Mode, string Id, string Name, string[] Ar
             args.Remove("--no-tour");
             if (!profile.WallpaperTour) args.Add("--no-tour");
         }
-        if (fine) args.AddRange(["--spp", "4"]);
+        if (fine && scene.Data.Base == "rt64") args.AddRange(["--spp", "4"]);
         if (movie && export!.Loop) args.AddRange(["--loop", "--duration", export.Duration.ToString(CultureInfo.InvariantCulture)]);
         if (export?.Extension == ".txt") args.AddRange(["--color", "mono"]);
         return render with { Mode = Mode.Preview, Arguments = [.. args] };
@@ -79,8 +80,12 @@ internal sealed record RenderPlan(Mode Mode, string Id, string Name, string[] Ar
                 if (p.ShowHelp) Flag("hud");
                 if (quality == "original")
                 {
-                    quality = scene.BuiltIn && d.Base == "rt64" ? "fine" : "quality";
-                    if (quality == "fine") { spp = 4; Arg("target-ms", Math.Min(27, 850.0 / fps)); }
+                    quality = scene.BuiltIn && (d.Base == "rt64" || d.Hydrology != null) ? "fine" : "quality";
+                    if (quality == "fine")
+                    {
+                        if (d.Base == "rt64") spp = 4;
+                        Arg("target-ms", Math.Min(27, 850.0 / fps));
+                    }
                 }
                 break;
             case Mode.Wallpaper:
@@ -100,7 +105,7 @@ internal sealed record RenderPlan(Mode Mode, string Id, string Name, string[] Ar
                 quality = p.TerminalQuality;
                 if (quality == "original")
                 {
-                    quality = scene.BuiltIn && d.Base == "rt64" ? "wallpaper" : "compact";
+                    quality = scene.BuiltIn && d.Base == "rt64" ? "wallpaper" : d.Hydrology != null ? "quality" : "compact";
                     if (quality == "wallpaper")
                     {
                         if (s.Contrast == d.Contrast) Arg("contrast", 1.9);
@@ -164,6 +169,23 @@ internal sealed record RenderPlan(Mode Mode, string Id, string Name, string[] Ar
         if (s.Stars != d.Stars) Arg("stars", s.Stars);
         if (s.Detail != d.Detail) Arg("detail", s.Detail);
         if (s.Forest != d.Forest) Arg("forest", s.Forest);
+        if (s.Palette != "original") Arg("palette", s.Palette);
+        if (s.Hydrology is { } water && d.Hydrology is { } defaults)
+        {
+            if (water.Sparkle != defaults.Sparkle) Arg("sparkle", water.Sparkle);
+            if (water.Transparency != defaults.Transparency) Arg("transparency", water.Transparency);
+            if (water.Flow != defaults.Flow) Arg("flow", water.Flow);
+            if (water.Ripples != defaults.Ripples) Arg("ripples", water.Ripples);
+            if (water.Falls != defaults.Falls) Arg("falls", water.Falls);
+            if (water.Caustics != defaults.Caustics) Arg("caustics", water.Caustics);
+            if (water.Mist != defaults.Mist) Arg("mist", water.Mist);
+            if (water.Visibility != defaults.Visibility) Arg("water-visibility", water.Visibility);
+            if (water.Particles != defaults.Particles) Arg("particles", water.Particles);
+            if (water.Biology != defaults.Biology) Arg("biology", water.Biology);
+            if (water.Steps != defaults.Steps) Arg("mist-steps", water.Steps);
+            if (water.Interfaces != defaults.Interfaces) Arg("interfaces", water.Interfaces);
+            if (water.Reflect != defaults.Reflect) Flag(water.Reflect ? "reflections" : "no-reflections");
+        }
         if (s.Weather is { } wtr && d.Weather is { } original)
         {
             if (wtr.Fog != original.Fog) Arg("fog", wtr.Fog);

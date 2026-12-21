@@ -25,25 +25,38 @@ internal static partial class Program
         int marker = Array.IndexOf(args, "--child-owner");
         if (marker >= 0)
         {
-            var live = await Play(Hidden(orbit));
-            File.WriteAllText(args[marker + 1], live.Pid.ToString());
+            var target = new[] { orbit, winter, cavern }.Single(x => x.Id == args[marker + 2]);
+            var live = await Play(Hidden(target));
+            var markerFile = args[marker + 1];
+            File.WriteAllText(markerFile + ".partial", live.Pid.ToString());
+            File.Move(markerFile + ".partial", markerFile);
             await Task.Delay(45000);
             return;
         }
         if (args.Contains("--orphan"))
         {
-            var file = Path.Combine(store.Paths.Home, "owner.txt");
-            var launcher = new ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true };
-            foreach (string p in new[] { Assembly.GetExecutingAssembly().Location, root, scratch, "--child-owner", file })
-                launcher.ArgumentList.Add(p);
-            using var owner = Process.Start(launcher)!;
-            await Wait(() => File.Exists(file) && new FileInfo(file).Length > 0, "Test owner", 30);
-            int pid = int.Parse(File.ReadAllText(file));
-            Require(Alive(pid), "Helper did not own a running scene");
-            owner.Kill(false);
-            await owner.WaitForExitAsync();
-            await Wait(() => !Alive(pid), "Orphaned child", 8);
-            Say("Windows closed the active renderer after unexpected owner exit");
+            foreach (var target in new[] { orbit, winter, cavern })
+            {
+                var file = Path.Combine(store.Paths.Home, "owner-" + target.Id + ".txt");
+                var launcher = new ProcessStartInfo("dotnet") { UseShellExecute = false, CreateNoWindow = true };
+                foreach (string p in new[] { Assembly.GetExecutingAssembly().Location, root, scratch, "--child-owner", file, target.Id })
+                    launcher.ArgumentList.Add(p);
+                using var owner = Process.Start(launcher)!;
+                int pid = 0;
+                try
+                {
+                    await Wait(() => File.Exists(file) && int.TryParse(File.ReadAllText(file), out pid),
+                        "Test owner for " + target.Title, 30);
+                    Require(Alive(pid), "Helper did not own a running scene");
+                }
+                finally
+                {
+                    if (!owner.HasExited) owner.Kill(false);
+                    await owner.WaitForExitAsync();
+                }
+                await Wait(() => !Alive(pid), "Orphaned child", 8);
+                Say("Windows closed " + target.Title + " after unexpected owner exit");
+            }
         }
 
         int cycles = Number("--cycles"), seconds = Number("--soak");
@@ -66,11 +79,11 @@ internal static partial class Program
         }
         for (int i = 0; i < cycles; ++i)
         {
-            var scene = i % 2 == 0 ? orbit : winter;
+            var scene = (i % 3) switch { 0 => orbit, 1 => winter, _ => cavern };
             var session = await Play(Hidden(scene));
             startTimes.Add(session.FirstFrameMs);
             Record(session, "cycle", 0);
-            if (i % 3 == 0)
+            if (i % 4 == 0)
             {
                 await renderer.Send("pause"); await Wait(() => session.Paused, "Pause in launch cycle");
                 await renderer.Send("resume"); await Wait(() => !session.Paused, "Resume in launch cycle");
@@ -99,7 +112,7 @@ internal static partial class Program
             preferences.Fps = 18;
             preferences.WindowWidth = 1600;
             preferences.WindowHeight = 900;
-            foreach (var scene in new[] { orbit, winter })
+            foreach (var scene in new[] { orbit, winter, cavern })
             {
                 string report = Path.Combine(scratch, "soak-" + scene.Id + ".json");
                 var plan = Hidden(scene);

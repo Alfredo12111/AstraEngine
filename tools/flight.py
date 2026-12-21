@@ -10,14 +10,15 @@ root=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--exe',type=Path,default=root/'.build/release/ascii-render.exe')
 parser.add_argument('--overwrite',action='store_true')
-parser.add_argument('--scene',choices=('meridian','rt64'),default='meridian')
+parser.add_argument('--scene',choices=('meridian','rt64','crystal-cavern'),default='meridian')
 parser.add_argument('--backend',choices=('auto','vulkan','cpu'),default='auto')
 args=parser.parse_args()
 winter=args.scene=='rt64'
-subset='rt64' if winter else ''
+cavern=args.scene=='crystal-cavern'
+subset=args.scene if winter or cavern else ''
 folder=root/'gallery'/subset
 folder.mkdir(exist_ok=True,parents=True)
-dest=folder/('winter-watch.mp4' if winter else 'meridian-flight.mp4')
+dest=folder/('selenite.mp4' if cavern else 'winter-watch.mp4' if winter else 'meridian-flight.mp4')
 if dest.exists() and not args.overwrite: parser.error('Use --overwrite if replacing your previous film.')
 shots=[
     ('inside-ring',0,12,''),
@@ -29,9 +30,11 @@ shots=[
 ]
 if winter:
     from rt64_collection import FILM as shots
-fps=24 if winter else 30
+elif cavern:
+    from cavern_collection import FILM as shots
+fps=24 if subset else 30
 length_seconds=sum(shot[2] for shot in shots)
-pitch=(5,9) if winter else (7,12)
+pitch=(5,9) if subset else (7,12)
 out=root/'out/art'/subset
 out.mkdir(exist_ok=True, parents=True)
 def probe(path,seconds,count=False):
@@ -74,7 +77,7 @@ with tempfile.TemporaryDirectory(dir=out,prefix='flight') as temp:
     if args.overwrite: os.replace(result,dest)
     elif os.name=='nt': os.rename(result,dest)
     else: os.link(result,dest)
-    if winter:
+    if subset:
         audit=dict(file=dest.name,bytes=dest.stat().st_size,width=1920,height=1080,columns=1920//pitch[0],
                    rows=1080//pitch[1],codec='h264',pixelFormat=video['pix_fmt'],audio=False,fps=fps,
                    seconds=elapsed,decodedFrames=int(video['nb_read_frames']),shots=shots_json)

@@ -16,5 +16,23 @@
     "turboprop": 8,
     "assembly": 20,
     "approach": 38
+  },
+  "crystal-cavern": {
+    "confluence": 26,
+    "wallpaper": 14,
+    "forest": 31,
+    "veil": 26,
+    "rift": 43,
+    "spring": 26,
+    "grotto": 26,
+    "submerged": 26,
+    "soundings": 26,
+    "passage": 95,
+    "drift": 56,
+    "foxfire": 26,
+    "plunge": 26,
+    "headwaters": 26,
+    "race": 51,
+    "tide": 61
   }
 }

@@ -50,7 +50,7 @@ int execute(Options o){
     if(o.command!="render"&&o.command!="export"&&o.command!="benchmark"&&o.command!="validate")throw std::runtime_error("Unknown command "+o.command+" (try --help)");
     if(o.colors==Colors::Mono||o.output.extension()==".txt")o.settings.ascii.uniformInk=true;
     auto start=Clock::now();
-    Atlas atlas;atlas.build(o.font(),o.glyphW,o.glyphH,o.ramp);
+    Atlas atlas;o.makeAtlas(atlas);
     int cols=o.cols?o.cols:o.width/o.glyphW,rows=o.rows?o.rows:o.height/o.glyphH;
     if(!o.aspect)o.aspect=float(o.glyphH)/o.glyphW;
     auto t=Clock::now();Scene scene=buildScene(o);double gen=ms(t);t=Clock::now();

@@ -15,7 +15,7 @@ struct Options {
     std::optional<float> stars,motion;
     std::string codec="h264";
     int crf=13,loopHistory=0,adapter=-1,minSamples=2,inspectorPage=0;
-    bool inspectorTest=false,customPitch=false,dense=false,cold=false;
+    bool inspectorTest=false,customPitch=false,dense=false,cold=false,tight=false;
     bool library=false,wallpaperMode=false,explicitFps=false;
     int testSwitches=0,captureFrame=0;
     float targetMs=0;
@@ -28,6 +28,7 @@ struct Options {
     std::optional<V> eye,target,up,sun;
     Settings settings;
     Generator generator;
+    void makeAtlas(Atlas& atlas)const{atlas.build(font(),glyphW,glyphH,ramp,tight);}
     int width=1920,height=1080,cols=0,rows=0,glyphW=8,glyphH=14;
     int fps=30,frames=0,threads=0,monitor=0;
     double time=0,duration=0;
@@ -36,7 +37,7 @@ struct Options {
     bool tour=true,quiet=false,adaptive=false,loop=false,diagnostics=false;
     Colors colors=Colors::Auto;
 };
-void weatherSetting(Options&,const char* field,float value,bool toggle=false);
+void environmentSetting(Options&,const char* medium,const char* field,float value,bool toggle=false);
 void selectScene(Options&,const std::string&);
 void loadOptions(Options&,const std::string&);
 std::string renderSettings(const Options&);

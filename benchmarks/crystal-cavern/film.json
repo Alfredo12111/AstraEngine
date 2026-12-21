@@ -1,0 +1,142 @@
+{
+  "file": "selenite.mp4",
+  "bytes": 545845419,
+  "width": 1920,
+  "height": 1080,
+  "columns": 384,
+  "rows": 120,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "audio": false,
+  "fps": 24,
+  "seconds": 113,
+  "decodedFrames": 2712,
+  "shots": [
+    {
+      "camera": "passage",
+      "firstFrame": 0,
+      "seconds": 9,
+      "sceneStartSecond": 8,
+      "settings": ""
+    },
+    {
+      "camera": "spring",
+      "firstFrame": 216,
+      "seconds": 6,
+      "sceneStartSecond": 23,
+      "settings": ""
+    },
+    {
+      "camera": "foxfire",
+      "firstFrame": 360,
+      "seconds": 4,
+      "sceneStartSecond": 29,
+      "settings": ""
+    },
+    {
+      "camera": "grotto",
+      "firstFrame": 456,
+      "seconds": 5,
+      "sceneStartSecond": 33,
+      "settings": ""
+    },
+    {
+      "camera": "spar",
+      "firstFrame": 576,
+      "seconds": 5,
+      "sceneStartSecond": 39,
+      "settings": ""
+    },
+    {
+      "camera": "passage",
+      "firstFrame": 696,
+      "seconds": 8,
+      "sceneStartSecond": 88,
+      "settings": ""
+    },
+    {
+      "camera": "forest",
+      "firstFrame": 888,
+      "seconds": 5,
+      "sceneStartSecond": 28,
+      "settings": ""
+    },
+    {
+      "camera": "cleavage",
+      "firstFrame": 1008,
+      "seconds": 4,
+      "sceneStartSecond": 34,
+      "settings": ""
+    },
+    {
+      "camera": "drift",
+      "firstFrame": 1104,
+      "seconds": 8,
+      "sceneStartSecond": 14,
+      "settings": ""
+    },
+    {
+      "camera": "soundings",
+      "firstFrame": 1296,
+      "seconds": 5,
+      "sceneStartSecond": 24,
+      "settings": ""
+    },
+    {
+      "camera": "drift",
+      "firstFrame": 1416,
+      "seconds": 7,
+      "sceneStartSecond": 91,
+      "settings": ""
+    },
+    {
+      "camera": "race",
+      "firstFrame": 1584,
+      "seconds": 9,
+      "sceneStartSecond": 39,
+      "settings": ""
+    },
+    {
+      "camera": "plunge",
+      "firstFrame": 1800,
+      "seconds": 6,
+      "sceneStartSecond": 24,
+      "settings": ""
+    },
+    {
+      "camera": "passage",
+      "firstFrame": 1944,
+      "seconds": 8,
+      "sceneStartSecond": 179,
+      "settings": ""
+    },
+    {
+      "camera": "vault",
+      "firstFrame": 2136,
+      "seconds": 4,
+      "sceneStartSecond": 34,
+      "settings": ""
+    },
+    {
+      "camera": "rift",
+      "firstFrame": 2232,
+      "seconds": 5,
+      "sceneStartSecond": 43,
+      "settings": ""
+    },
+    {
+      "camera": "overlook",
+      "firstFrame": 2352,
+      "seconds": 5,
+      "sceneStartSecond": 48,
+      "settings": ""
+    },
+    {
+      "camera": "tide",
+      "firstFrame": 2472,
+      "seconds": 10,
+      "sceneStartSecond": 145,
+      "settings": ""
+    }
+  ]
+}

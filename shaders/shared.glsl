@@ -5,6 +5,14 @@ const float TAU = PI*2;
 const uint NONE = 0xffffffffu;
 const float FAR = 1.e7;
 struct Air {vec4 medium;vec4 clock;vec4 weather;vec4 light;vec4 terrain;vec4 stack;vec4 travel;vec4 trail[3];};
+#ifdef ASTRA_OPTICS
+struct WaterFrame {
+    vec4 optics,vapour,budget,bounds,levels,swell,capillary,stream,drift;
+    vec4 openings[6];
+    vec4 impacts[10];
+    vec4 springs[4],packets[4];
+};
+#endif
 struct CameraData {vec4 eye;vec4 right;vec4 up;vec4 forward;};
 struct Vertex {vec4 pos;vec4 n;vec4 tangent;};
 struct InstanceData {vec4 inv[3];vec4 prev[3];uvec4 meta;vec4 tint;};
@@ -31,6 +39,9 @@ layout(set=0,binding=1,std430) readonly buffer Params {
     vec4 mapping; // exposure, contrast, edges, glow
     vec4 reuse; // history fraction and glyph stability
     Air air;
+#ifdef ASTRA_OPTICS
+    WaterFrame water;
+#endif
 } p;
 layout(set=0,binding=2,std430) readonly buffer Vertices {Vertex vertices[];};
 layout(set=0,binding=3,std430) readonly buffer Triangles {uvec4 triangles[];};

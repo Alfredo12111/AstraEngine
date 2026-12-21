@@ -85,5 +85,5 @@ public:
 std::unique_ptr<Renderer> cpu(const Scene&,int threads=0);
 float film(float value,float exposure);
 void computeHistory(const FrameInput&,std::vector<Feature>&,const std::vector<Feature>&,Jobs&);
-Cell mapCell(int x,int y,const FrameInput&,const std::vector<Feature>&,const Grid& previous,const Atlas&,bool outdoor=false);
+Cell mapCell(int x,int y,const FrameInput&,const std::vector<Feature>&,const Grid& previous,const Atlas&,bool outdoor=false,bool optical=false);
 }

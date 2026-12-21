@@ -18,13 +18,22 @@ SOURCES := scenes/orbital-megastructure/factory.cpp scenes/orbital-megastructure
     scenes/rt64/monument.cpp \
     scenes/rt64/forest.cpp \
     scenes/rt64/land.cpp \
+    engine/environment/hydrology.cpp \
+    engine/geometry/geology.cpp \
+    engine/geometry/mineral.cpp \
+    scenes/crystal-cavern/basin.cpp \
+    scenes/crystal-cavern/minerals.cpp \
+    scenes/crystal-cavern/passages.cpp \
+    scenes/crystal-cavern/reef.cpp \
+    scenes/crystal-cavern/water.cpp \
+    scenes/crystal-cavern/cameras.cpp \
     scenes/orbital-megastructure/tours.cpp \
     engine/core/performance.cpp engine/animation/clearance.cpp engine/scene/world.cpp engine/scene/project.cpp engine/geometry/builder.cpp scenes/studio.cpp \
     engine/ascii/grid.cpp engine/ascii/mapper.cpp engine/render/cpu/bvh.cpp engine/assets/import.cpp \
     engine/render/cpu/cpu.cpp engine/render/lighting.cpp engine/platform/output.cpp engine/platform/pacer.cpp engine/platform/ffmpeg.cpp apps/export.cpp apps/archive.cpp apps/preview.cpp apps/studio_link.cpp apps/library.cpp apps/config.cpp apps/app.cpp apps/terminal/terminal.cpp \
     engine/assets/libraries.cpp
 OBJS := $(patsubst %.cpp,$(B)/%.o,$(SOURCES))
-TESTS := core quality import meridian observatory
+TESTS := core quality import meridian observatory cavern
 BINS := $(addprefix $(B)/test-,$(TESTS))
 CLI := $(B)/apps/cli/main.o $(B)/apps/cli/benchmark.o
 .PHONY: all check data

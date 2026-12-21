@@ -49,7 +49,7 @@ The inspector is a separate window. Choose its initial page with `--editor-page 
 4. **Render** controls the integrator, character matching and preview budget. Choose **Apply type** to rebuild the glyph dictionary after type or ramp edits.
 5. **Files** opens models or projects, saves a project, renders the current view or exports a movie. Check output size, frame rate, path, codec and overwrite state. Cancel a running movie from the progress panel.
 6. **Stats** shows timing, geometry, ray work and memory. Frame timing has separate render and presentation measurements.
-7. **Library** shows both ASCII thumbnails. Click a preview or use **Open view**. The active scene can also enter its live wallpaper mode.
+7. **Library** shows the installed ASCII thumbnails. Click a preview or use **Open view**. The active scene can also enter its live wallpaper mode.
 
 **Saving during motion.** Press **K** in either viewer. Astra copies that frame's characters and font before the help display, then writes the image on a background thread. You can change the camera or scene as it saves. There is room for one active save and two more waiting. A longer burst can briefly wait for the oldest file. A normal exit lets pending writes finish. Add `--metadata` to keep the matching TXT and grid.
 
@@ -100,7 +100,7 @@ Older Windows PowerShell can transcode redirected stdout. Using `--output scene.
 
 ## Field reference
 
-- **Scene and time.** `--scene` accepts `rt64`, `orbital-megastructure` (aliases `orbital` and `meridian`), `resonance`, `studio`, `mirror`, a JSON project or an imported model. `--preset` selects a path or bookmark ID. `--eye`, `--target`, `--up` and `--sun` take comma-separated triples, for example `--eye 0,0,12`. `--fov` is vertical in degrees (5–155). `--ortho` takes a positive view height in metres. Use `--no-tour` for a fixed view, `--paused` to freeze interactive time, `--loop` or `--no-loop` and `--duration` in seconds. `--frames` sets a finite frame count. `--fps` accepts 1–144. `--speed` scales machinery. Project parameters are covered in [Scenes](SCENES.md).
+- **Scene and time.** `--scene` accepts `crystal-cavern` (alias `cavern`), `rt64`, `orbital-megastructure` (aliases `orbital` and `meridian`), `resonance`, `studio`, `mirror`, a JSON project or an imported model. `--preset` selects a path or bookmark ID. `--eye`, `--target`, `--up` and `--sun` take comma-separated triples, for example `--eye 0,0,12`. `--fov` is vertical in degrees (5–155). `--ortho` takes a positive view height in metres. Use `--no-tour` for a fixed view, `--paused` to freeze interactive time, `--loop` or `--no-loop` and `--duration` in seconds. `--frames` sets a finite frame count. `--fps` accepts 1–144. `--speed` scales machinery. Project parameters are covered in [Scenes](SCENES.md).
 - **Compute.** `--backend auto|vulkan|cpu`. Explicit Vulkan requests report errors if unavailable. Use `--adapter N` after `devices`, `--threads 1..24` to cap CPU workers, `--gl` for the alternate desktop presentation path, `--diagnostics` for detailed feature readback, `--cold` to bypass Astra's pipeline cache and `--validation` with the developer layer installed. Diagnostics change performance.
 - **Resolution.** `--width` and `--height` are pixels (64–8192), `--columns` and `--rows` are characters. Ensure any forced grid fits its image. `--glyph-width` accepts 5–64 and `--glyph-height` accepts 9–112 pixels. Meridian's automatic image pitch at 1080p, 1440p and UHD is 7×12, 8×14 and 10×17 respectively. With `dense` in the RT-64 defaults it is 5×9 below 1,730 px in height and 6×10 at and above that threshold. Explicit pitches take precedence. Black margins accommodate incomplete cells. `--aspect` is the physical cell height divided by width (0.5–4). It changes camera projection.
 - **Transport.** `--integrator direct|reflection|path`, `--samples 1|2|4|6|12`, `--spp 1..256`, `--bounces 1..12`, `--local-lights 0..8`, `--ao 0..5000` in metres, `--no-shadows`. `--error` enables statistical early termination with a positive tolerance up to 1. Leave at 0 for fixed work. `--sun-scale` and `--sky-scale` range from 0 to 30. `--seed` sets sampling and generation seeds together.
@@ -111,6 +111,10 @@ Older Windows PowerShell can transcode redirected stdout. Using `--output scene.
 ### Outdoor viewing and loop controls
 
 The [RT-64 field guide](RT64.md) gives exact switches, units and ranges. Use `--wallpaper-mode` for quiet playback in the scene's wallpaper view. Combine it with `--fullscreen` to fill a monitor. `--fps` overrides the usual quiet limit. `--loop-history 0..64` sets the number of circular pre-roll samples for a periodic export, subject to a frame-count and memory limit. The outdoor default is 24. Ordinary navigation and non-looping video follow the live weather clock. See [Wallpaper](WALLPAPER.md).
+
+### Water and crystal controls
+
+The [cavern guide](CAVERN.md) covers the hydrology parameters and camera routes. `--tight` fits the font's visible ink into a tall cell. `--no-tight` restores the original fit. The matching JSON property is `tight`. A grid archive records the fit so replay uses the same mask. The `time` field records the initial instant in seconds.
 
 ## Settings JSON
 

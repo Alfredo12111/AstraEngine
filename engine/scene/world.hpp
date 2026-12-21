@@ -1,5 +1,6 @@
 #pragma once
 #include "engine/environment/climate.hpp"
+#include "engine/environment/hydrology.hpp"
 #include <vector>
 #include <string>
 #include <functional>
@@ -68,6 +69,13 @@ struct Object {
     float pulse=0,pulseOffset=0;
     U pulseCycles=1;
     bool obstruction=false;
+    // Visibility is independent of the ray classes this instance accepts.
+    U hiddenMask=255;
+    void setVisible(bool value){
+        if(value==(mask!=0))return;
+        if(value)mask=hiddenMask;
+        else{hiddenMask=mask;mask=0;}
+    }
 };
 struct Path {
     std::string id,title;
@@ -94,6 +102,9 @@ struct Scene {
     V sky{.015f,.018f,.024f};
     float stars=0;
     Climate climate;
+    Hydrology hydrology;
+    Waterways waterways;
+    bool usesOptics()const;
     float metres=1;
     V terrain{};
     F4 stack;
@@ -121,6 +132,7 @@ struct Draw {
 };
 struct Pose {
     Air air;
+    WaterFrame water;
     std::vector<unsigned char> visible;
     std::vector<M> groups;
     std::vector<Draw> draws;
@@ -150,6 +162,7 @@ struct Pose {
     void evaluate(const Scene&,const View&,double seconds,float loopPhase=-1,bool reset=false,
                   float lodBias=1,bool full=false,float period=60,bool retainLayout=false);
 };
+Scene cavern(const Generator&,std::stop_token token={});
 Scene observatory(const Generator&,std::stop_token token={});
 Scene studio(bool mirror=false);
 Scene orbital(const Generator&,std::stop_token token={});

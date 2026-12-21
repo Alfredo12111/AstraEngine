@@ -14,26 +14,29 @@ parser.add_argument('--backend', choices=['auto','cpu','vulkan'], default='auto'
 parser.add_argument('--overwrite',action='store_true')
 parser.add_argument('--stills',action='store_true')
 parser.add_argument('--video',action='store_true')
-parser.add_argument('--scene',choices=['meridian','rt64'],default='meridian')
+parser.add_argument('--scene',choices=['meridian','rt64','crystal-cavern'],default='meridian')
 parser.add_argument('--size',choices=['1080','1440','2160','ultrawide'],action='append')
-parser.add_argument('--shot',type=int,action='append',help='Select a numbered RT-64 gallery view')
+parser.add_argument('--shot',type=int,action='append',help='Select a numbered RT-64 or Selenite gallery view')
 parser.add_argument('--gallery',action='store_true')
 args=parser.parse_args()
 if not any((args.stills,args.video,args.gallery)):
     parser.error('Select --gallery, --stills and/or --video')
 exe=args.exe.resolve()
 winter=args.scene=='rt64'
+cavern=args.scene=='crystal-cavern'
 if winter:
-    from rt64_collection import GALLERY, SIZES, inspect_ink, label as winter_label, recipe
+    from rt64_collection import GALLERY, SIZES, inspect_ink, label as plate_label, recipe
+elif cavern:
+    from cavern_collection import GALLERY, SIZES, crossing, label as plate_label, recipe, wallpaper
 elif 'ultrawide' in (args.size or []):
-    parser.error('Select --scene rt64 for ultrawide')
-logdir=root/'out'/'art' / ('rt64' if winter else '')
+    parser.error('Choose RT-64 or Selenite for ultrawide')
+logdir=root/'out'/'art' / (args.scene if winter or cavern else '')
 logdir.mkdir(parents=True,exist_ok=True)
 wall=root/'wallpaper'
 gallery=root/'gallery'
-if winter:
-    wall=wall/'rt64'
-    gallery=gallery/'rt64'
+if winter or cavern:
+    wall=wall/args.scene
+    gallery=gallery/args.scene
 for folder in (wall,gallery):
     folder.mkdir(exist_ok=True,parents=True)
 def execute(op, dest, switches):
@@ -71,7 +74,7 @@ def still(dest,opts,ansi=False):
     if ansi:
         execute('replay',dest.with_suffix('.ans'),['--input',meta,'--color','truecolor'])
 specs=['--quality','ultra','--spp',48,'--bounces',6,'--local-lights',2]
-if args.gallery and winter:
+if args.gallery and (winter or cavern):
     if args.shot and not all(0<i<=len(GALLERY) for i in args.shot):
         parser.error('Gallery number out of range')
     for i,item in enumerate(GALLERY,1):
@@ -92,11 +95,11 @@ elif args.gallery:
         still(gallery/(str(i).zfill(2)+'-'+name+'.png'),['--scene',name,'--width',1920,'--height',1080,
             '--glyph-width',8,'--glyph-height',14,'--quality','ultra','--spp',64,'--bounces',6,'--palette','physical'])
 
-for size in (args.size or (SIZES if winter else ['1080','1440','2160'])):
-    label=winter_label(size) if winter else f'meridian-{size}p'
-    config=['--config',root/'presets'/((label if winter else f'wallpaper-{size}p')+'.json')]
+for size in (args.size or (SIZES if winter or cavern else ['1080','1440','2160'])):
+    label=plate_label(size) if winter or cavern else f'meridian-{size}p'
+    config=crossing(size) if cavern else ['--config',root/'presets'/((label if winter else f'wallpaper-{size}p')+'.json')]
     if args.stills:
-        frame=[*config,'--preset','inside-ring','--no-loop',*specs]
+        frame=wallpaper(size) if cavern else [*config,'--preset','inside-ring','--no-loop',*specs]
         if winter:
             frame=[*config,'--preset','winter','--no-loop','--time',36,'--quality','ultra','--bounces',6,
                    '--spp',32,'--air-steps',24,'--sky-scale',.764,'--exposure',2.15,'--fog',1.37,'--snow',.78,'--full-lod']

@@ -247,6 +247,72 @@ void winter(const VulkanOptions& api){
     for(int i=0;i<2;++i)require(hw->take().grid.cells==first.grid.cells,"In-flight RT-64 instability");
 }
 
+void glass(const VulkanOptions& api,const Atlas& atlas){
+    // The optical integrator can also be used without the cavern medium.
+    // Switch on an ordinary material, retaining the same device and lights.
+    Scene s=studio();
+    auto sw=cpu(s,3);auto hw=vulkan(s,api);
+    View view(s.paths[0].sample(0),96,30,1.8f);
+    Settings q;q.fixedNoise=true;
+    FrameInput f{view,view,q,0,true,true};
+    Pose pose;pose.evaluate(s,view,0,-1,true);
+    auto check=[&](){
+        hw->updateMaterials();
+        auto a=sw->render(pose,f,atlas),b=hw->render(pose,f,atlas);
+        compare(a,b);
+        return b.grid.cells;
+    };
+    auto baseline=check();
+    auto& surface=s.materials.at(2);
+    auto saved=surface;
+    surface.metal=0;surface.transmission=.94f;surface.ior=1.56f;
+    auto bottle=check();
+    require(bottle!=baseline,"Generic transmission did not change the image");
+    surface.ior=1.1f;
+    require(check()!=bottle,"Generic refractive index did not change the image");
+    surface=saved;
+    require(check()==baseline,"Material edit failed to restore the opaque integrator");
+}
+void underground(const VulkanOptions& api){
+    Generator g;g.seed=761923;
+    Scene scene=cavern(g);
+    Atlas atlas;atlas.build("assets/fonts/JetBrainsMono-ExtraBold.ttf",5,9,"",true);
+    auto hw=vulkan(scene,api);auto sw=cpu(scene,4);
+    Pose pose;Settings q;q.fixedNoise=true;q.ao=4;q.samples=6;
+    q.ascii.exposure=3.85f;q.ascii.contrast=1.37f;
+    auto render=[&](const char* name,double t,float phase=-1){
+        auto& path=scene.path(name);
+        View view(path.sample(t/path.seconds),128,40,1.8f);
+        pose.evaluate(scene,view,t,phase,true,1,false,73,true);
+        FrameInput f{view,view,q,0,true,true};
+        auto a=sw->render(pose,f,atlas),b=hw->render(pose,f,atlas);
+        std::cout<<"Cavern / "<<name<<" t="<<t<<"\n";
+        compare(a,b);
+        require(b.stats.secondary>0&&b.stats.resident==pose.resident.size(),"Optical ray or residency counters");
+        return b.grid.cells;
+    };
+    auto first=render("confluence",0,0);
+    auto later=render("confluence",5);
+    require(first!=later,"Frozen cavern");
+    require(first==render("confluence",73,1),"Water, mist or highlights jump at loop seam");
+    auto wet=render("veil",21);
+    scene.hydrology.falls=0;
+    require(wet!=render("veil",21),"Waterfall setting ignored");
+    scene.hydrology.falls=1;
+    auto forest=render("forest",29);
+    scene.hydrology.transparency=0;
+    require(forest!=render("forest",29),"Crystal transmission ignored");
+    scene.hydrology.transparency=1;
+    q.integrator=Integrator::Direct;
+    render("spring",14);
+    auto luminous=render("foxfire",26);
+    scene.hydrology.biology=0;
+    require(luminous!=render("foxfire",26),"Emission on the gills did not change");
+    scene.hydrology.biology=1;
+    q.integrator=Integrator::Path;q.spp=2;
+    render("submerged",52);
+    render("drift",81);
+}
 void station(const VulkanOptions& api,const Atlas& atlas){
     Scene scene=orbital({});
     auto hw=vulkan(scene,api);auto sw=cpu(scene,5);
@@ -297,7 +363,7 @@ int main(int argc,char** argv){
         require(argc>1,"Please pass the shader directory");
         Atlas atlas;atlas.build("assets/fonts/JetBrainsMono-Regular.ttf",10,18);
         VulkanOptions api{argv[1],argc>2&&std::string(argv[2])=="--validation",-1,3};
-        exercise(false,api,atlas);exercise(true,api,atlas);station(api,atlas);winter(api);
+        exercise(false,api,atlas);exercise(true,api,atlas);station(api,atlas);winter(api);underground(api);glass(api,atlas);
         std::cout<<"GPU and CPU comparison passed\n";return 0;
     }catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}
 }

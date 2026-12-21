@@ -1,0 +1,180 @@
+{
+  "base": "crystal-cavern",
+  "cameras": [
+    {
+      "id": "confluence",
+      "moving": false,
+      "name": "The Confluence",
+      "seconds": 150.0
+    },
+    {
+      "id": "forest",
+      "moving": false,
+      "name": "Selenite Forest",
+      "seconds": 150.0
+    },
+    {
+      "id": "veil",
+      "moving": false,
+      "name": "Cathedral Falls",
+      "seconds": 150.0
+    },
+    {
+      "id": "rift",
+      "moving": false,
+      "name": "The Great Rift",
+      "seconds": 150.0
+    },
+    {
+      "id": "cathedral",
+      "moving": false,
+      "name": "The High Vault",
+      "seconds": 150.0
+    },
+    {
+      "id": "submerged",
+      "moving": false,
+      "name": "Under the Mirror",
+      "seconds": 150.0
+    },
+    {
+      "id": "cleavage",
+      "moving": false,
+      "name": "Crystal Interior",
+      "seconds": 150.0
+    },
+    {
+      "id": "narrows",
+      "moving": false,
+      "name": "Between the Islands",
+      "seconds": 150.0
+    },
+    {
+      "id": "vault",
+      "moving": false,
+      "name": "Hanging Gardens",
+      "seconds": 150.0
+    },
+    {
+      "id": "outfall",
+      "moving": false,
+      "name": "The Last Descent",
+      "seconds": 150.0
+    },
+    {
+      "id": "spar",
+      "moving": false,
+      "name": "Chlorite Crown",
+      "seconds": 150.0
+    },
+    {
+      "id": "tributary",
+      "moving": false,
+      "name": "The Eastern Weir",
+      "seconds": 150.0
+    },
+    {
+      "id": "soundings",
+      "moving": false,
+      "name": "Flooded Arch",
+      "seconds": 150.0
+    },
+    {
+      "id": "spring",
+      "moving": false,
+      "name": "First Drops",
+      "seconds": 150.0
+    },
+    {
+      "id": "grotto",
+      "moving": false,
+      "name": "Rimstone Pool",
+      "seconds": 150.0
+    },
+    {
+      "id": "foxfire",
+      "moving": false,
+      "name": "By the Spring",
+      "seconds": 150.0
+    },
+    {
+      "id": "plunge",
+      "moving": false,
+      "name": "Under the Cataract",
+      "seconds": 150.0
+    },
+    {
+      "id": "headwaters",
+      "moving": false,
+      "name": "The Headwaters",
+      "seconds": 150.0
+    },
+    {
+      "id": "overlook",
+      "moving": false,
+      "name": "Rim of the Caldera",
+      "seconds": 150.0
+    },
+    {
+      "id": "passage",
+      "moving": true,
+      "name": "From Shore to Falls",
+      "seconds": 240.0
+    },
+    {
+      "id": "drift",
+      "moving": true,
+      "name": "Below the Waterline",
+      "seconds": 149.0
+    },
+    {
+      "id": "race",
+      "moving": true,
+      "name": "Above the Rapids",
+      "seconds": 95.0
+    },
+    {
+      "id": "tide",
+      "moving": true,
+      "name": "A Slow Crossing",
+      "seconds": 190.0
+    },
+    {
+      "id": "wallpaper",
+      "moving": false,
+      "name": "Still Waters",
+      "seconds": 180.0
+    }
+  ],
+  "contrast": 1.3700000047683716,
+  "dense": true,
+  "detail": 2,
+  "entry": "confluence",
+  "exposure": 3.8499999046325684,
+  "font": "ExtraBold",
+  "forest": 1.0,
+  "format": "astra.descriptor",
+  "hydrology": {
+    "biology": 1.0,
+    "caustics": 1.0,
+    "falls": 1.0,
+    "flow": 1.0,
+    "interfaces": 5,
+    "mist": 0.8899999856948853,
+    "particles": 1.0,
+    "reflect": true,
+    "ripples": 1.0,
+    "sparkle": 1.0,
+    "steps": 12,
+    "transparency": 1.0,
+    "visibility": 2300.0
+  },
+  "instances": 34761,
+  "motion": 1.0,
+  "name": "Selenite / Subterranean Crystal Cavern",
+  "sky": 1.0,
+  "stars": 0.0,
+  "sun": 1.0,
+  "triangles": 4251300,
+  "version": 1
+}

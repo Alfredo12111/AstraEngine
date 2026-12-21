@@ -1,11 +1,16 @@
-ASTRA   /   ASCII SCENE LIBRARY                                         2.0
+ASTRA   /   ASCII SCENE LIBRARY                                         2.1
 
 Extract the whole ZIP. Open Astra.exe and keep Runtime beside it.
 Windows x64 and a current graphics driver are recommended. The desktop
-runtime, two scenes, character masks, fonts and shaders are included.
+runtime, three scenes, character masks, fonts and shaders are included.
+
+UPGRADING
+  Quit an older copy from its tray menu before opening this version.
+  To visit Selenite directly, open Runtime\Selenite.cmd. This starts a
+  fullscreen trip from shore to falls. You can take over at any time.
 
 FIRST LOOK
-  Select Meridian or RT-64. Press Space on the opening view for a short
+  Choose Meridian, RT-64 or Selenite. Press Space for a short
   motion preview. Click the artwork to inspect it. Use the wheel to zoom,
   drag to pan and press Esc to return. Press C to browse camera previews.
 
@@ -14,6 +19,11 @@ LIVE VIEWER
   drag to look around. Use W A S D to travel and Q or E to change height.
   Press Space to pause, Tab for controls, K for a PNG, or B to come back.
   The library's bottom bar controls the active scene. F1 lists shortcuts.
+
+EXPLORE THE CAVERN
+  Select Selenite. Press C for the cameras and try A Slow Crossing.
+  Press F11 to fly through the scene. For a fixed view with moving water,
+  choose Still Waters. See Runtime\docs\CAVERN.md for the full guide.
 
 DESKTOP
   Select Wallpaper, choose a display and select Set wallpaper. Minimize

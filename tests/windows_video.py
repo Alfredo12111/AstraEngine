@@ -62,10 +62,14 @@ with tempfile.TemporaryDirectory(prefix='Astra movie ') as name:
     work = Path(name)
     test(work, 'orbital-megastructure', 432, 252, 24)
     test(work, 'rt64', 480, 270, 30, 'win-h264')
+    test(work, 'crystal-cavern', 480, 270, 24)
     if args.hd:
         test(work, 'rt64', 1920, 1080, 24)
         test(work, 'orbital-megastructure', 3440, 1440, 24)
         test(work, 'rt64', 3840, 2160, 24)
+        test(work, 'crystal-cavern', 1920, 1080, 30)
+        test(work, 'crystal-cavern', 3440, 1440, 24)
+        test(work, 'crystal-cavern', 3840, 2160, 24)
     output = work / 'existing.mp4'
     output.write_bytes(b'preserve')
     common = ['--backend', 'cpu', '--frames', '2', '--width', '481', '--height', '270', '--overwrite']

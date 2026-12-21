@@ -20,3 +20,5 @@ ctest --preset rt --output-on-failure
 .build/rt/ascii-render library
 .build/rt/ascii-render validate --backend cpu --scene rt64 --columns 100 --rows 38
 .build/rt/ascii-render terminal --backend cpu --scene rt64 --time 36 --single-frame --no-color --columns 100 --rows 38 > .build/rt64-frame.txt
+.build/rt/ascii-render validate --backend cpu --scene crystal-cavern --columns 100 --rows 38
+.build/rt/ascii-render terminal --backend cpu --scene crystal-cavern --preset spring --single-frame --no-color --columns 100 --rows 38 > .build/cavern-frame.txt

@@ -8,6 +8,9 @@ struct Surface {
     vec3 pos,n,faceN,base,emit;
     float metal,rough,transmission,ior;
     uint material,object;
+#ifdef ASTRA_OPTICS
+    vec2 uv;bool back;
+#endif
 };
 struct Ray {vec3 o,d;};
 struct Brdf {vec3 value;float pdf;};
@@ -28,9 +31,14 @@ bool visible(vec3 pos,vec3 d,float maxT){
     while(rayQueryProceedEXT(r)){}
     return rayQueryGetIntersectionTypeEXT(r,true)==gl_RayQueryCommittedIntersectionNoneEXT;
 }
+#ifdef ASTRA_OPTICS
+bool closest(Ray ray,out Surface s,out float t,uint mask){
+#else
 bool closest(Ray ray,out Surface s,out float t){
+    const uint mask=255u;
+#endif
     rayQueryEXT r;
-    rayQueryInitializeEXT(r,world,gl_RayFlagsOpaqueEXT,255u,ray.o,.0001,ray.d,FAR);
+    rayQueryInitializeEXT(r,world,gl_RayFlagsOpaqueEXT,mask,ray.o,.0001,ray.d,FAR);
     while(rayQueryProceedEXT(r)){}
     if(rayQueryGetIntersectionTypeEXT(r,true)==gl_RayQueryCommittedIntersectionNoneEXT)return false;
     uint id=rayQueryGetIntersectionInstanceCustomIndexEXT(r,true);
@@ -43,6 +51,10 @@ bool closest(Ray ray,out Surface s,out float t){
     mat3 invT=mat3(objects[id].inv[0].xyz,objects[id].inv[1].xyz,objects[id].inv[2].xyz);
     s.n=safeUnit(invT*n,vec3(0,1,0));
     s.faceN=safeUnit(invT*cross(b.pos.xyz-a.pos.xyz,c.pos.xyz-a.pos.xyz),s.n);
+#ifdef ASTRA_OPTICS
+    s.uv=vec2(a.pos.w,a.n.w)*(1-bc.x-bc.y)+vec2(b.pos.w,b.n.w)*bc.x+vec2(c.pos.w,c.n.w)*bc.y;
+    s.back=dot(s.faceN,ray.d)>0;
+#endif
     if(dot(s.faceN,ray.d)>0)s.faceN=-s.faceN;
     if(dot(s.n,s.faceN)<0)s.n=-s.n;
     if(dot(s.n,ray.d)>0)s.n=s.faceN;
@@ -55,16 +67,6 @@ bool closest(Ray ray,out Surface s,out float t){
     s.pos=ray.o+ray.d*t;
     if(p.air.clock.w>0.)s.base=iceFinish(s.base,s.n,pointOf(objects[id].inv,s.pos),s.pos/p.air.light.w,id,uint(material.more.w));
     return true;
-}
-float stars(vec3 dir){
-    if(p.env.w<=0)return 0;
-    vec3 a=abs(dir);
-    int k=a.x>a.y?(a.x>a.z?0:2):(a.y>a.z?1:2);
-    float x=dir[(k+1)%3]/a[k]*90+90,y=dir[(k+2)%3]/a[k]*90+90;
-    uint h=uint(x)*419u+uint(y)*7381u+uint(k)*841097u+(dir[k]<0?127u:0u);
-    if(randomFloat(h)>.11*p.env.w)return 0;
-    float d=sq(fract(x)-.5)+sq(fract(y)-.5),level=randomFloat(h^0x7319u);
-    return max(0.,1-d*13)*(.03+.46*sq(sq(level)));
 }
 float balance(float a,float b){
     float scale=max(max(a,b),1.e-6);
@@ -134,6 +136,71 @@ vec3 directLight(Surface s,vec3 v,uint i,float prob,inout uint key,inout uint ra
     Brdf br=evaluate(s,v,l);
     float mis=misEnabled&&disk&&lamp.data.y!=NONE?balance(pdf*prob*p.control.z,br.pdf):1;
     return br.value*energy*(cosine*mis/prob);
+}
+#ifdef ASTRA_OPTICS
+bool visibleAir(vec3 origin,vec3 dir,float limit){
+    rayQueryEXT r;
+    rayQueryInitializeEXT(r,world,gl_RayFlagsTerminateOnFirstHitEXT|gl_RayFlagsOpaqueEXT,1u,origin,.0001,dir,limit);
+    while(rayQueryProceedEXT(r)){}
+    return rayQueryGetIntersectionTypeEXT(r,true)==gl_RayQueryCommittedIntersectionNoneEXT;
+}
+#define OPT_INLINE
+#define OPT_READ(T) T
+#define OPT_WRITE(T) inout T
+#include "../engine/environment/waves.inl"
+#include "../engine/environment/mist.inl"
+#include "../engine/render/facets.inl"
+bool opticalHit(vec3 origin,vec3 dir,uint mask,out OpticalHit h){
+    Surface s;float t;
+    if(!closest(Ray(origin,dir),s,t,mask))return false;
+    h=OpticalHit(s.pos,s.n,s.faceN,pointOf(objects[s.object].inv,s.pos),s.base,s.emit,
+        s.rough,s.metal,s.ior,s.transmission,s.uv.x,s.uv.y,t,uint(materials[s.material].more.w),s.object,s.material,s.back);
+    return true;
+}
+vec3 extraLight(OpticalHit h,vec3 v,uint seed,inout uint traced){
+    uint start=p.water.vapour.w>0.?1u:0u;
+    if(p.counts.y<=min(start,p.counts.x))return vec3(0.);
+    Surface s=Surface(h.point,h.n,h.face,h.base,h.emit,h.metal,h.rough,h.trans,h.ior,h.mat,h.id,vec2(h.u,h.v),h.back);
+    vec3 result=vec3(0.);
+    for(uint i=start;i<p.counts.x;++i)result+=directLight(s,v,i,1.,seed,traced,false);
+    if(p.counts.y>p.counts.x)for(uint i=0;i<p.control.z;++i){
+        float mass;
+        uint picked=selectLight(s.pos,nextF(seed),NONE,mass);
+        result+=directLight(s,v,picked,mass,seed,traced,false)/float(p.control.z);
+    }
+    return result;
+}
+#include "../engine/render/optics.inl"
+vec3 integrate(Ray ray,inout uint key,inout Probe outp,float centerD,out bool primary,out uint traced,out float depthHit){
+    OpticalLight l;
+    l.axis=p.counts.x>0u?-lights[0].direction.xyz:vec3(0,1,0);
+    l.flux=p.counts.x>0u?lights[0].power.xyz*p.lightScale.x:vec3(0);
+    l.sky=p.env.xyz*p.lightScale.y;
+    l.cone=p.camera.up.w/float(p.grid.y);
+    l.occlusion=p.lightScale.z;l.spread=p.grid.w>1u?1.:0.;
+    l.tier=p.control.x;l.shadows=option(1u);
+    OpticalHit h;uint secondary=0u;traced=0u;
+    vec3 c=transport(p.water,l,ray.o,ray.d,key,h,traced,secondary);
+    primary=h.id!=NONE;depthHit=primary?h.t:FAR;
+    outp.moments.w+=float(secondary);
+    if(primary&&centerD<outp.moments.z){
+        outp.moments.z=centerD;outp.normal=vec4(h.n,dot(h.point-p.camera.eye.xyz,p.camera.forward.xyz));
+        outp.albedo=vec4(h.base,h.rough);outp.emission=vec4(h.emit,h.metal);
+        outp.motion=vec4(projectPrev(pointOf(objects[h.id].prev,h.local)),1.);
+        outp.tag.xy=uvec2(h.id+1,h.mat+1);
+    }
+    return any(isnan(c))||any(isinf(c))?vec3(0):max(c,vec3(0));
+}
+#else
+float stars(vec3 dir){
+    if(p.env.w<=0)return 0;
+    vec3 a=abs(dir);
+    int k=a.x>a.y?(a.x>a.z?0:2):(a.y>a.z?1:2);
+    float x=dir[(k+1)%3]/a[k]*90+90,y=dir[(k+2)%3]/a[k]*90+90;
+    uint h=uint(x)*419u+uint(y)*7381u+uint(k)*841097u+(dir[k]<0?127u:0u);
+    if(randomFloat(h)>.11*p.env.w)return 0;
+    float d=sq(fract(x)-.5)+sq(fract(y)-.5),level=randomFloat(h^0x7319u);
+    return max(0.,1-d*13)*(.03+.46*sq(sq(level)));
 }
 vec3 integrate(Ray ray,inout uint key,inout Probe outp,float centerD,out bool primary,out uint traced,out float depthHit){
     depthHit=FAR;
@@ -217,6 +284,7 @@ vec3 integrate(Ray ray,inout uint key,inout Probe outp,float centerD,out bool pr
     if(p.air.clock.w>0.&&!lens)sum=vec3(luma(sum));
     return any(isnan(sum))||any(isinf(sum))?vec3(0):max(sum,vec3(0));
 }
+#endif
 void main(){
     uint id=work.first+gl_GlobalInvocationID.x;if(id>=work.end)return;
     uint cell=id/p.grid.z,k=id%p.grid.z;

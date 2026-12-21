@@ -35,7 +35,8 @@ void binaryWrite(const std::filesystem::path& path,std::span<const unsigned char
 void textWrite(const std::filesystem::path& path,const std::string& text){
     binaryWrite(path,{reinterpret_cast<const unsigned char*>(text.data()),text.size()});
 }
-void Atlas::build(const std::filesystem::path& font,int w,int h,std::string chars){
+void Atlas::build(const std::filesystem::path& font,int w,int h,std::string chars,bool tightFit){
+    tight=tightFit;
     if(w<5||h<9||w>96||h>160)throw std::runtime_error("Unsupported glyph dimensions (use 5x9 to 96x160)");
     if(chars.empty())for(int i=32;i<=126;++i)chars+=char(i);
     for(unsigned char v:chars)if(v<32||v>126)throw std::runtime_error("Glyph ramp must be printable ASCII");
@@ -56,15 +57,27 @@ void Atlas::build(const std::filesystem::path& font,int w,int h,std::string char
     // stbtt returns linear coverage. Compensate for the non-linear
     // foreground blend on a black 8-bit display, especially in small cells.
     std::array<unsigned char,256> inkCurve{};
-    for(int i=0;i<256;++i)inkCurve[i]=static_cast<unsigned char>(.5f+255*std::pow(i/255.f,h<=18?.72f:.86f));
+    for(int i=0;i<256;++i)inkCurve[i]=static_cast<unsigned char>(.5f+255*std::pow(i/255.f,tight?(h<=18?.644f:.815f):(h<=18?.72f:.86f)));
     width=w;height=h;alpha.assign(95*w*h,0);
     glyphs.clear();alphabet=std::move(chars);coverage=0;
     for(int ch=33;ch<=126;++ch){
         int bx,by,bw,bh;
-        stbtt_GetCodepointBitmapBoxSubpixel(&info,ch,sx,sy,ox,baseline,&bx,&by,&bw,&bh);
+        float scaleY=sy,line=baseline;
+        // In a dense optical print the empty descender rows of capitals
+        // can band a smooth volume. Centre tall glyphs on their own ink
+        // bounds, leaving punctuation and its baseline cues intact.
+        if(tight){
+            int x0,y0,x1,y1;
+            stbtt_GetCodepointBox(&info,ch,&x0,&y0,&x1,&y1);
+            if(y1-y0>.41f*(top-bottom)){
+                scaleY=std::min(sy*1.416f,(h-.45f)/float(y1-y0));
+                line=(h+(y1+y0)*scaleY)*.5f;
+            }
+        }
+        stbtt_GetCodepointBitmapBoxSubpixel(&info,ch,sx,scaleY,ox,line,&bx,&by,&bw,&bh);
         int rw=bw-bx,rh=bh-by;if(rw<=0||rh<=0)throw std::runtime_error("Missing glyph");
         std::vector<unsigned char> tmp(rw*rh);
-        stbtt_MakeCodepointBitmapSubpixel(&info,tmp.data(),rw,rh,rw,sx,sy,ox,baseline,ch);
+        stbtt_MakeCodepointBitmapSubpixel(&info,tmp.data(),rw,rh,rw,sx,scaleY,ox,line,ch);
         auto* image=alpha.data()+(ch-32)*w*h;
         for(int j=0;j<rh;++j)for(int i=0;i<rw;++i){
             int x=i+bx,y=j+by;

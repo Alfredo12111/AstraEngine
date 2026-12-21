@@ -12,7 +12,7 @@ std::vector<Listing> catalogue(const fs::path& resources){
     std::unordered_set<std::string> ids;
     for(auto& row:array(json,"scenes",48)){
         std::string at="/scenes/"+std::to_string(items.size());
-        keys(row,at,{"id","title","subtitle","description","entry","wallpaper","thumbnail","seconds","highlights"});
+        keys(row,at,{"id","title","subtitle","description","entry","wallpaper","thumbnail","seconds","highlights","license","author","revision"});
         for(const auto& view:array(row,"highlights",12,at+"/"))
             require(view.is_string()&&!view.get_ref<const std::string&>().empty()&&view.get_ref<const std::string&>().size()<=96,
                     at+"/highlights","expected a list of camera identifiers");
@@ -39,7 +39,7 @@ Options openScene(const Options& source,const std::string& name){
     next.stars.reset();next.motion.reset();
     next.eye.reset();next.target.reset();next.up.reset();next.sun.reset();
     next.time=0;next.fov=next.ortho=0;next.loop=false;next.loopHistory=initial.loopHistory;next.tour=true;
-    next.ramp=initial.ramp;next.weight=initial.weight;next.dense=false;
+    next.ramp=initial.ramp;next.weight=initial.weight;next.dense=false;next.tight=false;
     next.settings.ascii=initial.settings.ascii;
     next.settings.ascii.mapping=source.settings.ascii.mapping;
     next.settings.ascii.uniformInk=source.settings.ascii.uniformInk;
@@ -47,7 +47,7 @@ Options openScene(const Options& source,const std::string& name){
     selectScene(next,name);
     if(next.device!=source.device)throw std::runtime_error("Use the CLI to change the render backend.");
     automaticPitch(next,next.width,next.height);
-    Atlas check;check.build(next.font(),next.glyphW,next.glyphH,next.ramp);
+    Atlas check;next.makeAtlas(check);
     return next;
 }
 std::string nextPath(const Scene& scene,const Options& o,int direction){

@@ -34,7 +34,7 @@ void computeHistory(const FrameInput& frame,std::vector<Feature>& now,const std:
         }
     });
 }
-Cell mapCell(int x,int y,const FrameInput& frame,const std::vector<Feature>& input,const Grid& past,const Atlas& atlas,bool outdoor){
+Cell mapCell(int x,int y,const FrameInput& frame,const std::vector<Feature>& input,const Grid& past,const Atlas& atlas,bool outdoor,bool optical){
     const auto& cfg=frame.settings.ascii;int w=frame.view.cols,h=frame.view.rows;
     int id=y*w+x;const Feature& f=input[id];
     float avg=luma(f.radiance.xyz),exposure=cfg.exposure;
@@ -65,6 +65,14 @@ Cell mapCell(int x,int y,const FrameInput& frame,const std::vector<Feature>& inp
         tone+=(outdoor?.46f:1.f)*cfg.edges*edge*(.059f+.092f*tone);
         tone=std::max(tone,.021f*std::sqrt(f.radiance.w));
     }
+    if(optical){
+        // A narrow reflected glint may span only one of the twelve
+        // probes. Retain its peak without flattening neighbouring edges.
+        float hi=*std::max_element(sub,sub+12);
+        float glossy=1.f-smooth(.14f,.49f,f.albedo.w);
+        float glint=glossy*smooth(.46f,.94f,hi)*sat(hi-filtered/12.f);
+        tone+=.226f*(tone-local)+.25f*glint;
+    }
     tone=std::pow(sat(tone+glow),cfg.contrast);
     // A gentle toe and shoulder for the narrower outdoor exposure range.
     if(outdoor&&!cfg.uniformInk)tone=sat(tone*(0.589f+0.472f*smooth(0.391f,0.918f,tone)));
@@ -80,6 +88,11 @@ Cell mapCell(int x,int y,const FrameInput& frame,const std::vector<Feature>& inp
         float fog=1.f-smooth(.13f,.42f,f.radiance.w);
         float fill=0.218f+0.195f*variant+0.126f*soft+0.323f*fog;
         density=std::clamp(tone+.015f+(1.f-tone)*fill,.048f,1.f);
+    }
+    if(optical&&!cfg.uniformInk){
+        float soft=1.f-smooth(.03f,.71f,edge);
+        float fill=.29f+.196f*soft+.221f*uniform(U(id)*39829u+24979u);
+        density=std::clamp(tone+(1.f-tone)*fill,.048f,1.f);
     }
     U best=atlas.ramp[byteChannel(density)];
     int last=0;
@@ -130,16 +143,18 @@ Cell mapCell(int x,int y,const FrameInput& frame,const std::vector<Feature>& inp
         }
     }
     auto& glyph=atlas.glyphs[best];char ch=char(glyph.base.xyz.x);
-    if(!outdoor&&!f.tag.x&&avg>0&&avg<.2f&&atlas.alphabet.find('.')!=std::string::npos)ch='.';
+    if(!outdoor&&!optical&&!f.tag.x&&avg>0&&avg<.2f&&atlas.alphabet.find('.')!=std::string::npos)ch='.';
     float intensity=cfg.uniformInk?1.f:std::clamp(.04f+.98f*tone/std::max(glyph.base.xyz.y,.08f),.11f,1.f);
     if(outdoor&&!cfg.uniformInk)intensity=std::clamp(tone/std::max(0.908f*density,glyph.base.xyz.y),.045f,1.f);
-    if(outdoor&&cfg.uniformInk)return pack(ch,V(1));
+    if(optical&&!cfg.uniformInk)intensity=std::clamp(tone/std::max(.897f*density,glyph.base.xyz.y),.034f,1.f);
+    if((outdoor||optical)&&cfg.uniformInk)return pack(ch,V(1));
     V color(1);
     if(cfg.palette==Palette::Steel)color=mix(V{.51f,.72f,.97f},V{.94f,.98f,1},tone);
     if(cfg.palette==Palette::Amber)color=mix(V{1,.46f,.13f},V{1,.89f,.65f},tone);
     if(cfg.palette==Palette::Physical){
         V value=f.radiance.xyz/std::max(peak(f.radiance.xyz),.0001f);
         color=mix(V(1),V{std::sqrt(value.x),std::sqrt(value.y),std::sqrt(value.z)},.95f);
+        if(optical)color=mix(value*V{.85f,.956f,1.f},V(1.f),.21f+.51f*smooth(.51f,.98f,tone));
     }
     if(outdoor&&!cfg.uniformInk){
         float red=f.radiance.xyz.x-f.radiance.xyz.y;

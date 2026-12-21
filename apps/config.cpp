@@ -17,7 +17,7 @@ void settings(Options& o,const J& v){
     keys(v,where,{"quality","font","glyphWidth","glyphHeight","ramp","aspect","width","height","fps","palette","mapper","integrator",
         "samples","spp","bounces","localLights","ao","shadows","sunScale","skyScale","lod","fullLod","temporal","error","seed",
         "exposure","contrast","edges","bloom","stability","fov","ortho","adaptive","targetMs","minSamples","tour","loop","duration","time",
-        "codec","crf","loopHistory","quiet","wallpaperMode","dense","backend","reprojection","fixedNoise","whiteInk"});
+        "codec","crf","loopHistory","quiet","wallpaperMode","dense","tight","backend","reprojection","fixedNoise","whiteInk"});
     if(v.contains("quality"))quality(o,string(v,"quality",o.quality,where));
     auto integerField=[&](const char* key,int& out,int lo,int hi){out=integer(v,key,out,where,lo,hi);};
     auto realField=[&](const char* key,float& out,float lo,float hi){out=num(v,key,out,where,lo,hi);};
@@ -39,7 +39,7 @@ void settings(Options& o,const J& v){
     realField("exposure",a.exposure,.001f,100);realField("contrast",a.contrast,.25f,3);realField("edges",a.edges,0,2);
     realField("bloom",a.bloom,0,1);realField("stability",a.stability,0,1);
     flag("reprojection",q.reprojection);flag("fixedNoise",q.fixedNoise);flag("whiteInk",a.uniformInk);
-    flag("shadows",q.shadows);flag("fullLod",q.fullLod);flag("adaptive",o.adaptive);flag("tour",o.tour);flag("loop",o.loop);flag("quiet",o.quiet);flag("wallpaperMode",o.wallpaperMode);flag("dense",o.dense);
+    flag("shadows",q.shadows);flag("fullLod",q.fullLod);flag("adaptive",o.adaptive);flag("tour",o.tour);flag("loop",o.loop);flag("quiet",o.quiet);flag("wallpaperMode",o.wallpaperMode);flag("dense",o.dense);flag("tight",o.tight);
     realField("targetMs",o.targetMs,0,200);integerField("minSamples",o.minSamples,1,12);
     a.palette=choice(v,"palette",palettes,a.palette);a.mapping=choice(v,"mapper",modes,a.mapping);
     q.integrator=choice(v,"integrator",integrators,q.integrator);
@@ -54,18 +54,19 @@ void settings(Options& o,const J& v){
     q.validate();
 }
 }
-void weatherSetting(Options& o,const char* field,float value,bool toggle){
-    if(o.project.source.empty())throw std::runtime_error("Choose a scene with weather first");
+void environmentSetting(Options& o,const char* medium,const char* field,float value,bool toggle){
+    if(o.project.source.empty())throw std::runtime_error(std::string("Choose a scene with ")+medium+" first");
     auto j=parse(o.project.source,o.scene);
     auto& env=j["environment"];
-    if(!env.contains("weather"))throw std::runtime_error("This scene has no outdoor atmosphere");
-    auto& entry=env["weather"][field];
+    if(!env.contains(medium))throw std::runtime_error(std::string("This scene has no ")+medium);
+    auto& entry=env[medium][field];
     if(toggle)entry=value>0;
-    else if(std::string_view(field)=="steps")entry=int(value);
+    else if(std::string_view(field)=="steps"||std::string_view(field)=="interfaces")entry=int(value);
     else entry=value;
     o.project.source=j.dump();
 }
 void selectScene(Options& o,const std::string& name){
+    if(name=="cavern"){selectScene(o,"crystal-cavern");return;}
     o.scene=name;o.project={};o.preset.clear();o.generator={};
     if(name=="orbital-megastructure"||name=="orbital"||name=="meridian")return;
     if(name=="studio"||name=="mirror"){o.project.base=name;return;}
@@ -117,7 +118,7 @@ std::string renderSettings(const Options& o){
          {"edges",a.edges},{"bloom",a.bloom},{"stability",a.stability},{"shadows",q.shadows},{"fullLod",q.fullLod},
          {"reprojection",q.reprojection},{"fixedNoise",q.fixedNoise},{"whiteInk",a.uniformInk},{"adaptive",o.adaptive},{"tour",o.tour},{"loop",o.loop},{"targetMs",o.targetMs},{"minSamples",o.minSamples},
          {"palette",palettes[U(a.palette)]},{"mapper",modes[U(a.mapping)]},{"integrator",integrators[U(q.integrator)]},
-         {"duration",o.duration},{"quiet",o.quiet},{"wallpaperMode",o.wallpaperMode},{"dense",o.dense},{"codec",o.codec},{"crf",o.crf},{"loopHistory",o.loopHistory}};
+         {"duration",o.duration},{"time",o.time},{"quiet",o.quiet},{"wallpaperMode",o.wallpaperMode},{"dense",o.dense},{"tight",o.tight},{"codec",o.codec},{"crf",o.crf},{"loopHistory",o.loopHistory}};
     return J{{"format","astra.settings"},{"version",1},{"render",v},{"preset",o.preset}}.dump(2);
 }
 }

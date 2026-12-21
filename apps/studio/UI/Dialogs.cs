@@ -142,7 +142,7 @@ public partial class MainWindow
             var detect = ActionButton("Find compatible GPUs", async () => await DetectDevices(adapter, p), "Quiet", "Display");
             Place(SheetContent, detect, 0, 14);
             Hint(SheetContent, "Preferences apply the next time you launch. Per-scene overrides take priority.");
-            Group(SheetContent, "Astra 2.0");
+            Group(SheetContent, "Astra 2.1");
             Place(SheetContent, ActionButton("Open diagnostics folder", () => Reveal(store.Paths.Home), "Quiet", "Folder"));
         }
         Build();

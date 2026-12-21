@@ -28,11 +28,12 @@ static_assert(sizeof(Glyph)==80);
 struct Atlas {
     int width=0,height=0;
     float coverage=0;
+    bool tight=false;
     std::vector<unsigned char> alpha;
     std::vector<Glyph> glyphs; // sorted by measured ink
     std::array<U,256> ramp{};
     std::string alphabet;
-    void build(const std::filesystem::path& font,int w,int h,std::string chars="");
+    void build(const std::filesystem::path& font,int w,int h,std::string chars="",bool tightFit=false);
     const unsigned char* glyph(char c)const{return alpha.data()+Size(c-32)*width*height;}
     std::uint64_t signature()const;
 };

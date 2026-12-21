@@ -11,7 +11,7 @@ internal sealed class Catalog(Store store)
         var found = new List<Scene>();
         reserved.Clear();
         // Reserve generator aliases even when a built-in preview needs repair.
-        reserved.UnionWith(["meridian", "orbital", "orbital-megastructure", "rt64", "mirror", "studio"]);
+        reserved.UnionWith(["meridian", "orbital", "orbital-megastructure", "rt64", "crystal-cavern", "cavern", "mirror", "studio"]);
         string folder = store.Paths.Library;
         try
         {

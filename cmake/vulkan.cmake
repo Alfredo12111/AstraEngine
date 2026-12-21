@@ -13,17 +13,24 @@ set(SPVDIR "${CMAKE_CURRENT_BINARY_DIR}/shaders")
 file(MAKE_DIRECTORY "${SPVDIR}")
 find_package(Python3 COMPONENTS Interpreter REQUIRED)
 set(module_list)
-foreach(module trace history map glyph)
+foreach(module trace history map glyph optics)
   set(src "${CMAKE_CURRENT_SOURCE_DIR}/shaders/${module}.comp")
+  set(options)
+  set(extra_deps)
+  if(module STREQUAL "optics")
+    set(src "${CMAKE_CURRENT_SOURCE_DIR}/shaders/trace.comp")
+    set(options -DASTRA_OPTICS=1)
+    set(extra_deps engine/environment/waves.inl engine/environment/mist.inl engine/render/optics.inl engine/render/facets.inl)
+  endif()
   set(spv "${SPVDIR}/${module}.spv")
   set(verify)
   if(ASTRA_SPIRV_VAL)
     set(verify COMMAND "${ASTRA_SPIRV_VAL}" --target-env vulkan1.3 "${spv}")
   endif()
   add_custom_command(OUTPUT "${spv}"
-    COMMAND "${ASTRA_GLSLANG}" -V --target-env vulkan1.3 "-I${CMAKE_CURRENT_SOURCE_DIR}/shaders" -o "${spv}" "${src}"
+    COMMAND "${ASTRA_GLSLANG}" ${options} -V --target-env vulkan1.3 "-I${CMAKE_CURRENT_SOURCE_DIR}/shaders" -o "${spv}" "${src}"
     ${verify}
-    DEPENDS "${src}" "${CMAKE_CURRENT_SOURCE_DIR}/shaders/shared.glsl" "${CMAKE_CURRENT_SOURCE_DIR}/engine/environment/atmosphere.inl" VERBATIM)
+    DEPENDS "${src}" ${extra_deps} "${CMAKE_CURRENT_SOURCE_DIR}/shaders/shared.glsl" "${CMAKE_CURRENT_SOURCE_DIR}/engine/environment/atmosphere.inl" VERBATIM)
   list(APPEND module_list "${spv}")
   if(NOT module STREQUAL "glyph")
     # One GLSL source per stage. Outdoor shaders keep intermediate ray

@@ -11,14 +11,15 @@ import tempfile
 import zipfile
 
 from rt64_collection import still_paths
+from cavern_collection import still_paths as cavern_stills
 
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
-VERSION = 'Astra-2.0.0'
-SOURCE = 'https://github.com/Alfredo12111/AstraEngine/blob/v' + VERSION.removeprefix('Astra-') + '/'
+VERSION = 'Astra-2.1.0'
+SOURCE = 'https://github.com/Alfredo12111/AstraEngine/blob/main/'
 STAMP = (2026, 1, 1, 0, 0, 0)
 WIN = ('launch.ps1', 'Apply-Wallpaper.ps1', 'Explore.cmd', 'Inspector.cmd', 'Terminal.cmd', 'Library.cmd',
-       'RT-64.cmd', 'RT-64 Terminal.cmd', 'RT-64 Wallpaper.cmd')
+       'RT-64.cmd', 'RT-64 Terminal.cmd', 'RT-64 Wallpaper.cmd', 'Selenite.cmd')
 MANIFEST = 'SHA256SUMS.txt'
 
 
@@ -62,7 +63,7 @@ def shared_files():
                  'docs/BUILD.md', 'docs/TOUR.md', 'docs/GALLERY.md', 'docs/TESTING.md', 'docs/SETTINGS.md', 'docs/SCENES.md',
                  'docs/VALIDATION.md', 'docs/ARCHITECTURE.md',
                  'docs/THIRD-PARTY.md', 'docs/WALLPAPER.md', 'benchmarks/README.md',
-                 'docs/RT64.md', 'benchmarks/rt64/README.md']:
+                 'docs/RT64.md', 'docs/CAVERN.md', 'benchmarks/rt64/README.md']:
         include(docs, name)
     include(docs, 'gallery/rt64/README.md', 'tools/rt64-gallery.md.in')
     collect(docs, 'licenses/*.txt', 'licenses/*.md', 'assets/fonts/*.ttf', 'assets/fonts/OFL.txt',
@@ -73,14 +74,28 @@ def shared_files():
             'wallpaper/meridian-*.grid.json', 'gallery/rt64/*.png', 'gallery/rt64/*.txt',
             'gallery/rt64/*.grid.json', 'wallpaper/rt64/*.png', 'wallpaper/rt64/*.txt',
             'wallpaper/rt64/*.ans', 'wallpaper/rt64/*.grid.json', 'benchmarks/rt64/*.json',
-            'benchmarks/studio/*.json', 'benchmarks/rt64/frames/index.json','benchmarks/rt64/frames/*.png',
+            'benchmarks/studio/*.json', 'benchmarks/crystal-cavern/*.json',
+            'benchmarks/rt64/frames/index.json','benchmarks/rt64/frames/*.png',
             'benchmarks/rt64/frames/*.grid.json','benchmarks/rt64/frames/*.txt')
     if sum(PurePosixPath(key).parent == PurePosixPath('gallery') and key.endswith('.png') for key in docs) != 9:
         raise ValueError('Generate all nine reference frames with tools/art.py --gallery first.')
     images = {name for name in docs if name.startswith(('gallery/rt64/', 'wallpaper/rt64/')) and name.endswith('.png')}
     if images != still_paths():
         raise ValueError(f'Unexpected RT-64 release set: {images ^ still_paths()}')
-    if sum(name.startswith('assets/library/') and name.endswith('.grid.json') for name in docs) < 2:
+    # Keep the published 2.0 gallery usable as a source. Include Selenite
+    # only as a complete, replayable set of named plates. Never glob movies
+    # or private render experiments into a release archive.
+    prints = cavern_stills()
+    files = {Path(name).with_suffix(ext).as_posix() for name in prints
+             for ext in ('.png', '.txt', '.grid.json')}
+    files.update(Path(name).with_suffix('.ans').as_posix() for name in prints if name.startswith('wallpaper/'))
+    present = {name for name in files if (ROOT/name).is_file()}
+    if present == files:
+        for name in sorted(files):
+            include(docs, name)
+    elif present:
+        print('Skipping incomplete Selenite prints. Run tools/art.py --scene crystal-cavern --gallery --stills.')
+    if sum(name.startswith('assets/library/') and name.endswith('.grid.json') for name in docs) < 3:
         raise ValueError('Missing library previews')
     for name in docs:
         if name.endswith('.png'):
@@ -129,22 +144,23 @@ def portable_files(_):
             'assets/library/*.json', 'assets/library/previews/*/*.agz', 'assets/library/previews/*/scene.json',
             'scenes/*.json', 'presets/*.json', 'licenses/*.txt', 'licenses/*.md')
     for name in ('docs/THIRD-PARTY.md', 'docs/SCENES.md', 'docs/SETTINGS.md', 'docs/DESKTOP.md',
-                 'docs/PACKAGES.md', 'dependencies.json', 'tools/validation-lock.json'):
+                 'docs/PACKAGES.md', 'docs/CAVERN.md', 'dependencies.json', 'tools/validation-lock.json'):
         include(data, name)
-    # Guides that fall outside this small download live under the corresponding tag.
+    # Guides that fall outside this small download live in the source repository.
     for key, body in data.items():
         if key.startswith('docs/') and key.endswith('.md'):
             for page in ('RT64.md', 'WALLPAPER.md', 'ARCHITECTURE.md'):
                 body = body.replace(f']({page})'.encode(), f']({SOURCE}docs/{page})'.encode())
             data[key] = body
+    include(data, 'Selenite.cmd')
     native(data)
     items = {'Runtime/' + key: value for key, value in data.items()}
     add_studio(items, 'Runtime/')
     include(items, 'examples/Resonance.astra')
     include(items, 'Start here.txt', 'docs/START.txt')
     cards = json.loads(data['assets/library/index.json'])['scenes']
-    if [s['id'] for s in cards][:2] != ['orbital-megastructure', 'rt64']:
-        raise ValueError('Expected both original environments')
+    if [s['id'] for s in cards][:3] != ['orbital-megastructure', 'rt64', 'crystal-cavern']:
+        raise ValueError('Expected all three built-in environments')
     for scene in cards:
         directory = 'assets/library/previews/' + scene['id'] + '/'
         cameras = json.loads(data[directory + 'scene.json'])['cameras']
@@ -154,7 +170,7 @@ def portable_files(_):
         for i in range(len(cameras)):
             if directory + f'{i:02}.agz' not in data:
                 raise ValueError('Missing preview for ' + ids[i])
-        if scene['id'] in ('orbital-megastructure', 'rt64') and directory + 'motion.agz' not in data:
+        if scene in cards[:3] and directory + 'motion.agz' not in data:
             raise ValueError('Missing motion preview')
     return items
 
@@ -164,7 +180,7 @@ def gallery_files(shared):
              if key.startswith(('gallery/', 'wallpaper/', 'benchmarks/rt64/frames/')) or key == 'benchmarks/rt64/checks.json'}
     # Include replay steps and the full index without a dependency on the source checkout.
     files['README.md'] = shared['docs/GALLERY.md'].replace(b'](../tools/', f']({SOURCE}tools/'.encode())
-    for name in ('TOUR.md', 'RT64.md'):
+    for name in ('TOUR.md', 'RT64.md', 'CAVERN.md'):
         files['README.md'] = files['README.md'].replace(f']({name}'.encode(), f']({SOURCE}docs/{name}'.encode())
     return files
 
@@ -182,7 +198,7 @@ def native(items):
     include(items, 'ascii-render.exe', '.build/release/ascii-render.exe')
     if not items['ascii-render.exe'].startswith(b'MZ'):
         raise ValueError('Windows executable missing')
-    for stage in ['trace', 'history', 'map', 'glyph', 'trace.stable', 'history.stable', 'map.stable']:
+    for stage in ['trace', 'history', 'map', 'glyph', 'trace.stable', 'optics.stable', 'history.stable', 'map.stable']:
         filename = 'shaders/' + stage + '.spv'
         include(items, filename, '.build/release/' + filename)
         if not items[filename].startswith(b'\x03\x02\x23\x07'):

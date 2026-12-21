@@ -1,5 +1,7 @@
 # Meridian measurements · Astra 1.0
 
+For Selenite, see the [2.1 test results](../docs/TESTING.md#cavern-checks), [renderer measurements](crystal-cavern/performance.json) and [reproduction guide](../docs/CAVERN.md#measurements-on-the-target-gpu).
+
 For the second environment and the 1.1 regression results, see [RT-64 performance and validation](rt64/README.md). The figures below are retained from the original release.
 
 All measurements here are from this workstation. Windows x64, Core i5-11400F (six physical cores), 16 GB RAM, GeForce RTX 5060 Ti 16 GB, Vulkan 1.4.351, NVIDIA driver 617.42. Release MSVC 19.34.31937, C++20, `/O2 /Ob2 /DNDEBUG /MT`, SSE2 CPU traversal, six workers by default, glslang 15.1.0 with Vulkan 1.3 target. The JSON files linked in each row are the underlying reports. Hardware, competing desktop load, terminal host, power state and caches all affect the result.

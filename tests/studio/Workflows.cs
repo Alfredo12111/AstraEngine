@@ -107,10 +107,32 @@ internal static partial class Program
         await Wait(() => window.Engine.Current == null && !window.Transport.IsVisible, "Close active viewer");
         Require(!Alive(live.Pid), "Stopped viewer still running");
         window.Width = 1280; window.Height = 838;
+        window.Go(Page.Library);
+        window.Select(window.Scenes[2]);
+        await Wait(() => window.LoadedPlate && window.Selection?.Id == "crystal-cavern", "Select Selenite");
+        var lake = window.Selection!;
+        window.Camera.SelectedValue = "spring";
+        await Wait(() => window.LoadedPlate && lake.Profile.Camera == "spring", "Spring view");
+        Press(window.Customize);
+        Field<Slider>("Flow speed").Value = .73;
+        Field<Slider>("Caustic light").Value = 1.62;
+        Field<Slider>("Refraction steps").Value = 8;
+        Field<Slider>("Mist density").Value = .62;
+        Field<ComboBox>("Palette").SelectedIndex = 1;
+        Require(lake.Profile.Palette == "silver" && lake.Profile.Hydrology is
+            { Flow: .73, Caustics: 1.62, Interfaces: 8, Mist: .62 }, "Cavern widgets did not update their profile");
+        Require(!window.Options.Children.OfType<Slider>().Any(s => AutomationProperties.GetName(s) == "Snowfall"),
+            "Cavern inherited winter controls");
+        await Probe("Cavern");
+        var silver = Pixels((BitmapSource)window.Artwork.Source);
+        for (int i = 0; i < silver.Length; i += 3)
+            Require(silver[i] == silver[i + 1] && silver[i] == silver[i + 2], "Unexpected hue in monochrome proof");
+        await snapshot("silver");
+        Press(window.LibraryNav);
         var example = Path.Combine(store.Paths.Examples, "Resonance.astra");
         Require(File.Exists(example), "Missing example " + example);
         await window.AddPackage(example);
-        await Wait(() => window.Scenes.Count == 3 && window.LoadedPlate && window.Scenes.All(s => s.Thumbnail != null), "Package opened");
+        await Wait(() => window.Scenes.Count == 4 && window.LoadedPlate && window.Scenes.All(s => s.Thumbnail != null), "Package opened");
         Press(window.CloseToast);
         await snapshot("imported");
         var installed = window.Selection!;
@@ -128,7 +150,7 @@ internal static partial class Program
         Press((Button)window.SheetActions.Children[0]);
         Require(Directory.Exists(installed.InstalledAt), "Removed without confirmation");
         Press((Button)window.SheetActions.Children[1]);
-        await Wait(() => window.Ready && window.Scenes.Count == 2, "Remove imported scene");
+        await Wait(() => window.Ready && window.Scenes.Count == 3, "Remove imported scene");
         Require(!Directory.Exists(installed.InstalledAt) && File.Exists(example), "Removal changed source");
         Say("PASS visual workflow, pixel-exact preview, live controls, camera, package and removal");
     }

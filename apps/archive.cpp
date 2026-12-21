@@ -24,6 +24,7 @@ std::string encode(const Grid& grid,const Atlas& atlas,const Options& o){
         {"family","JetBrains Mono 2.304"},{"font",o.weight},{"glyphWidth",atlas.width},{"glyphHeight",atlas.height},
         {"atlas",std::to_string(atlas.signature())},{"background","000000"},
         {"text",std::move(glyphs)},{"rgb",std::move(inkRows)}};
+    if(atlas.tight)data["tight"]=true;
     return data.dump(1)+"\n";
 }
 Grid decode(const J& j,Options& o,Atlas& atlas){
@@ -37,7 +38,8 @@ Grid decode(const J& j,Options& o,Atlas& atlas){
     int w=dim("columns",1,2048),h=dim("rows",1,1024);
     o.width=dim("width",1,16384);o.height=dim("height",1,16384);o.glyphW=dim("glyphWidth",5,96);o.glyphH=dim("glyphHeight",9,160);
     require(w*o.glyphW<=o.width&&h*o.glyphH<=o.height&&Size(o.width)*o.height<=67108864,"/","invalid raster dimensions");
-    atlas.build(o.font(),o.glyphW,o.glyphH);
+    o.tight=boolean(j,"tight",false,"");
+    atlas.build(o.font(),o.glyphW,o.glyphH,"",o.tight);
     require(string(j,"atlas","","",true)==std::to_string(atlas.signature()),"/atlas","font mask mismatch");
     const auto& rows=array(j,"text",h);const auto& colors=array(j,"rgb",h);
     require(int(rows.size())==h&&int(colors.size())==h,"/text","invalid row count");

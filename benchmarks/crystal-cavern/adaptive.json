@@ -1,0 +1,160 @@
+{
+  "scene": "crystal-cavern",
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "method": "Windows x64 with headless diagnostic readback. Both runs used the same path, camera time and settings. The first used the sampling controller from 2.0. The second reduced paths per probe before removing subcell positions. Only the revised build counted tier changes. Timing and automatic tier selection depend on load.",
+  "units": {
+    "tiers": "frames per sampling tier, starting at full quality",
+    "primaryPerCell": "primary rays per cell, mean",
+    "reuse": "percent of cells reusing history",
+    "glyph": "percent of active pairs changing character",
+    "large": "percent of active pairs changing ink by more than 0.18",
+    "ink": "mean absolute active-pair ink change",
+    "p95": "95th percentile completion interval, ms"
+  },
+  "cases": [
+    {
+      "command": "ascii-render benchmark --config presets/cavern-live.json --backend vulkan --preset passage --time 0 --width 1920 --height 1080 --fps 30 --frames 480 --adaptive --diagnostics --report result.json",
+      "before": {
+        "tiers": [
+          480,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "primaryPerCell": 36,
+        "reuse": 98.5152,
+        "glyph": 5.349208,
+        "large": 0.07982,
+        "ink": 0.0076811,
+        "p95": 18.02
+      },
+      "after": {
+        "tiers": [
+          447,
+          33,
+          0,
+          0,
+          0,
+          0
+        ],
+        "changes": 1,
+        "primaryPerCell": 35.17,
+        "reuse": 98.3093,
+        "glyph": 5.504491,
+        "large": 0.08157,
+        "ink": 0.0077395,
+        "p95": 18.94
+      }
+    },
+    {
+      "command": "ascii-render benchmark --config presets/cavern-live.json --backend vulkan --preset forest --time 26 --width 1920 --height 1080 --fps 60 --frames 728 --target-ms 14 --adaptive --diagnostics --report result.json",
+      "before": {
+        "tiers": [
+          181,
+          547,
+          0,
+          0,
+          0,
+          0
+        ],
+        "primaryPerCell": 13.46,
+        "reuse": 98.2143,
+        "glyph": 1.400348,
+        "large": 0.00887,
+        "ink": 0.0018536,
+        "p95": 18.87
+      },
+      "after": {
+        "tiers": [
+          7,
+          721,
+          0,
+          0,
+          0,
+          0
+        ],
+        "changes": 1,
+        "primaryPerCell": 24.12,
+        "reuse": 99.8626,
+        "glyph": 0.341776,
+        "large": 0,
+        "ink": 0.0013023,
+        "p95": 13.3
+      }
+    },
+    {
+      "command": "ascii-render benchmark --config presets/cavern-live.json --backend vulkan --preset passage --time 0 --width 3440 --height 1440 --fps 30 --frames 480 --adaptive --diagnostics --report result.json",
+      "before": {
+        "tiers": [
+          94,
+          386,
+          0,
+          0,
+          0,
+          0
+        ],
+        "primaryPerCell": 11.88,
+        "reuse": 96.7628,
+        "glyph": 9.035717,
+        "large": 0.3918,
+        "ink": 0.014028,
+        "p95": 38.44
+      },
+      "after": {
+        "tiers": [
+          7,
+          29,
+          444,
+          0,
+          0,
+          0
+        ],
+        "changes": 2,
+        "primaryPerCell": 13.07,
+        "reuse": 97.8335,
+        "glyph": 8.742938,
+        "large": 0.23273,
+        "ink": 0.0122632,
+        "p95": 23.74
+      }
+    },
+    {
+      "command": "ascii-render benchmark --config presets/cavern-wallpaper.json --backend vulkan --preset wallpaper --time 26 --width 3840 --height 2160 --fps 24 --frames 480 --adaptive --diagnostics --report result.json",
+      "before": {
+        "tiers": [
+          94,
+          386,
+          0,
+          0,
+          0,
+          0
+        ],
+        "primaryPerCell": 9.53,
+        "reuse": 98.5417,
+        "glyph": 2.524183,
+        "large": 0.01415,
+        "ink": 0.0054843,
+        "p95": 33.81
+      },
+      "after": {
+        "tiers": [
+          7,
+          473,
+          0,
+          0,
+          0,
+          0
+        ],
+        "changes": 1,
+        "primaryPerCell": 12.18,
+        "reuse": 99.7917,
+        "glyph": 1.816734,
+        "large": 0.00123,
+        "ink": 0.0045235,
+        "p95": 17.5
+      }
+    }
+  ]
+}

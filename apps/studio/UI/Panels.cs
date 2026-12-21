@@ -54,14 +54,37 @@ public partial class MainWindow
             if (data.Base == "rt64")
                 Slide(Options, "Forest density", p.Forest, .05, 2, .05, n => { p.Forest = n; Save(); }, "×");
         }
-        if (data.Base is "orbital-megastructure" or "rt64")
+        if (p.Hydrology is { } water)
+        {
+            Group(Options, "Crystal optics");
+            Pick(Options, "Palette", [new("Scene colors", "original"), new("Monochrome", "silver"),
+                    new("Steel", "steel"), new("Amber", "amber")],
+                p.Palette, n => { p.Palette = n; Save(); });
+            Slide(Options, "Sparkle", water.Sparkle, 0, 3, .01, n => { water.Sparkle = n; Save(); });
+            Slide(Options, "Transparency", water.Transparency, 0, 3, .01, n => { water.Transparency = n; Save(); });
+            Slide(Options, "Refraction steps", water.Interfaces, 1, 12, 1, n => { water.Interfaces = (int)n; Save(); });
+            Toggle(Options, "Trace reflections", water.Reflect, on => { water.Reflect = on; Save(); });
+            Hint(Options, "Quality and higher trace a second ray for reflected detail.");
+            Group(Options, "Water");
+            Slide(Options, "Flow speed", water.Flow, 0, 3, .01, n => { water.Flow = n; Save(); }, "×", "Still");
+            Slide(Options, "Lake ripples", water.Ripples, 0, 3, .01, n => { water.Ripples = n; Save(); });
+            Slide(Options, "Waterfalls", water.Falls, 0, 3, .01, n => { water.Falls = n; Save(); });
+            Slide(Options, "Caustic light", water.Caustics, 0, 3, .01, n => { water.Caustics = n; Save(); });
+            Group(Options, "Atmosphere and life");
+            Slide(Options, "Mist density", water.Mist, 0, 3, .01, n => { water.Mist = n; Save(); });
+            Slide(Options, "Visibility", water.Visibility, 20, 20000, 10, n => { water.Visibility = n; Save(); }, " m");
+            Slide(Options, "Mist samples", water.Steps, 3, 48, 1, n => { water.Steps = (int)n; Save(); });
+            Slide(Options, "Suspended particles", water.Particles, 0, 3, .01, n => { water.Particles = n; Save(); });
+            Slide(Options, "Bioluminescence", water.Biology, 0, 3, .01, n => { water.Biology = n; Save(); });
+        }
+        if (data.Base is "orbital-megastructure" or "rt64" or "crystal-cavern")
         {
             Group(Options, "Structure");
             Picker<int>(Options, "Geometry detail", [new("Low", 0), new("Medium", 1), new("Full", 2)],
                 p.Detail, n => { p.Detail = n; Save(); });
         }
         Group(Options, "Light and type");
-        if (p.Weather == null) Slide(Options, "Starfield", p.Stars, 0, 3, .01, n => { p.Stars = n; Save(); });
+        if (p.Weather == null && p.Hydrology == null) Slide(Options, "Starfield", p.Stars, 0, 3, .01, n => { p.Stars = n; Save(); });
         Slide(Options, "Sun intensity", p.Sun, 0, Math.Max(p.Sun, 4), .01, n => { p.Sun = n; Save(); });
         Slide(Options, "Sky intensity", p.Sky, 0, Math.Max(p.Sky, 4), .01, n => { p.Sky = n; Save(); });
         Slide(Options, "Exposure", p.Exposure, .01, Math.Max(p.Exposure, 6), .01, n => { p.Exposure = n; Save(); });

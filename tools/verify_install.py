@@ -2,6 +2,7 @@
 import argparse
 import gzip
 from preview_library import verify as validate_stream
+from cavern_collection import still_paths as cavern_stills
 from hashlib import sha256
 import json
 import os
@@ -65,12 +66,12 @@ def additional_card(base, exe, temp):
     catalogue.write_text(json.dumps(data),encoding='utf8')
     menu = invoke('library')
     check(b'armillary | Armillary / Test scene | resonance | 256x80 ASCII preview | 36s wallpaper' in menu
-          and b'rt64 |' in menu and b'orbital-megastructure |' in menu, 'Could not register a third preview')
+          and b'crystal-cavern |' in menu and b'rt64 |' in menu and b'orbital-megastructure |' in menu, 'Could not register an additional preview')
     check(b'resonance |' in invoke('views','--scene','armillary'),'Missing custom camera')
     exact = invoke('replay','--input',grid)
     check(exact.splitlines()==[s.encode('ascii') for s in json.loads(grid.read_bytes())['text']],
-          'Third preview replay failed')
-    print('A third library project and its ASCII preview loaded in an isolated copy.',flush=True)
+          'Additional preview replay failed')
+    print('An additional library project and its ASCII preview loaded in an isolated copy.',flush=True)
 
 
 def verify(directory, vulkan=False, gallery=None):
@@ -87,6 +88,8 @@ def verify(directory, vulkan=False, gallery=None):
         check((base/'Astra.exe').is_file() and (base/'examples/Resonance.astra').is_file(),
               'Missing application or example package')
         base = base/'Runtime'
+        check((base/'Selenite.cmd').is_file() and (base/'presets/cavern-live.json').is_file(),
+              'Missing direct cavern viewer or live settings')
     exe = base / ('ascii-render.exe' if os.name == 'nt' else 'ascii-render')
     with tempfile.TemporaryDirectory(prefix='Astra isolated run ') as scratch:
         temp = Path(scratch)
@@ -100,7 +103,7 @@ def verify(directory, vulkan=False, gallery=None):
         run('help')
         run('devices')
         library=run('library')
-        check(b'orbital-megastructure' in library and b'rt64' in library and library.count(b'ASCII preview')>=2,
+        check(b'orbital-megastructure' in library and b'rt64' in library and b'crystal-cavern' in library and library.count(b'ASCII preview')>=3,
               'Missing catalogue entry or thumbnail')
         cards = json.loads((base/'assets/library/index.json').read_bytes())['scenes']
         all_views = {}
@@ -123,6 +126,14 @@ def verify(directory, vulkan=False, gallery=None):
                         check(validate_stream(clip, 120) == data, 'Poster and motion preview differ')
                 print(f"Validated {len(descriptor['cameras'])} cameras and opening clip for {card['title']}.", flush=True)
         additional_card(base,exe,temp)
+        cavern=all_views['crystal-cavern']
+        check(len(cavern.splitlines())>=24 and all(name+b' |' in cavern
+              for name in [b'confluence',b'forest',b'spring',b'passage',b'drift',b'tide',b'race']),
+              'Missing cavern views')
+        lake=run('terminal','--scene','cavern','--backend','cpu','--detail',0,'--single-frame','--no-color',
+                 '--columns',124,'--rows',48,'--preset','submerged','--mist',.81).splitlines()
+        check(len(lake)==48 and all(len(line)==124 and all(32<=ch<=126 for ch in line) for line in lake)
+              and len(set(b''.join(lake)))>8, 'Invalid Selenite terminal output')
         views=all_views['rt64']
         check(b'barrow |' in views and b'turboprop |' in views and len(views.splitlines())>=30, 'Missing views')
         winter=run('terminal','--scene','rt64','--backend','cpu','--time',36,'--single-frame','--no-color',
@@ -136,6 +147,7 @@ def verify(directory, vulkan=False, gallery=None):
               any(ch != 32 for line in data for ch in line), 'Invalid character output')
         run('validate', '--scene', base/'scenes/meridian.json', '--backend', 'cpu', '--columns', 104, '--rows', 40)
         if vulkan:
+            run('validate', '--scene', 'crystal-cavern', '--backend', 'vulkan', '--columns', 144, '--rows', 54)
             run('validate', '--scene', 'rt64', '--backend', 'vulkan', '--columns', 144, '--rows', 54)
             run('validate', '--backend', 'vulkan', '--columns', 144, '--rows', 54)
         for i, project in enumerate(('resonance', base/'scenes/dial.json', base/'assets/models/crystal.gltf')):
@@ -150,6 +162,10 @@ def verify(directory, vulkan=False, gallery=None):
             return
         if gallery:
             base = gallery.resolve(strict=True)
+        cavern_plates = cavern_stills()
+        if any((base/name).is_file() for name in cavern_plates):
+            for name in cavern_plates:
+                check((base/name).is_file(), 'Missing gallery plate ' + name)
         count = 0
         streams = 0
         live = 'benchmarks/rt64/frames'

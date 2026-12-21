@@ -10,6 +10,7 @@ $params=@($args)
 if (!$params.Count) {
     if ($exe -match '\\(cpu|rt)\\ascii-render.exe$') { $params=@('terminal') } else { $params=@('desktop') }
 }
+if ($params[0] -eq 'cavern') { $params=@('desktop','--config',(Join-Path $PSScriptRoot 'presets\cavern-live.json'))+@($params | Select-Object -Skip 1) }
 if ($params[0] -eq 'rt64') { $params=@('desktop','--config',(Join-Path $PSScriptRoot 'presets\rt64-live.json'))+@($params | Select-Object -Skip 1) }
 if ($params[0] -eq 'watch') {
     $params=@('desktop','--fullscreen','--config',(Join-Path $PSScriptRoot 'presets\rt64-watch.json'))+@($params | Select-Object -Skip 1)

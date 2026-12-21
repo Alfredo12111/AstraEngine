@@ -18,7 +18,7 @@ internal static partial class Program
     private static Store store = null!;
     private static Catalog catalog = null!;
     private static Renderer renderer = null!;
-    private static Scene orbit = null!, winter = null!;
+    private static Scene orbit = null!, winter = null!, cavern = null!;
     private static Preferences preferences = null!;
     private static readonly Stopwatch clock = Stopwatch.StartNew();
     private static void Say(string message) => Console.WriteLine($"{clock.Elapsed.TotalSeconds:F2}s   {message}");
@@ -62,8 +62,10 @@ internal static partial class Program
                 renderer = new Renderer(store);
                 renderer.Ended += r => Say($"{r.Plan.Label} {r.Plan.Name} ended {(r.Cancelled ? "by request" : r.Error ?? "ok")}");
                 var collection = catalog.Discover();
-                Require(collection.Count == 2, "Initial library. " + string.Join(" ", store.Notices));
-                orbit = collection[0]; winter = collection[1];
+                Require(collection.Count == 3, "Initial library. " + string.Join(" ", store.Notices));
+                orbit = collection[0]; winter = collection[1]; cavern = collection[2];
+                Require(orbit.Id == "orbital-megastructure" && winter.Id == "rt64" &&
+                    cavern.Id == "crystal-cavern" && cavern.Data.Hydrology != null, "Unexpected library order");
                 preferences = new Preferences { Folder = Path.Combine(store.Paths.Home, "Gallery α"), WindowWidth = 1024, WindowHeight = 576 };
                 if (args.Contains("--data")) await CheckData();
                 if (args.Contains("--live")) await CheckLive();
@@ -90,7 +92,7 @@ internal static partial class Program
     private static async Task CheckData()
     {
         int count = 0;
-        foreach (var scene in new[] { orbit, winter })
+        foreach (var scene in new[] { orbit, winter, cavern })
         {
             foreach (var camera in scene.Data.Cameras)
             {
@@ -108,7 +110,7 @@ internal static partial class Program
             motion.Copy(motion.Frames - 1, other);
             Require(!first.SequenceEqual(other), "Motion sample is frozen");
         }
-        Say($"{count} camera plates and two animated grids validated");
+        Say($"{count} camera plates and three animated grids validated");
         store.Save(preferences);
         Require(store.LoadPreferences() == preferences, "Global settings changed");
         var old = orbit.Profile.Copy();
@@ -118,14 +120,37 @@ internal static partial class Program
         store.Save(orbit);
         winter.Profile.Weather!.Snow = 2.6;
         store.Save(winter);
+        var original = cavern.Profile.Copy();
+        var water = cavern.Profile.Hydrology!;
+        water.Sparkle = .8; water.Transparency = .55; water.Flow = .75; water.Ripples = 1.6;
+        water.Falls = 1.4; water.Caustics = 1.8; water.Mist = .39; water.Visibility = 850;
+        water.Particles = 1.9; water.Biology = .3; water.Steps = 9; water.Interfaces = 6; water.Reflect = false;
+        cavern.Profile.Palette = "silver";
+        cavern.Profile.Camera = "spring";
+        cavern.Profile.WallpaperCamera = "submerged";
+        store.Save(cavern);
+        Require(cavern.Data.Hydrology!.Reflect && original.Hydrology!.Reflect,
+            "Scene edits leaked into the descriptor or its backup");
+        foreach (var mode in new[] { Mode.Viewer, Mode.Terminal, Mode.Wallpaper, Mode.Export })
+        {
+            var request = mode == Mode.Export ? new ExportPlan { Camera = "passage", Width = 1920, Height = 1080,
+                Path = Path.Combine(preferences.Folder, "lake.png") } : null;
+            var args = RenderPlan.Create(cavern, preferences, mode, export: request).Arguments;
+            foreach (var name in new[] { "sparkle", "transparency", "flow", "ripples", "falls", "caustics",
+                "mist", "water-visibility", "particles", "biology", "mist-steps", "interfaces", "no-reflections", "palette" })
+                Require(args.Contains("--" + name), "Control missing in " + mode + " / " + name);
+            Require(!args.Contains("--snow") && !args.Contains("--stars"), "Incompatible environment controls");
+        }
         var copy = catalog.Discover();
-        Require(copy[0].Profile == orbit.Profile && copy[1].Profile == winter.Profile, "Independent scene settings");
+        Require(copy[0].Profile == orbit.Profile && copy[1].Profile == winter.Profile && copy[2].Profile == cavern.Profile, "Independent scene settings");
         File.WriteAllText(store.Paths.Profile(orbit.Id), "{corrupt");
         copy = catalog.Discover();
-        Require(copy[0].Profile == old && copy[1].Profile == winter.Profile, "Per-scene defaults");
+        Require(copy[0].Profile == old && copy[1].Profile == winter.Profile && copy[2].Profile == cavern.Profile, "Per-scene defaults");
         Require(store.Drain().Length == 1, "Report corruption once");
         File.WriteAllText(store.Paths.Preferences, "{\"fps\":900}");
         Require(store.LoadPreferences().Fps == 30 && store.Drain().Length == 1, "Recover global settings");
+        cavern.Profile = original;
+        store.Save(cavern);
         orbit.Profile = old;
         winter.Profile = SceneProfile.From(winter.Listing, winter.Data);
         store.Save(winter);
@@ -134,13 +159,13 @@ internal static partial class Program
         var example = Path.Combine(root, "examples/Resonance.astra");
         if (!File.Exists(example)) example = Path.GetFullPath("examples/Resonance.astra");
         var good = await packages.Import(example, default);
-        Require(!good.BuiltIn && good.Data.Cameras.Length == 2 && catalog.Discover().Count == 3, "Third scene");
+        Require(!good.BuiltIn && good.Data.Cameras.Length == 2 && catalog.Discover().Count == 4, "Imported scene");
         Require(CellStream.Load(good.Poster("detail")).Frames == 1, "Generated model thumbnail");
         await Reject(() => packages.Import(example, default));
         await Reject(() => { packages.Remove(orbit); return Task.CompletedTask; });
         var model = Path.Combine(good.InstalledAt!, "assets/crystal.gltf");
         File.AppendAllText(model, " ");
-        Require(catalog.Discover().Count == 2 && store.Drain().Length == 1, "Tamper detection");
+        Require(catalog.Discover().Count == 3 && store.Drain().Length == 1, "Tamper detection");
         packages.Remove(good);
         Require(File.Exists(example) && !Directory.Exists(good.InstalledAt), "Source removal boundary");
         foreach (var name in new[] { "../escaped.obj", @"assets\..\payload.obj", "assets/cOn.stl", "assets/autorun.bat",
@@ -195,11 +220,11 @@ internal static partial class Program
             catch (OperationCanceledException) { }
         }
         Require(!Directory.EnumerateDirectories(store.Paths.Home, "staging-*").Any() &&
-            catalog.Discover().Count == 2 && renderer.Current == null, "A failed import left state behind");
+            catalog.Discover().Count == 3 && renderer.Current == null, "A failed import left state behind");
         var fromFolder = await packages.Import(manifest, default);
-        Require(fromFolder.Id == good.Id && catalog.Discover().Count == 3, "Folder install after rejection");
+        Require(fromFolder.Id == good.Id && catalog.Discover().Count == 4, "Folder install after rejection");
         packages.Remove(fromFolder);
-        Require(File.Exists(mesh) && catalog.Discover().Count == 2, "Removed original project");
+        Require(File.Exists(mesh) && catalog.Discover().Count == 3, "Removed original project");
         Say("Archive and folder install, version checks, missing models, cancellation and import recovery passed");
     }
     private static RenderPlan Hidden(Scene scene)
@@ -223,7 +248,7 @@ internal static partial class Program
     private static async Task CheckLive()
     {
         int previous = 0;
-        foreach (var scene in new[] { orbit, winter, orbit, winter })
+        foreach (var scene in new[] { orbit, cavern, winter, orbit, winter, cavern })
         {
             var session = await Play(Hidden(scene));
             if (previous != 0) Require(!Alive(previous), "Two renderers alive");
@@ -244,16 +269,19 @@ internal static partial class Program
         var broken = Hidden(orbit);
         var failed = await renderer.Start(broken with { Arguments = [.. broken.Arguments, "--preset", "missing-view"] });
         Require((await failed.Completion).Error is { Length: > 0 }, "Renderer failure not reported");
-        var early = await renderer.Start(Hidden(winter));
-        await renderer.Stop();
-        Require(!Alive(early.Pid), "Orphaned loading job");
+        foreach (var item in new[] { winter, cavern })
+        {
+            var early = await renderer.Start(Hidden(item));
+            await renderer.Stop();
+            Require(!Alive(early.Pid), "Orphaned loading job");
+        }
         await Play(Hidden(orbit));
         await renderer.Stop();
         Say("Switch, pause, fullscreen, capture, recovery and shutdown passed");
     }
     private static async Task CheckTerminal()
     {
-        foreach (var scene in new[] { orbit, winter })
+        foreach (var scene in new[] { orbit, winter, cavern })
         {
             var session = await Play(RenderPlan.Create(scene, preferences, Mode.Terminal) with { HiddenConsole = true });
             await renderer.Send("pause");
@@ -266,21 +294,25 @@ internal static partial class Program
     }
     private static async Task CheckWallpaper()
     {
-        foreach (var scene in new[] { orbit, winter })
+        int prior = 0;
+        foreach (var scene in new[] { orbit, winter, cavern })
         {
             var session = await Play(RenderPlan.Create(scene, preferences, Mode.Wallpaper));
+            if (prior > 0) Require(!Alive(prior), "Previous wallpaper retained");
+            prior = session.Pid;
             Require(session.Host is "Progman" or "WorkerW", "Missing wallpaper host");
             await renderer.Send("pause"); await Wait(() => session.Paused, "Wallpaper pause");
             await renderer.Send("resume"); await Wait(() => !session.Paused, "Wallpaper resume");
             await Task.Delay(600);
         }
         await renderer.Stop();
-        Say("Both wallpapers verified and removed");
+        Require(!Alive(prior), "Wallpaper process retained");
+        Say("All three wallpapers verified and removed");
     }
 
     private static async Task CheckExports()
     {
-        foreach (var scene in new[] { orbit, winter })
+        foreach (var scene in new[] { orbit, winter, cavern })
         {
             foreach (string ext in new[] { ".png", ".ans", ".txt", ".json", ".mp4" })
             {

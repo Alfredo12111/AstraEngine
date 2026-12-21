@@ -42,13 +42,19 @@ void help(){
   ascii-render desktop --library | --scene rt64 --wallpaper-mode | --scene meridian
 
 Scene
-  --scene orbital-megastructure | rt64 | studio | mirror | resonance | scene.json | model.gltf
+  --scene orbital-megastructure | rt64 | crystal-cavern | studio | mirror | resonance | scene.json | model.gltf
   --preset inside-ring | crossing | axial-abyss | exterior | industrial | wallpaper
   --config presets/quality.json   --save-scene my-view.json   --seed 42
   --sectors 24..96  --rings 2..5  --lattice 2..8  --detail 0..2  --scale .125..8
   --lights 0..8  --speed 0..20  --motion 0..20  --stars 0..3  --sun x,y,z  --sun-scale N  --sky-scale N
   --eye x,y,z  --target x,y,z  --up x,y,z  --fov 5..155  --ortho HEIGHT
   --time SECONDS  --no-tour  --paused  --loop | --no-loop  --duration SECONDS  --loop-history 0..64
+
+Water and crystals
+  --sparkle 0..3 --transparency 0..3 --flow 0..3 --ripples 0..3 --falls 0..3
+  --caustics 0..3 --mist 0..3 --water-visibility 20..20000 --particles 0..3 --biology 0..3
+  --mist-steps 3..48 --interfaces 1..12 --[no-]reflections
+  --preset confluence | forest | veil | submerged | rift | passage | drift | wallpaper
 
 Outdoor environments
   --fog 0..4 --snow 0..4 --wind 0..4 --visibility 60..5000 --daylight .05..1.5
@@ -67,6 +73,7 @@ Rendering
 
 Characters and output
   --font regular | medium | bold | heavy  --glyph-width 5..64  --glyph-height 9..112
+  --tight | --no-tight   Fit tall glyphs to their ink bounds
   --aspect HEIGHT/WIDTH  --mapper density | edges | shape  --ramp " .:-=+*#%@"
   --palette silver | steel | amber | physical   --color auto | mono | 16 | 256 | truecolor
   --no-color  --exposure N  --contrast N  --edges N  --bloom N  --stability N
@@ -99,7 +106,7 @@ Options parse(int argc,char** argv){
         if(args[i]=="--quality"||(args[i]=="--preset"&&(args[i+1]=="performance"||args[i+1]=="quality")))level=args[i+1];
     }
     loadOptions(o,requested);
-    if(o.command=="wallpaper"&&(o.project.base=="orbital-megastructure"||o.project.base=="rt64"))o.preset="wallpaper";
+    if(o.command=="wallpaper"&&(o.project.base=="orbital-megastructure"||o.project.base=="rt64"||o.project.base=="crystal-cavern"))o.preset="wallpaper";
     if(o.command=="export"&&o.preset.empty()&&o.project.base=="orbital-megastructure")o.preset="wallpaper";
     if(!level.empty())quality(o,level);
     for(Size i=0;i<args.size();++i){
@@ -171,6 +178,8 @@ Options parse(int argc,char** argv){
         else if(key=="--stability")map.stability=float(number(0,1));
         else if(key=="--preset")o.preset=value();
         else if(key=="--quality")value();
+        else if(key=="--tight")o.tight=true;
+        else if(key=="--no-tight")o.tight=false;
         else if(key=="--font"){
             auto w=value();
             if(w=="heavy"||w=="ExtraBold")o.weight="ExtraBold";
@@ -193,16 +202,24 @@ Options parse(int argc,char** argv){
         else if(key=="--lattice")o.generator.lattice=integer(2,8);
         else if(key=="--detail")o.generator.detail=integer(0,2);
         else if(key=="--forest")o.generator.forest=float(number(.05,2));
-        else if(key=="--fog"||key=="--snow"||key=="--wind")weatherSetting(o,key.c_str()+2,float(number(0,4)));
-        else if(key=="--visibility")weatherSetting(o,"visibility",float(number(60,5000)));
-        else if(key=="--cloud-base")weatherSetting(o,"cloudBase",float(number(60,1500)));
-        else if(key=="--air-steps")weatherSetting(o,"steps",float(integer(3,48)));
-        else if(key=="--daylight")weatherSetting(o,"daylight",float(number(.05,1.5)));
-        else if(key=="--interval")weatherSetting(o,"interval",float(number(60,3600)));
+        else if(key=="--sparkle"||key=="--transparency"||key=="--flow"||key=="--ripples"||key=="--falls"||
+                key=="--caustics"||key=="--mist"||key=="--particles"||key=="--biology")
+            environmentSetting(o,"hydrology",key.c_str()+2,float(number(0,3)));
+        else if(key=="--water-visibility")environmentSetting(o,"hydrology","visibility",float(number(20,20000)));
+        else if(key=="--mist-steps")environmentSetting(o,"hydrology","steps",float(integer(3,48)));
+        else if(key=="--interfaces")environmentSetting(o,"hydrology","interfaces",float(integer(1,12)));
+        else if(key=="--reflections"||key=="--no-reflections")
+            environmentSetting(o,"hydrology","reflect",key=="--reflections"?1.f:0.f,true);
+        else if(key=="--fog"||key=="--snow"||key=="--wind")environmentSetting(o,"weather",key.c_str()+2,float(number(0,4)));
+        else if(key=="--visibility")environmentSetting(o,"weather","visibility",float(number(60,5000)));
+        else if(key=="--cloud-base")environmentSetting(o,"weather","cloudBase",float(number(60,1500)));
+        else if(key=="--air-steps")environmentSetting(o,"weather","steps",float(integer(3,48)));
+        else if(key=="--daylight")environmentSetting(o,"weather","daylight",float(number(.05,1.5)));
+        else if(key=="--interval")environmentSetting(o,"weather","interval",float(number(60,3600)));
         else if(key=="--traffic"||key=="--beacons"||key=="--tracking"||key=="--vegetation")
-            weatherSetting(o,key.c_str()+2,1,true);
+            environmentSetting(o,"weather",key.c_str()+2,1,true);
         else if(key=="--no-traffic"||key=="--no-beacons"||key=="--no-tracking"||key=="--no-vegetation")
-            weatherSetting(o,key.c_str()+5,0,true);
+            environmentSetting(o,"weather",key.c_str()+5,0,true);
         else if(key=="--backend"||key=="--device")o.device=value();
         else if(key=="--output")o.output=paths::asPath(value());
         else if(key=="--overwrite")o.overwrite=true;
@@ -351,7 +368,7 @@ float Navigation::phase(const Scene& s,const Options& o)const{
     auto& path=s.path(o.preset);
     // A live winter watch honors the actual interval between overflights.
     // File loops still close on the chosen duration, as does Meridian's orbit.
-    if(!o.loop&&(path.id!="wallpaper"||s.climate.enabled))return -1;
+    if(!o.loop&&(path.id!="wallpaper"||s.climate.enabled||s.hydrology.enabled))return -1;
     double clock=time/(o.duration>0?o.duration:path.seconds);return float(clock-std::floor(clock));
 }
 void Navigation::update(const Scene& s,const Options& o,double dt){

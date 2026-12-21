@@ -7,6 +7,7 @@ For the Windows application, start with [the desktop guide](DESKTOP.md). These s
 | Open | Result |
 | --- | --- |
 | `Library.cmd` | Open the desktop library. A native viewer is available on builds without the app. Press **B** to return to the library. |
+| `Selenite.cmd` | Fly from the high bank to the cascades. The portable build includes this shortcut inside `Runtime`. |
 | `RT-64.cmd` | Fullscreen over the access road at 30 fps with four samples per position. Press **J** for the approaching aircraft and **C** to switch the red lights. |
 | `RT-64 Wallpaper.cmd` | Quiet, live fullscreen watch at 18 fps. See [behind-icon playback](WALLPAPER.md) for Windows. |
 | `RT-64 Terminal.cmd` | Run the winter watch in a resizable console. Press **B** and a number to preview another scene, then **Enter** to open it. |
@@ -16,9 +17,13 @@ For the Windows application, start with [the desktop guide](DESKTOP.md). These s
 
 On Linux, run `./ascii-render terminal --scene rt64` or `./ascii-render terminal` in the Linux build output. The [build guide](BUILD.md) covers toolchains and offline builds.
 
-**F** toggles fullscreen in the desktop viewer. **Esc** exits. **,** and **.** step through the cameras in either viewer. The [RT-64 field guide](RT64.md) lists the 30 cameras, weather and motion controls. Open [the 24-image gallery](GALLERY.md) for close studies and [the measurements](../benchmarks/rt64/README.md) for performance and validation.
+**F** toggles fullscreen in the desktop viewer. **Esc** exits. **,** and **.** step through the cameras in either viewer. The [RT-64 field guide](RT64.md) lists the 30 cameras, weather and motion controls. Open [the RT-64 section of the gallery](GALLERY.md) for close studies and [the measurements](../benchmarks/rt64/README.md) for performance and validation.
 
 The [launch profile](../presets/rt64-live.json) favors smoother shading on the reflector. To use the lighter 60 fps profile, run `.\launch.ps1 desktop --scene rt64 --quality quality --fps 60 --fullscreen`. The native scene picker keeps your current rendering budget when you change scenes.
+
+## Selenite · Subterranean Crystal Cavern
+
+Use `.\launch.ps1 cavern` from source for the live lake view. Add `--fullscreen --preset passage` for the four-minute journey from the shore to the falls. In the portable build, run `.\Runtime\ascii-render.exe desktop --scene crystal-cavern --quality fine --preset passage --fullscreen`. See the [cavern guide](CAVERN.md) for the 24 viewpoints, interactive controls and loop recipes.
 
 ## Meridian · Orbital Megastructure
 

@@ -59,24 +59,49 @@ Timing summarize(std::vector<double> values){
     };
     return {std::accumulate(values.begin(),values.end(),0.)/values.size(),percentile(.50),percentile(.95),values.back()};
 }
-Settings Governor::effective(const Settings& base,int minimum)const{
+// Keep distinct positions inside each character when tracing glass. Dropping
+// both the spatial probes and paths at once costs most of a fine glyph's edge
+// information. At 12 probes x 3 paths the first steps are 12 x 2 and 12 x 1.
+static Settings budget(const Settings& base,int minimum,int level,bool optical){
     auto s=base;
-    if(level>=1){
-        s.spp=std::max(1,s.spp/2);
-        s.bounces=std::min(2,s.bounces);
-        if(s.samples>=6)s.samples=s.samples==12?6:4;
+    if(level>=1)s.bounces=std::min(2,s.bounces);
+    if(level>=2){s.ao=0;s.lod=std::max(.1f,s.lod*.85f);}
+    if(level>=3){s.bounces=1;s.localLights=std::min(1,s.localLights);}
+    if(level>=4)s.lod=std::max(.1f,s.lod*.75f);
+    if(optical){
+        for(int i=0;i<level;++i){
+            if(s.spp>1)s.spp=i<2?(s.spp+1)/2:1;
+            else s.samples=s.samples==6?4:std::max(1,s.samples/2);
+        }
+    }else{
+        if(level>=1){
+            s.spp=std::max(1,s.spp/2);
+            if(s.samples>=6)s.samples=s.samples==12?6:4;
+        }
+        if(level>=2){s.samples=std::min(4,s.samples);s.spp=1;}
+        if(level>=3)s.samples=std::min(2,s.samples);
+        if(level>=4)s.samples=1;
     }
-    if(level>=2){s.ao=0;s.lod=std::max(.1f,s.lod*.85f);s.samples=std::min(4,s.samples);s.spp=1;}
-    if(level>=3){s.samples=std::min(2,s.samples);s.bounces=1;s.localLights=std::min(1,s.localLights);}
-    if(level>=4){s.lod=std::max(.1f,s.lod*.75f);s.samples=1;s.ascii.mapping=Mapping::Edges;}
     s.samples=std::clamp(s.samples,std::min(minimum,base.samples),base.samples);
+    if(level>=4&&(!optical||s.samples<4))s.ascii.mapping=Mapping::Edges;
     return s;
+}
+Settings Governor::effective(const Settings& base,int minimum,bool optical){
+    auto current=budget(base,minimum,level,optical);
+    recovery=.62;
+    if(optical&&level){
+        // A fast frame at a lower tier is insufficient evidence to promote:
+        // predict the additional primary paths before invalidating history.
+        auto higher=budget(base,minimum,level-1,true);
+        recovery=std::min(.72,.92*current.samples*current.spp/(higher.samples*higher.spp));
+    }
+    return current;
 }
 bool Governor::update(double cost,double target){
     if(!(cost>=0&&target>0))return false;
     mean=mean?mean*.82+cost*.18:cost;
     if(hold){--hold;return false;}
-    over=mean>target*1.09?over+1:0;under=mean<target*.62?under+1:0;
+    over=mean>target*1.09?over+1:0;under=mean<target*recovery?under+1:0;
     int wanted=std::clamp(level+(over>=5?1:under>=66?-1:0),0,5);
     if(wanted==level)return false;
     level=wanted;over=under=0;hold=24;return true;

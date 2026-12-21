@@ -29,11 +29,12 @@ struct Meter {
 // need persistent overload. Recovery is deliberately slower than retreat.
 class Governor {
     int level=0,over=0,under=0,hold=0;
-    double mean=0;
+    double mean=0,recovery=.62;
 public:
     int tier() const {return level;}
-    void reset(int tier=0){level=std::clamp(tier,0,5);over=under=hold=0;mean=0;}
-    Settings effective(const Settings& base,int minimum)const;
+    void reset(int tier=0){level=std::clamp(tier,0,5);over=under=hold=0;mean=0;recovery=.62;}
+    // Select the frame budget and the headroom needed for the next promotion.
+    Settings effective(const Settings& base,int minimum,bool optical=false);
     bool update(double cost,double target);
     double interval(double fps)const{return (level>4?1.5:1.)/fps;}
 };

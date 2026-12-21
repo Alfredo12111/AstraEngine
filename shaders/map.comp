@@ -11,7 +11,7 @@ uint packCell(uint ch,vec3 c){
 }
 uint glyph(uint cell){
     vec2 pos=pixel(cell);Feature f=features[cell];
-    bool outdoor=p.air.clock.w>0.;
+    bool outdoor=p.air.clock.w>0.,optical=option(16u);
     float avg=luma(f.radiance.xyz),exposure=p.mapping.x;
     float light=0,edge=0,localAvg=0;vec4 neighbor=vec4(0);
     const vec2 side[4]=vec2[4](vec2(-1,0),vec2(1,0),vec2(0,-1),vec2(0,1));
@@ -38,6 +38,13 @@ uint glyph(uint cell){
         tone+=(outdoor?.46:1.)*p.mapping.z*edge*(.059+.092*tone);
         tone=max(tone,.021*sqrt(f.radiance.w));
     }
+    if(optical){
+        float hi=0.;
+        for(int j=0;j<12;++j)hi=max(hi,sub[j]);
+        float glossy=1.-smoothstep(.14,.49,f.albedo.w);
+        float glint=glossy*smoothstep(.46,.94,hi)*sat(hi-filtered/12.);
+        tone+=.226*(tone-localAvg)+.25*glint;
+    }
     tone=pow(sat(tone+glow),p.mapping.y);
     if(outdoor&&!option(4u))tone=sat(tone*(0.589+0.472*smoothstep(0.391,0.918,tone)));
     float threshold=option(4u)&&f.tag.x>0u?clamp(dict[0].base.y*.62,.061,.125):.021;
@@ -54,6 +61,11 @@ uint glyph(uint cell){
         float fog=1.-smoothstep(.13,.42,f.radiance.w);
         float fill=0.218+0.195*variant+0.126*soft+0.323*fog;
         density=clamp(tone+.015+(1.-tone)*fill,.048,1.);
+    }
+    if(optical&&!option(4u)){
+        float soft=1.-smoothstep(.03,.71,edge);
+        float fill=.29+.196*soft+.221*randomFloat(cell*39829u+24979u);
+        density=clamp(tone+(1.-tone)*fill,.048,1.);
     }
     uint best=ramp[uint(density*255+.5)];
     uint last=0u;
@@ -98,14 +110,16 @@ uint glyph(uint cell){
     }
     vec4 g=dict[best].base;
     uint ch=uint(g.x);
-    if(!outdoor&&f.tag.x==0u&&avg>0&&avg<.2&&option(8u))ch=46u;
+    if(!outdoor&&!optical&&f.tag.x==0u&&avg>0&&avg<.2&&option(8u))ch=46u;
     float intensity=option(4u)?1.:clamp(.04+.98*tone/max(g.y,.08),.11,1.);
     if(outdoor&&!option(4u))intensity=clamp(tone/max(0.908*density,g.y),.045,1.);
-    if(outdoor&&option(4u))return packCell(ch,vec3(1));
+    if(optical&&!option(4u))intensity=clamp(tone/max(.897*density,g.y),.034,1.);
+    if((outdoor||optical)&&option(4u))return packCell(ch,vec3(1));
     vec3 color=vec3(1);
     if(p.counts.z==2u)color=mix(vec3(.51,.72,.97),vec3(.94,.98,1),tone);
     if(p.counts.z==1u)color=mix(vec3(1,.46,.13),vec3(1,.89,.65),tone);
     if(p.counts.z==3u)color=mix(vec3(1),sqrt(f.radiance.xyz/max(peak(f.radiance.xyz),.0001)),.95);
+    if(optical&&p.counts.z==3u)color=mix((f.radiance.xyz/max(peak(f.radiance.xyz),.0001))*vec3(.85,.956,1),vec3(1),.21+.51*smoothstep(.51,.98,tone));
     if(outdoor&&!option(4u)){
         float red=f.radiance.x-f.radiance.y;
         if(red>.017)return packCell(ch,vec3(.79,.14,.12)*(.32+.68*smoothstep(.017,.51,red)));

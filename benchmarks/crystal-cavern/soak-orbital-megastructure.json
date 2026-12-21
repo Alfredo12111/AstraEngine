@@ -1,0 +1,152 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 18,
+  "checkpoints": [
+    {
+      "activeInstances": 2381,
+      "elapsedMs": 238.4781,
+      "frame": 1,
+      "peakWorkingBytes": 269787136,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 1.4e-06,
+      "tier": 0,
+      "workingBytes": 269787136
+    },
+    {
+      "activeInstances": 2373,
+      "elapsedMs": 30017.9881,
+      "frame": 538,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 29.89789900000002,
+      "tier": 0,
+      "workingBytes": 276828160
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 60019.2378,
+      "frame": 1078,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 59.89803109999999,
+      "tier": 0,
+      "workingBytes": 276762624
+    },
+    {
+      "activeInstances": 2380,
+      "elapsedMs": 90018.6942,
+      "frame": 1618,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 89.89832790000006,
+      "tier": 0,
+      "workingBytes": 276762624
+    },
+    {
+      "activeInstances": 2372,
+      "elapsedMs": 120018.2589,
+      "frame": 2158,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 119.89802080000011,
+      "tier": 0,
+      "workingBytes": 276819968
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 150018.7625,
+      "frame": 2698,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 149.89831690000017,
+      "tier": 0,
+      "workingBytes": 276803584
+    },
+    {
+      "activeInstances": 2380,
+      "elapsedMs": 180018.5744,
+      "frame": 3238,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 179.8981301999997,
+      "tier": 0,
+      "workingBytes": 262885376
+    },
+    {
+      "activeInstances": 2374,
+      "elapsedMs": 210018.5311,
+      "frame": 3778,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 209.89816569999985,
+      "tier": 0,
+      "workingBytes": 237142016
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 240018.4667,
+      "frame": 4318,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 239.89829369999978,
+      "tier": 0,
+      "workingBytes": 228245504
+    },
+    {
+      "activeInstances": 2379,
+      "elapsedMs": 270021.9349,
+      "frame": 4857,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 269.9018828999997,
+      "tier": 0,
+      "workingBytes": 230039552
+    },
+    {
+      "activeInstances": 2376,
+      "elapsedMs": 300022.2255,
+      "frame": 5397,
+      "peakWorkingBytes": 276844544,
+      "rendererBytes": 45248480,
+      "simulationSeconds": 299.9020002999996,
+      "tier": 0,
+      "workingBytes": 218951680
+    }
+  ],
+  "columns": 228,
+  "elapsedMs": 300298.5243,
+  "firstPresentationMs": 238.478,
+  "format": "astra.presentation",
+  "frames": 5401,
+  "height": 900,
+  "hidden": true,
+  "intervalMs": {
+    "max": 115.5733,
+    "mean": 55.566611069905385,
+    "median": 55.55,
+    "p95": 56.28226
+  },
+  "lastTier": 0,
+  "presentFPS": 17.99641872602152,
+  "presentMs": {
+    "max": 1.9196,
+    "mean": 0.24835325421843124,
+    "median": 0.22,
+    "p95": 0.40434
+  },
+  "preset": "inside-ring",
+  "quality": "quality",
+  "renderMs": {
+    "max": 12.1627,
+    "mean": 1.6337365288336758,
+    "median": 1.5234,
+    "p95": 2.7738799999999966
+  },
+  "rows": 75,
+  "samples": 5393,
+  "scene": "Meridian / Orbital Megastructure",
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 1600
+}

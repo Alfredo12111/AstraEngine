@@ -1,6 +1,10 @@
 # Windows wallpaper and film
 
-## Live desktop in Astra 2.0
+## Selenite
+
+Use **Still Waters** for a stationary view with continuously moving water. **A Slow Crossing** traces a closed 190-second orbit. See [Cavern wallpaper and export](CAVERN.md#wallpaper-and-export) for live, terminal, still and video settings.
+
+## Live desktop in Astra
 
 Open **Astra.exe**, select a scene and choose **Wallpaper**. Select a monitor, preview the camera and press **Set wallpaper**. The app attaches directly behind Explorer's icons. Minimize the library to keep it playing. Stop it from the notification area or the library. [Read about display selection, resource controls and recovery](DESKTOP.md#wallpaper).
 
@@ -79,7 +83,7 @@ Each command uses a new output path. To replace an existing output, pass `--over
 
 ### Why the loops close
 
-The timeline comes from frame index divided by fps. Duration times fps is rounded to a whole number of frames, unless `--frames` overrides it. In loop mode the camera and moving groups follow a shared periodic phase. Open camera paths ease forward and back. Meridian fades history near the seam. Both environments fix their sample noise for periodic exports. Astra separately traces the endpoint and compares every packed glyph and RGB value with frame zero. It writes frames 0 through N−1 and excludes the duplicate endpoint.
+The timeline comes from frame index divided by fps. Duration times fps is rounded to a whole number of frames, unless `--frames` overrides it. In loop mode the camera and moving groups follow a shared periodic phase. Open camera paths ease forward and back. Meridian fades history near the seam. All three environments fix their sample noise for periodic exports. Astra separately traces the endpoint and compares every packed glyph and RGB value with frame zero. It writes frames 0 through N−1 and excludes the duplicate endpoint.
 
 RT-64 starts with a circular pre-roll of up to 24 end-of-cycle samples. The exporter keeps the resulting character grids within 24 MiB. The live history then renders the entire cycle. During the last second a spatially stable selection transfers whole character and foreground pairs to the stored history at the same times. The last frame therefore seeds the opening history. The exporter independently traces that pre-roll again and checks it cell for cell before comparing the endpoint. A mismatch aborts publication. `--loop-history 0` selects the original seam handling.
 

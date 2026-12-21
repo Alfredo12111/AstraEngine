@@ -3,6 +3,7 @@
 #include "engine/render/lighting.hpp"
 #include <cmath>
 #include "engine/environment/atmosphere.hpp"
+#include "engine/render/optics.hpp"
 namespace astra {
 namespace {
 float powerHeuristic(float p,float q){
@@ -14,6 +15,61 @@ struct Tracer {
     const Scene& scene;const Pose& pose;const CpuAccel& bvh;const FrameInput& frame;
     const Settings& cfg;
     const LightTable& lights;
+    bool optical;
+    V refractive(Ray ray,U seed,Feature& out,bool representative,U& rays,bool& primaryHit,RowCount& counters,float& depth)const{
+        optics::OpticalLight illum{};
+        illum.axis={0,1,0};
+        if(lights.suns){
+            const auto& key=lights.entries[0].light;
+            illum.axis=-key.direction;illum.flux=key.power*cfg.sunScale;
+        }
+        illum.sky=scene.sky*cfg.skyScale;
+        illum.cone=frame.view.halfY/frame.view.rows;
+        illum.occlusion=cfg.ao;illum.spread=cfg.spp>1?1.f:0.f;
+        illum.tier=U(cfg.integrator);illum.shadows=cfg.shadows;
+        auto query=[&](V origin,V dir,U mask,optics::OpticalHit& sample){
+            Ray r{origin,dir};
+            Hit h=bvh.closest(r,farClip,.0001f,mask);
+            if(!h)return false;
+            auto s=bvh.surface(r,h);
+            const auto& draw=pose.draws[h.id];
+            const auto& mesh=scene.meshes[draw.mesh];
+            auto face=mesh.triangles[h.face];
+            const auto& a=mesh.vertices[face.a];const auto& b=mesh.vertices[face.b];const auto& c=mesh.vertices[face.c];
+            float u=a.u*(1-h.u-h.v)+b.u*h.u+c.u*h.v,v=a.v*(1-h.u-h.v)+b.v*h.u+c.v*h.v;
+            if(pose.air.active())s.albedo=exterior::iceFinish(s.albedo,s.n,draw.inverse.point(s.p),
+                s.p/pose.air.light.w,h.id,U(scene.materials[s.material].finish));
+            bool back=dot(draw.inverse.transpose(cross(b.p-a.p,c.p-a.p)),dir)>0;
+            sample={s.p,s.n,s.faceN,draw.inverse.point(s.p),s.albedo,s.emission,
+                    s.roughness,s.metal,s.ior,s.transmission,u,v,h.t,U(scene.materials[s.material].finish),h.id,s.material,back};
+            return true;
+        };
+        auto visible=[&](V origin,V dir,float limit){return !bvh.occluded({origin,dir},limit,.0001f,1u);};
+        auto extra=[&](const optics::OpticalHit& h,V v,U key,U& count){
+            U start=pose.water.active()?1u:0u;
+            if(lights.entries.size()<=std::min(start,lights.suns))return V{};
+            Surface s{h.point,h.n,h.face,h.base,h.emit,h.metal,h.rough,h.trans,h.ior,h.mat};
+            Rng rng{key};
+            V value{};
+            for(U i=start;i<lights.suns;++i)value+=illuminant(s,v,lights.entries[i],1,rng,count,false);
+            if(lights.suns<lights.entries.size())for(int j=0;j<cfg.localLights;++j){
+                auto pick=lights.pick(s.p,rng.value());
+                value+=illuminant(s,v,lights.entries[pick.index],pick.mass,rng,count,false)/float(cfg.localLights);
+            }
+            return value;
+        };
+        optics::OpticalHit hit{};U secondary=0;
+        V c=optics::transport(pose.water,illum,ray.o,ray.d,seed,hit,rays,secondary,query,visible,extra);
+        counters.secondary+=secondary;
+        primaryHit=hit.id!=none;depth=primaryHit?hit.t:farClip;
+        if(primaryHit&&representative){
+            out.normal={hit.n,dot(hit.point-frame.view.eye,frame.view.forward)};
+            out.albedo={hit.base,hit.rough};out.emission={hit.emit,hit.metal};
+            V oldPoint=pose.draws[hit.id].previous.point(hit.local);
+            out.motion={frame.previous.project(oldPoint),1};out.tag.x=hit.id+1;out.tag.y=hit.mat+1;
+        }
+        return valid(c)?maxv(c,V(0)):V(0);
+    }
     V illuminant(const Surface& s,V v,const WeightedLight& l,float probability,Rng& rng,U& count,bool multi)const{
         const Light& light=l.light;
         bool sun=light.kind==LightKind::Sun,disk=light.kind==LightKind::Disk;
@@ -46,6 +102,7 @@ struct Tracer {
         return brdf.value*energy*(cosine*mis/probability);
     }
     V radiance(Ray ray,Rng& rng,Feature& out,bool representative,U& rays,bool& primaryHit,RowCount& counters,float& depth)const{
+        if(optical)return refractive(ray,rng.key,out,representative,rays,primaryHit,counters,depth);
         V sum{},weight(1);float prevPdf=0;
         float day=pose.air.active()?pose.air.weather.xyz.x:1;depth=farClip;
         bool lens=false;
@@ -191,13 +248,13 @@ public:
         output={};output.grid.reset(w,h);auto& stats=output.stats;
         stats.frame=f.number;stats.measure(pose);
         accel.update(pose);lights.build(pose);stats.asMs=ms(start);stats.accelBytes=accel.bytes();stats.geometryBytes=scene.bytes();
-        Tracer tracer{scene,pose,accel,f,f.settings,lights};scratch.resize(Size(w)*h);counters.assign(h,RowCount{});
+        Tracer tracer{scene,pose,accel,f,f.settings,lights,scene.usesOptics()};scratch.resize(Size(w)*h);counters.assign(h,RowCount{});
         auto t=Clock::now();
         jobs.parallel(h,[&](int y){for(int x=0;x<w;++x)scratch[y*w+x]=tracer.traceCell(x,y,counters[y]);});
         stats.lightingMs=ms(t);t=Clock::now();
         computeHistory(f,scratch,history,jobs);
         stats.historyMs=ms(t);t=Clock::now();
-        jobs.parallel(h,[&](int y){for(int x=0;x<w;++x)output.grid.cells[y*w+x]=mapCell(x,y,f,scratch,prev,atlas,pose.air.active());});
+        jobs.parallel(h,[&](int y){for(int x=0;x<w;++x)output.grid.cells[y*w+x]=mapCell(x,y,f,scratch,prev,atlas,pose.air.active(),pose.water.active());});
         stats.mappingMs=ms(t);
         for(auto& a:scratch){stats.rays+=a.tag.z;stats.primary+=a.tag.w;}
         for(auto& row:counters){stats.hits+=row.hits;stats.secondary+=row.secondary;}

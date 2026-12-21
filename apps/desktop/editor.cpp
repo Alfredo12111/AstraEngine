@@ -205,7 +205,7 @@ struct Inspector::Impl {
         for(U i=0;i<s.objects.size();++i)children[s.objects[i].group].push_back(i);
         if(s.groups.size()>1)open.insert(1);
         selected={true,s.groups.size()>1?1u:0u,0};materialIndex=lightIndex=0;
-        fontName=o.weight;seconds=int(o.duration>0?o.duration:(!s.climate.enabled?30:120));pending=o.generator;pitch=o.glyphW;height=o.glyphH;assign(ramp,o.ramp);filter[0]=0;
+        fontName=o.weight;seconds=int(o.duration>0?o.duration:(s.hydrology.enabled?180:s.climate.enabled?120:30));pending=o.generator;pitch=o.glyphW;height=o.glyphH;assign(ramp,o.ramp);filter[0]=0;
         assign(loadFile,o.project.origin.empty()?o.scene:paths::utf8(o.project.origin));
         refreshTree=true;
         feedback=page==6?"Select a preview to load it. B returns to the library from the live view.":"Right-click geometry in the preview to inspect it.";
@@ -286,7 +286,7 @@ struct Inspector::Impl {
             }
             float amount=o.tint;bool enabled=o.mask!=0;
             if(ui::SliderFloat("Reflectance", &amount,.1f,2,"%.2f")){remember(v,true);o.tint=amount;v.changed();}
-            if(ui::Checkbox("Visible",&enabled)){remember(v);o.mask=enabled?255:0;v.changed();}
+            if(ui::Checkbox("Visible",&enabled)){remember(v);o.setVisible(enabled);v.changed();}
         }
         if(selected.group){
             ui::TextColored(muted,"%u child groups    /    %u direct instances",U(subgroups[k].size()),U(children[k].size()));
@@ -367,8 +367,7 @@ struct Inspector::Impl {
             if(button("Return to previous project"))v.visit=v.returnTo;
         }
     }
-    void weather(Studio& v){
-        auto c=v.world->climate;
+    void environment(Studio& v){
         constexpr auto limit=ImGuiSliderFlags_AlwaysClamp;
         constexpr auto range=ImGuiSliderFlags_Logarithmic|limit;
         bool edit=false;
@@ -391,6 +390,31 @@ struct Inspector::Impl {
             ui::TextColored(paper,"%s",number);
             ui::PopFont();ui::PopID();
         };
+        if(v.world->hydrology.enabled){
+            auto h=v.world->hydrology;
+            auto gain=[&](const char* name,float& value){level(name,value,0.f,3.f,2,"",limit);};
+            heading("CRYSTALS");
+            gain("Sparkle",h.sparkle);
+            gain("Transmission",h.transparency);
+            level("Interfaces",h.interfaces,1,12,0,"",limit);
+            edit|=ui::Checkbox("Trace reflections",&h.reflect);
+            heading("WATER");
+            gain("Flow speed",h.flow);
+            gain("Ripples",h.ripples);
+            gain("Waterfalls",h.falls);
+            gain("Caustics",h.caustics);
+            heading("AIR AND LIGHT");
+            gain("Mist",h.mist);
+            level("Visibility",h.visibility,20.f,20000.f,0," m",range);
+            level("Volume steps",h.steps,3,48,0,"",limit);
+            gain("Particles",h.particles);
+            gain("Foxfire",h.biology);
+            if(button("Restore water and light")){h=v.initial.hydrology;edit=true;}
+            if(edit){h.validate();remember(v,true);v.world->hydrology=h;v.changed();}
+            hint("Use Quality or higher to trace reflected detail. Save these controls in the Files tab.");
+            return;
+        }
+        auto c=v.world->climate;
         heading("WEATHER");
         level("Snowfall",c.snow,0.f,4.f,2,"",limit);
         level("Wind",c.wind,0.f,4.f,2,"",limit);
@@ -420,20 +444,21 @@ struct Inspector::Impl {
     }
     void scene(Studio& v){
         auto& opt=v.options;
-        if(v.world->climate.enabled)weather(v);
-        if((opt.project.base=="orbital-megastructure"||opt.project.base=="rt64")&&
-           ui::CollapsingHeader(v.world->climate.enabled?"Landscape generator":"Station generator")){
+        if(v.world->climate.enabled||v.world->hydrology.enabled)environment(v);
+        bool mineral=opt.project.base=="crystal-cavern";
+        if((opt.project.base=="orbital-megastructure"||opt.project.base=="rt64"||mineral)&&
+           ui::CollapsingHeader(mineral?"Cavern generator":v.world->climate.enabled?"Landscape generator":"Station generator")){
             if(v.world->climate.enabled){
                 ui::SliderFloat("Forest density",&pending.forest,.05f,2,"%.2f",ImGuiSliderFlags_AlwaysClamp);
-            }else{
-            ui::SliderInt("Decks",&pending.rings,2,5);
-            ui::SliderInt("Sectors",&pending.sectors,24,96);
-            ui::SliderInt("Lattice density",&pending.lattice,2,8);
+            }else if(!mineral){
+                ui::SliderInt("Decks",&pending.rings,2,5);
+                ui::SliderInt("Sectors",&pending.sectors,24,96);
+                ui::SliderInt("Lattice density",&pending.lattice,2,8);
             }
             ui::SliderInt("Geometry detail",&pending.detail,0,2);
             ui::SliderFloat("Scale factor",&pending.scale,.125f,8,"%.3f",ImGuiSliderFlags_Logarithmic);
-            ui::SliderFloat("Lamp power",&pending.lights,0,8,"%.2f");
-            int seed=int(pending.seed);if(ui::InputInt("Station seed",&seed))pending.seed=U(std::max(seed,0));
+            ui::SliderFloat(mineral?"Shaft light":"Lamp power",&pending.lights,0,8,"%.2f");
+            int seed=int(pending.seed);if(ui::InputInt("Generator seed",&seed))pending.seed=U(std::max(seed,0));
             if(button("Rebuild geometry")){
                 auto copy=opt;copy.generator=pending;copy.generator.speed=v.world->speed;
                 copy.preset=v.world->paths.front().id;
@@ -462,6 +487,11 @@ struct Inspector::Impl {
         bool edit=ui::ColorEdit3("Albedo",&a.albedo.x,ImGuiColorEditFlags_Float);
         edit|=ui::SliderFloat("Roughness",&a.roughness,.025f,1,"%.3f",ImGuiSliderFlags_AlwaysClamp);
         edit|=ui::SliderFloat("Metallic",&a.metal,0,1,"%.3f",ImGuiSliderFlags_AlwaysClamp);
+        if(s.hydrology.enabled&&(a.finish==Finish::Crystal||a.finish==Finish::Pool||a.finish==Finish::Cascade||a.finish==Finish::Runoff)){
+            edit|=ui::SliderFloat("Transmission",&a.transmission,0,1,"%.3f",ImGuiSliderFlags_AlwaysClamp);
+            if(a.finish==Finish::Crystal||a.finish==Finish::Pool)
+                edit|=ui::SliderFloat("Refractive index",&a.ior,1,3,"%.3f",ImGuiSliderFlags_AlwaysClamp);
+        }
         edit|=ui::SliderFloat("Variation",&a.variation,0,1,"%.2f",ImGuiSliderFlags_AlwaysClamp);
         edit|=ui::DragFloat3("Emission",&a.emission.x,.02f,0,1.e4f,"%.2f",ImGuiSliderFlags_AlwaysClamp);
         if(edit){
@@ -488,7 +518,7 @@ struct Inspector::Impl {
         }
         V sky=s.sky;float density=s.stars;
         bool env=ui::DragFloat3("Sky radiance",&sky.x,.001f,0,3,"%.3f",ImGuiSliderFlags_AlwaysClamp);
-        env|=ui::SliderFloat("Stars",&density,0,2,"%.2f",ImGuiSliderFlags_AlwaysClamp);
+        if(!s.hydrology.enabled)env|=ui::SliderFloat("Stars",&density,0,2,"%.2f",ImGuiSliderFlags_AlwaysClamp);
         if(env){remember(v,true);s.sky=sky;s.stars=density;v.changed();}
         hint("Values use linear light. Emissive panels can illuminate neighbouring surfaces through reflections and path tracing.");
     }
@@ -593,8 +623,11 @@ struct Inspector::Impl {
         constexpr auto clip=ImGuiSliderFlags_AlwaysClamp;
         constexpr auto log=ImGuiSliderFlags_AlwaysClamp|ImGuiSliderFlags_Logarithmic;
         edited|=ui::SliderInt("Paths per ray",&s.spp,1,64,"%d",log);
-        edited|=ui::SliderInt("Max bounces",&s.bounces,1,12,"%d",clip);
-        edited|=ui::SliderInt("Local lights",&s.localLights,0,8,"%d",clip);
+        if(!v.world->usesOptics())edited|=ui::SliderInt("Max bounces",&s.bounces,1,12,"%d",clip);
+        else if(v.world->hydrology.enabled)hint("Set the refraction budget under Scene > Crystals > Interfaces.");
+        if(!v.world->hydrology.enabled||std::any_of(v.world->lights.begin(),v.world->lights.end(),
+                [](const Light& l){return l.kind!=LightKind::Sun;}))
+            edited|=ui::SliderInt("Local lights",&s.localLights,0,8,"%d",clip);
         edited|=ui::SliderFloat("Ambient radius",&s.ao,0,400,"%.2f m",log);
         edited|=ui::SliderFloat("Sun gain",&s.sunScale,0,10,"%.2f",clip);
         edited|=ui::SliderFloat("Sky gain",&s.skyScale,0,10,"%.2f",clip);
@@ -628,6 +661,10 @@ struct Inspector::Impl {
         if(edited){remember(v,true);opt.aspect=automatic?0:aspect;opt.settings=s;v.changed();}
         heading("TYPE");
         choose("Weight",fontName,{"Regular","Medium","Bold","ExtraBold"});
+        bool tight=opt.tight;
+        if(ui::Checkbox("Fit tall glyphs to cell",&tight)){
+            remember(v);opt.tight=tight;v.fontChanged=true;v.changed();
+        }
         ui::SliderInt("Cell width",&pitch,5,40,"%d px",clip);
         ui::SliderInt("Cell height",&height,9,68,"%d px",clip);
         ui::PushFont(mono);ui::SetNextItemWidth(-1);
@@ -638,7 +675,7 @@ struct Inspector::Impl {
         if(button("Apply type")){
             Options next=opt;
             next.weight=fontName;next.ramp=ramp.data();next.glyphW=pitch;next.glyphH=height;next.customPitch=true;
-            Atlas test;test.build(next.font(),pitch,height,next.ramp);
+            Atlas test;next.makeAtlas(test);
             remember(v);opt=std::move(next);v.fontChanged=true;v.changed();feedback="Recalibrated the glyph atlas.";
         }
         heading("PREVIEW BUDGET");
@@ -697,7 +734,7 @@ struct Inspector::Impl {
             v.jump(i->id);o.tour=true;seconds=int(i->seconds);o.fps=30;
             loopMovie=true;o.codec="h264";auto name=pathOf(video);name.replace_extension(".mp4");
             assign(video,paths::utf8(name));quality(o,"wallpaper");
-            if(v.world->climate.enabled){
+            if(v.world->climate.enabled||v.world->hydrology.enabled){
                 o.fps=24;o.loopHistory=24;o.crf=14;o.settings.spp=3;
             }
         }
@@ -883,6 +920,20 @@ void Inspector::exercise(Studio& v,int step){
     }
     if(step==8){
         v.jump(s.paths.back().id);
+        if(s.hydrology.enabled){
+            for(auto& obj:s.objects)if(obj.mask&&obj.mask!=255){
+                U mask=obj.mask;
+                obj.setVisible(false);ensure(!obj.mask,"Hide optical surface");
+                obj.setVisible(true);ensure(obj.mask==mask,"Restore optical surface");
+            }
+            auto before=s.hydrology;
+            data->remember(v);s.hydrology.falls=.381f;s.hydrology.reflect=!before.reflect;
+            data->restore(v,true);
+            ensure(s.hydrology.falls==before.falls&&s.hydrology.reflect==before.reflect,"Water undo");
+            data->restore(v,false);
+            ensure(s.hydrology.falls==.381f&&s.hydrology.reflect!=before.reflect,"Water redo");
+            data->restore(v,true);
+        }
         if(s.climate.enabled){
             auto before=s.climate;
             data->remember(v);s.climate.snow=.223f;s.climate.beacons=!before.beacons;

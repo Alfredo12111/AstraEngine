@@ -59,10 +59,10 @@ def desktop(label, flags, frames, *options):
     return info, s
 
 
-def editor(label, flags):
+def editor(label, flags, scene='rt64'):
     with tempfile.TemporaryDirectory(dir=out) as tmp:
         work = Path(tmp)
-        info, log = desktop('inspector-'+label, flags, 18, '--scene','rt64','--width','960','--height','540',
+        info, log = desktop('inspector-'+label, flags, 18, '--scene',scene,'--width','960','--height','540',
                             '--test-inspector','--fullscreen','--test-export-dir',work,
                             '--capture-frame','3','--metadata','--hud','--output',work/'shot.png')
         # At frame three the resize has taken effect and the next editor
@@ -92,7 +92,7 @@ def editor(label, flags):
         track = meta[0]
         check(len(meta)==1 and track['codec_name']=='h264' and int(track['nb_read_frames'])==12 and
               track['width']==480 and track['height']==270 and track['r_frame_rate']=='12/1','Editor movie')
-        info.update(restore=True, weatherUndoRedo=True, fullscreenRoundTrip=True, stillReplay='3840x2160',
+        info.update(restore=True, environmentUndoRedo=True, scene=scene, fullscreenRoundTrip=True, stillReplay='3840x2160',
                     sha256=hashlib.sha256(original).hexdigest(), movie='480x270 H.264, 12 frames at 12 fps',
                     exactLoopCellsCompared=2880, returnedToLive=True)
         return info
@@ -104,14 +104,15 @@ def switching(label, flags, n):
     visits = re.findall(r'Visit (\d+) / (\S+) / (\d+) triangles',log)
     memory = re.findall(r'Scene memory / (\S+) / working (\d+) / high (\d+) / device (\d+) bytes',log)
     check(len(visits)==len(memory)==n+1,'Missing memory checkpoints')
+    ids = [card['id'] for card in json.loads((ROOT/'assets/library/index.json').read_bytes())['scenes']]
     result = []
     for i, ((no,scene,tri),(name,working,peak,device)) in enumerate(zip(visits,memory)):
-        check(i==int(no) and scene==name==('rt64' if i%2 else 'orbital-megastructure'), 'Scene identity')
+        check(i==int(no) and scene==name==ids[i%len(ids)], 'Scene identity')
         result.append(dict(scene=name,triangles=int(tri),workingBytes=int(working),peakWorkingBytes=int(peak),
                            rendererBytes=int(device)))
-    for offset in (0,1):
+    for offset in range(len(ids)):
         # Ignore the first visit to each at startup and during the resize.
-        stable = {item['rendererBytes'] for item in result[2+offset::2]}
+        stable = {item['rendererBytes'] for item in result[len(ids)+offset::len(ids)]}
         check(len(stable)==1,'Inconsistent per-scene allocations '+str(stable))
     info.update(transitions=n,visits=result)
     return info
@@ -122,11 +123,11 @@ proof = [*vk, '--validation'] if args.validation else vk
 if args.stress_library:
     checks = [switching('stress',proof,100)]
 else:
-    checks = [editor('vulkan',proof), switching('vulkan',proof,12)]
+    checks = [editor('vulkan',proof), editor('cavern',proof,'crystal-cavern'), switching('vulkan',proof,12)]
 if args.extended and not args.stress_library:
     checks.append(switching('long',vk,40))
     for backend in ('vulkan','cpu'):
         args_gl = ['--backend',backend,'--gl']
-        checks.extend([editor(backend+'-gl',args_gl),switching(backend+'-gl',args_gl,4)])
+        checks.extend([editor(backend+'-gl',args_gl),switching(backend+'-gl',args_gl,6)])
 report.write_text(json.dumps(dict(runs=checks),indent=2)+'\n',encoding='utf-8')
 print(f'{len(checks)} desktop tests passed. {sum(i["checkedFrames"] for i in checks)} atlas comparisons.')

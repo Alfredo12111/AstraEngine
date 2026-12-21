@@ -1,0 +1,12 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "crystal-cavern",
+  "preset": "confluence",
+  "render": {
+    "quality": "fine",
+    "adaptive": true,
+    "targetMs": 22,
+    "minSamples": 2
+  }
+}

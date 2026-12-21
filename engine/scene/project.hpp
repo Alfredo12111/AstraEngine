@@ -18,6 +18,7 @@ struct State {
     V sky;
     float stars=0,speed=1;
     Climate climate;
+    Hydrology hydrology;
     explicit State(const Scene&);
     void restore(Scene&)const;
 };

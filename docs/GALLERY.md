@@ -19,6 +19,28 @@ $art = ".\Astra-2.0.0-Gallery"
 | `wallpaper/rt64` | RT-64 in 1080p, 1440p, 3440 × 1440 and 2160p |
 | `benchmarks/rt64/frames` | Two captures from extended live playback |
 
+## Selenite prints
+
+With a 2.1 source build, render these plates using `python tools/art.py --scene crystal-cavern --gallery --stills`. For one plate, try `--gallery --shot 14` in place of `--gallery --stills`. A complete 2.1 gallery with Selenite holds 70 PNGs and 11 ANSI streams. The older 42-image gallery linked above covers Meridian and RT-64.
+
+Use the matching 2.1 renderer for exact replay. Each plate includes the original text, ink colors and character spacing. [Selenite’s camera guide](CAVERN.md) and the [print settings](../tools/cavern_collection.py) give the camera, time and optical budget for each frame.
+
+| Plates | Studies in `gallery/crystal-cavern` |
+| --- | --- |
+| 01–04 | The open lake, the waterline between the islands and two views of the same spring. Follow the rings back to the individual drops. |
+| 05–08 | The luminous gills of a colony on wet rock, a green crown at the shore, the interior of the forest and a close look at a curved fracture fan. |
+| 09–12 | A crossing toward the arch and the flooded passage below. Look for moving light on the underside of the rock bridge. |
+| 13–16 | The eastern weir, Cathedral Falls, a view from underneath the cataract and a study of the hanging curtains of water. |
+| 17–20 | The brink, the rapids beyond the arch, the vault and a beam of light descending through the hanging garden. |
+| 21–24 | The chasm, the last descent, an elevated view toward the falls and a monochrome lake print with larger characters. |
+
+The four `wallpaper/crystal-cavern` studies show The Confluence at 1920 × 1080, 2560 × 1440, 3840 × 2160 and 3440 × 1440. Each has a truecolor ANSI stream. On Windows, a replay of the 4K print from the gallery root looks like this.
+
+```powershell
+$engine = "..\Astra-2.1.0-Windows-x64\Runtime\ascii-render.exe"
+& $engine replay --input .\gallery\crystal-cavern\01-the-confluence.grid.json --output lake.png
+```
+
 ## Winter watch
 
 [Explore the observatory](RT64.md) or inspect the [print recipes](../tools/rt64_collection.py). The opening image has 327,680 cells. For a close look at the type, start with the contact print.

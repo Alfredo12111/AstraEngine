@@ -22,9 +22,10 @@ struct Params {
     U4 grid,control,seeds,counts;
     F4 env,lightScale,mapping,reuse;
     Air air;
+    WaterFrame water;
 };
 struct Dictionary {std::array<Glyph,94> entries;std::array<U,256> ramp;};
-static_assert(sizeof(Params)==416&&sizeof(Dictionary)==8544);
+static_assert(sizeof(Params)==416+sizeof(WaterFrame)&&sizeof(Dictionary)==8544);
 struct Frame {
     VkFence fence=VK_NULL_HANDLE;
     VkCommandBuffer cmd=VK_NULL_HANDLE;
@@ -56,6 +57,9 @@ class Gpu final:public Renderer {
     bool metrics=false;
     Bytes mem=0;
     double compileMs=0;
+    std::filesystem::path shaderDirectory;
+    bool optical=false;
+    VkPipeline createProgram(std::string_view stage,bool useOptics);
     void setupPrograms(const VulkanOptions&);
     void createSlot(Frame&);
     void bindingsFor(Frame&,U parity);
@@ -72,6 +76,14 @@ public:
     void updateMaterials()override{
         drain();
         if(accel.materials.size!=scene.materials.size()*sizeof(MaterialData))throw std::runtime_error("Material count changed, rebuild the scene");
+        // Editors may introduce the first dielectric or remove the last
+        // one. Swap the trace pipeline only after pending work has finished
+        // and the new program has compiled successfully.
+        if(optical!=scene.usesOptics()){
+            auto fresh=createProgram("trace",!optical);
+            vkDestroyPipeline(c.dev,pipeline[0],nullptr);
+            pipeline[0]=fresh;optical=!optical;
+        }
         Buffer staging;staging.create(c,accel.materials.size,VK_BUFFER_USAGE_TRANSFER_SRC_BIT,upload);
         auto* item=static_cast<MaterialData*>(staging.map);
         for(auto& v:scene.materials)*item++=MaterialData::pack(v);
@@ -89,7 +101,29 @@ public:
     int slots()const override{return int(depth);}
     Output take()override;
 };
+VkPipeline Gpu::createProgram(std::string_view stage,bool useOptics){
+    // Keep temporal weather sampling invariant across long-running
+    // dispatches, without altering existing indoor/space calibration.
+    auto file=std::string(stage)+(scene.climate.enabled?".stable.spv":".spv");
+    if(stage=="trace"&&useOptics)file="optics.stable.spv";
+    auto data=readBytes(shaderDirectory/file,8ull<<20);
+    if(data.size()%4||data.size()<20)throw std::runtime_error("Bad SPIR-V size");
+    std::vector<U> words(data.size()/4);std::memcpy(words.data(),data.data(),data.size());
+    if(words[0]!=0x07230203u)throw std::runtime_error("Bad SPIR-V signature");
+    VkShaderModuleCreateInfo ci{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
+    ci.codeSize=data.size();ci.pCode=words.data();VkShaderModule mod;
+    ASTRA_VK(vkCreateShaderModule(c.dev,&ci,nullptr,&mod));
+    VkComputePipelineCreateInfo piInfo{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
+    piInfo.layout=layout;piInfo.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
+    piInfo.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;piInfo.stage.module=mod;piInfo.stage.pName="main";
+    VkPipeline program=VK_NULL_HANDLE;
+    auto result=vkCreateComputePipelines(c.dev,c.cache,1,&piInfo,nullptr,&program);
+    vkDestroyShaderModule(c.dev,mod,nullptr);check(result,"vkCreateComputePipelines");
+    return program;
+}
 void Gpu::setupPrograms(const VulkanOptions& opt){
+    shaderDirectory=opt.shaderDirectory;
+    optical=scene.usesOptics();
     std::array<VkDescriptorSetLayoutBinding,bindings> slots{};
     for(U i=0;i<bindings;++i){
         slots[i].binding=i;slots[i].descriptorCount=1;slots[i].stageFlags=VK_SHADER_STAGE_COMPUTE_BIT;
@@ -109,21 +143,7 @@ void Gpu::setupPrograms(const VulkanOptions& opt){
     auto t=Clock::now();
     U i=0;
     for(const char* stage:{"trace","history","map"}){
-        // Keep temporal weather sampling invariant across long-running
-        // dispatches, without altering existing indoor/space calibration.
-        auto file=std::string(stage)+(scene.climate.enabled?".stable.spv":".spv");
-        auto data=readBytes(opt.shaderDirectory/file,8ull<<20);
-        if(data.size()%4||data.size()<20)throw std::runtime_error("Bad SPIR-V size");
-        std::vector<U> words(data.size()/4);std::memcpy(words.data(),data.data(),data.size());
-        if(words[0]!=0x07230203u)throw std::runtime_error("Bad SPIR-V signature");
-        VkShaderModuleCreateInfo ci{VK_STRUCTURE_TYPE_SHADER_MODULE_CREATE_INFO};
-        ci.codeSize=data.size();ci.pCode=words.data();VkShaderModule mod;
-        ASTRA_VK(vkCreateShaderModule(c.dev,&ci,nullptr,&mod));
-        VkComputePipelineCreateInfo piInfo{VK_STRUCTURE_TYPE_COMPUTE_PIPELINE_CREATE_INFO};
-        piInfo.layout=layout;piInfo.stage.sType=VK_STRUCTURE_TYPE_PIPELINE_SHADER_STAGE_CREATE_INFO;
-        piInfo.stage.stage=VK_SHADER_STAGE_COMPUTE_BIT;piInfo.stage.module=mod;piInfo.stage.pName="main";
-        auto result=vkCreateComputePipelines(c.dev,c.cache,1,&piInfo,nullptr,&pipeline[i++]);
-        vkDestroyShaderModule(c.dev,mod,nullptr);check(result,"vkCreateComputePipelines");
+        pipeline[i++]=createProgram(stage,optical);
     }
     compileMs=ms(t);
 }
@@ -240,6 +260,13 @@ void Gpu::record(Frame& f,const FrameInput& input,U parity){
     U n=count*U(q.samples);
     U depthLimit=q.integrator==Integrator::Direct?1u:U(q.bounces);
     U rays=depthLimit*(1u+U(q.ao>0)+(q.shadows?table.suns+U(q.localLights):0u));
+    if(optical){
+        U extra=table.suns>0&&scene.hydrology.enabled?table.suns-1:table.suns;
+        if(table.entries.size()>table.suns)extra+=U(q.localLights);
+        U interfaces=q.integrator==Integrator::Direct?std::min(2u,U(scene.hydrology.interfaces)):U(scene.hydrology.interfaces);
+        rays=(interfaces+4)*(1u+(q.shadows?extra+1:0))+1;
+        if(q.shadows&&scene.hydrology.enabled)rays+=U(scene.hydrology.steps)+6;
+    }
     constexpr U budget=96u<<20;
     U remaining=budget;
     for(U a=0;a<U(q.spp);a+=8){
@@ -296,12 +323,12 @@ void Gpu::submit(const Pose& pose,const FrameInput& input,const Atlas& font){
         *lights++={{node.center,node.flux},{node.half,0},node.slabLo,node.slabHi,{node.split,node.left,node.right,node.leaf}};
     }
     f.lights.flush();
-    U flags=(s.shadows?1u:0u)|((input.reset||!issued)?2u:0u)|(map.uniformInk?4u:0u)|(font.alphabet.find('.')!=std::string::npos?8u:0u);
+    U flags=(s.shadows?1u:0u)|((input.reset||!issued)?2u:0u)|(map.uniformInk?4u:0u)|(font.alphabet.find('.')!=std::string::npos?8u:0u)|(pose.water.active()?16u:0u);
     Params params{CameraData(input.view),CameraData(input.previous),{cols,rows,U(s.samples),U(s.spp)},
         {U(s.integrator),U(s.bounces),U(s.localLights),flags},{scene.seed,s.seed,s.fixedNoise?0u:input.number,U(font.glyphs.size())},
         {table.suns,U(table.entries.size()),U(map.palette),U(map.mapping)},
         {scene.sky,scene.stars},{s.sunScale,s.skyScale,s.ao,s.stopError},
-        {map.exposure,map.contrast,map.edges,map.bloom},{s.reprojection?s.temporal:0.f,map.stability,0,0},pose.air};
+        {map.exposure,map.contrast,map.edges,map.bloom},{s.reprojection?s.temporal:0.f,map.stability,0,0},pose.air,pose.water};
     f.params.assign(&params,sizeof(params));f.params.flush();
     if(font.glyphs.empty()||font.glyphs.size()>94)throw std::runtime_error("Uncalibrated font");
     f.type.assign(font.glyphs.data(),font.glyphs.size()*sizeof(Glyph));

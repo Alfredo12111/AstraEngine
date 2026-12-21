@@ -15,6 +15,8 @@ if (!(Test-Path -LiteralPath $binary -PathType Leaf)) {
 if((Test-Path -LiteralPath $target) -and !$Overwrite) {throw "Use -Overwrite to refresh $target."}
 New-Item -ItemType Directory -Path $target -Force|Out-Null
 $checks=@(
+    @('cavern','Selenite.cmd','passage',30,'fine'),
+    @('lake','launch.ps1','confluence',30,'fine','cavern'),
     @('winter','RT-64.cmd','winter',30,'fine'),
     @('quiet','RT-64 Wallpaper.cmd','wallpaper',18,'wallpaper'),
     @('library','Library.cmd','inside-ring',30,'quality'),

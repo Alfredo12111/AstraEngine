@@ -109,7 +109,7 @@ public partial class MainWindow : Window
 
     private async Task Initialize()
     {
-        store.Record("Astra 2.0 / library started");
+        store.Record("Astra 2.1 / library started");
         await RefreshScenes();
         startup = false;
         if (closed || closing) return;

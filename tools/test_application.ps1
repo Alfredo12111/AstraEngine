@@ -51,8 +51,9 @@ function Wait-AstraPhase([string]$Phase) {
 try {
     if (Get-Process -Name Astra -ErrorAction SilentlyContinue) {throw 'Astra is already open. Test skipped to preserve that session.'}
     $list=Invoke-AstraCommand '--list' | ConvertFrom-Json
-    if ($list.Count -ne 2 -or $list[0].cameras.Count -ne 6 -or $list[1].cameras.Count -ne 30) { throw 'Wrong scenes returned' }
-    Write-Output "Listed $($list[0].title) and $($list[1].title)"
+    if ($list.Count -ne 3 -or $list[0].cameras.Count -ne 6 -or $list[1].cameras.Count -ne 30 -or
+        $list[2].id -ne 'crystal-cavern' -or $list[2].cameras.Count -ne 24) { throw 'Wrong scenes returned' }
+    Write-Output "Listed $($list.title -join ', ')"
     $timer=[System.Diagnostics.Stopwatch]::StartNew()
     $main=Open-AstraFixture
     $initial=Get-AstraState
@@ -82,10 +83,14 @@ try {
         $restarted=Wait-AstraPhase 'Wallpaper'
         if ($restarted.active -ne 'rt64' -or $restarted.renderer -eq $state.renderer) {throw 'Restart did not replace RT-64'}
         Assert-AstraChildClosed $state.renderer
+        $null=Invoke-AstraCommand '--scene crystal-cavern --camera submerged --wallpaper --minimized'
+        $lake=Wait-AstraPhase 'Wallpaper'
+        if ($lake.active -ne 'crystal-cavern' -or $lake.camera -ne 'submerged') { throw 'Switch did not select submerged camera' }
+        Assert-AstraChildClosed $restarted.renderer
         $null=Invoke-AstraCommand '--scene orbital-megastructure --camera exterior --wallpaper --minimized'
         $changed=Wait-AstraPhase 'Wallpaper'
         if ($changed.active -ne 'orbital-megastructure' -or $changed.camera -ne 'exterior') { throw 'Switch did not select Meridian exterior' }
-        Assert-AstraChildClosed $restarted.renderer
+        Assert-AstraChildClosed $lake.renderer
         Close-AstraFixture
         Assert-AstraChildClosed $changed.renderer
         $path=Join-Path $run 'preferences.json'

@@ -54,6 +54,15 @@ internal static partial class Program
             Click(window.ZoomButton);
             await Snapshot("inspect");
             Click(window.CloseInspection);
+            window.Shelf.SelectedIndex = 2;
+            await Wait(() => window.LoadedPlate && window.Selection?.Id == "crystal-cavern", "Select cavern");
+            await Snapshot("cavern");
+            Click(window.PlayPreview);
+            await Wait(() => window.Playing && window.CurrentFrame >= 5, "Cavern motion preview");
+            Click(window.PlayPreview);
+            Click(window.Customize);
+            await Snapshot("hydrology");
+            Click(window.LibraryNav);
             window.Shelf.SelectedIndex = 1;
             await Wait(() => window.LoadedPlate && window.Selection?.Id == "rt64", "Select observatory");
             await Snapshot("observatory");

@@ -23,6 +23,20 @@
       "highlights": ["winter", "aperture", "motherland", "duga", "passing", "reserve"],
       "wallpaper": "wallpaper",
       "seconds": 120
+    },
+    {
+      "id": "crystal-cavern",
+      "title": "Selenite",
+      "subtitle": "Subterranean Crystal Cavern",
+      "description": "Follow an underground river through a forest of crystal blades, past a curtain of falling water and beneath a flooded arch.",
+      "thumbnail": "crystal-cavern.grid.json",
+      "entry": "confluence",
+      "highlights": ["confluence", "forest", "veil", "rift", "submerged", "spring", "foxfire", "headwaters", "passage", "drift", "tide"],
+      "wallpaper": "wallpaper",
+      "seconds": 180,
+      "author": "Astra",
+      "revision": "1.0",
+      "license": "Original Astra geometry and previews. No separate scene license. JetBrains Mono is covered by the SIL Open Font License 1.1."
     }
   ]
 }

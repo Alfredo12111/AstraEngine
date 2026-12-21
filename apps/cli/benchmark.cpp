@@ -1,7 +1,7 @@
 #include "benchmark.hpp"
 #include "engine/platform/output.hpp"
 #include "engine/core/performance.hpp"
-#include "engine/scene/json_tools.hpp"
+#include "engine/scene/hydrology_format.hpp"
 #include <iostream>
 #include <iomanip>
 #include <numeric>
@@ -28,6 +28,7 @@ int benchmark(Options& o,Session& session,const Atlas& atlas,double generationMs
     U maxQueue=0;Size reused=0;
     std::uint64_t rays=0,primary=0,hits=0,secondary=0;
     std::array<U,6> rates{};
+    int previousTier=-1,tierChanges=0;
     // Diagnose displayed temporal changes separately from sample reuse.
     // Integrate measured foreground coverage instead of numeric codepoint
     // distance, which has no relationship to perceived brightness.
@@ -48,7 +49,9 @@ int benchmark(Options& o,Session& session,const Atlas& atlas,double generationMs
     while(completed<n&&!interrupted){
         while(submitted<n&&device.pending()<device.slots()){
             nav.update(s,o,1./o.fps);
-            Settings settings=control.effective(o.settings,o.minSamples);
+            Settings settings=control.effective(o.settings,o.minSamples,s.usesOptics());
+            if(previousTier>=0&&previousTier!=control.tier())++tierChanges;
+            previousTier=control.tier();
             session.submit(view(),atlas,settings,nav.time,nav.phase(s,o),o.diagnostics);
             pose.push_back(session.poseMs);++submitted;++rates[control.tier()];
         }
@@ -110,7 +113,7 @@ int benchmark(Options& o,Session& session,const Atlas& atlas,double generationMs
             {"generator",{{"sectors",o.generator.sectors},{"rings",o.generator.rings},{"lattice",o.generator.lattice},
                 {"detail",o.generator.detail},{"speed",o.generator.speed},{"scale",o.generator.scale},{"lights",o.generator.lights},{"seed",o.generator.seed}}},{"diagnosticReadback",o.diagnostics},
             {"warmup",8},{"frames",n},{"generationMs",generationMs},{"backendStartupMs",startupMs},
-            {"firstFrameMs",first},{"measurementMs",elapsed},{"renderFPS",fps},{"maxPending",maxQueue},{"tierFrames",rates},
+            {"firstFrameMs",first},{"measurementMs",elapsed},{"renderFPS",fps},{"maxPending",maxQueue},{"tierFrames",rates},{"tierChanges",tierChanges},
             {"passesMs",timings},{"pipelineMs",r.shaderMs},{"cacheBytes",r.cachedBytes},
             {"memoryBytes",{{"hostTotal",memory.ram},{"hostAvailable",memory.available},{"workingSet",memory.working},{"peakWorkingSet",memory.peak},
                 {"gpuTotal",r.gpuTotal},{"gpuAllowance",r.gpuBudget},{"allocator",r.gpuBytes},{"geometry",r.geometryBytes},
@@ -121,6 +124,7 @@ int benchmark(Options& o,Session& session,const Atlas& atlas,double generationMs
                 {"meanSecondaryPerCameraRay",double(secondary)/std::max<std::uint64_t>(1,primary)},{"visibility",rays-secondary-primary},
                 {"historyReuseFraction",o.diagnostics?J(double(reused)/(double(n)*w*h)):J(nullptr)}}}};
         if(!checkpoints.empty())doc["checkpoints"]=std::move(checkpoints);
+        if(s.hydrology.enabled)doc["hydrology"]=hydrologyFields(s.hydrology);
         if(s.climate.enabled){
             auto& w0=s.climate;
             doc["generator"]["forest"]=o.generator.forest;

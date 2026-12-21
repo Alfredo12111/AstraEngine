@@ -275,7 +275,7 @@ int desktop(Options o){
     };
     auto refresh=[&]{
         auto& v=*live;auto& cfg=v.options;
-        atlas.build(cfg.font(),cfg.glyphW,cfg.glyphH,cfg.ramp);
+        cfg.makeAtlas(atlas);
         if(!native){
             if(!batch)batch=std::make_unique<GlyphBatch>();
             batch->upload(atlas);
@@ -358,11 +358,12 @@ int desktop(Options o){
                 if(!expected.empty()&&expected!=key)throw std::runtime_error("Wrong scene after library switch");
                 if(auto previous=shelf.get(key)){
                     auto& checkpoint=*previous->state;
-                    if(checkpoint.climate.wind!=scene.climate.wind||checkpoint.objects.at(0).tint!=scene.objects[0].tint||
+                    if(checkpoint.climate.wind!=scene.climate.wind||checkpoint.hydrology.flow!=scene.hydrology.flow||
+                       cfg.tight!=previous->options.tight||checkpoint.objects.at(0).tint!=scene.objects[0].tint||
                        len2(nav.camera.eye-previous->camera.camera.eye)>1.e-8f||cfg.preset!=previous->options.preset)
                         throw std::runtime_error("Scene checkpoint was lost");
                 }else{
-                    scene.climate.wind=.643f;scene.objects[0].tint=.82f;cfg.paused=true;
+                    scene.climate.wind=.643f;scene.hydrology.flow=.731f;scene.objects[0].tint=.82f;cfg.paused=true;
                     nav.steer(.027f,0,{});v.changed();
                 }
                 std::cerr<<"Visit "<<switches<<" / "<<key<<" / "<<scene.triangleCount()<<" triangles\n";
@@ -370,7 +371,10 @@ int desktop(Options o){
             if(frameInScene==2&&switches<o.testSwitches){
                 auto items=catalogue(cfg.resources);
                 if(items.size()<2)throw std::runtime_error("Two library entries required for switch test");
-                expected=items[0].id==libraryKey(cfg)?items[1].id:items[0].id;v.visit=expected;
+                auto id=libraryKey(cfg);
+                auto next=std::find_if(items.begin(),items.end(),[&](auto& item){return item.id==id;});
+                if(next==items.end()||++next==items.end())next=items.begin();
+                expected=next->id;v.visit=expected;
                 ++switches;
             }
         }
@@ -424,7 +428,7 @@ int desktop(Options o){
                 targetPitch(snap);
                 Atlas still;
                 bool resize=snap.glyphW!=atlas.width||snap.glyphH!=atlas.height;
-                if(resize)still.build(snap.font(),snap.glyphW,snap.glyphH,snap.ramp);
+                if(resize)snap.makeAtlas(still);
                 auto& type=resize?still:atlas;
                 float ratio=snap.aspect>0?snap.aspect:float(type.height)/type.width;
                 snap.cols=snap.width/type.width;snap.rows=snap.height/type.height;snap.time=nav.time;
@@ -508,7 +512,7 @@ int desktop(Options o){
             auto mark=Clock::now();
             session.cut|=v.cut;v.cut=false;
             if(!cfg.adaptive)governor.reset();
-            auto effective=governor.effective(cfg.settings,cfg.minSamples);
+            auto effective=governor.effective(cfg.settings,cfg.minSamples,scene.usesOptics());
             auto output=session.frame(View(nav.camera,cols,rows,aspect),atlas,effective,nav.time,nav.phase(scene,cfg),picking);
             double renderMs=ms(mark);
             auto& grid=output.grid;

@@ -37,6 +37,32 @@ internal sealed record Atmosphere
     }
 }
 
+internal sealed record Hydrology
+{
+    public double Sparkle { get; set; }
+    public double Transparency { get; set; }
+    public double Flow { get; set; }
+    public double Ripples { get; set; }
+    public double Falls { get; set; }
+    public double Caustics { get; set; }
+    public double Mist { get; set; }
+    public double Visibility { get; set; }
+    public double Particles { get; set; }
+    public double Biology { get; set; }
+    public int Steps { get; set; }
+    public int Interfaces { get; set; }
+    public bool Reflect { get; set; }
+
+    public void Validate()
+    {
+        foreach (double value in new[] { Sparkle, Transparency, Flow, Ripples, Falls, Caustics, Mist, Particles, Biology })
+            Check.Range(value, 0, 3);
+        Check.Range(Visibility, 20, 20000);
+        Check.Range(Steps, 3, 48);
+        Check.Range(Interfaces, 1, 12);
+    }
+}
+
 internal sealed record Descriptor
 {
     public string Format { get; init; } = "";
@@ -58,12 +84,13 @@ internal sealed record Descriptor
     public double Forest { get; init; }
     public int Detail { get; init; }
     public Atmosphere? Weather { get; init; }
+    public Hydrology? Hydrology { get; init; }
 
     public void Validate()
     {
         Check.That(Format == "astra.descriptor" && Version == 1, "An updated preview descriptor is required.");
         Check.Text(Name, 240);
-        Check.One(Base, "orbital-megastructure", "rt64", "empty", "studio", "mirror");
+        Check.One(Base, "orbital-megastructure", "rt64", "crystal-cavern", "empty", "studio", "mirror");
         Check.One(Font, "Regular", "Medium", "Bold", "ExtraBold");
         Check.That(Cameras is { Length: > 0 and <= 128 }, "The scene needs between 1 and 128 cameras.");
         var seen = new HashSet<string>(StringComparer.Ordinal);
@@ -79,6 +106,9 @@ internal sealed record Descriptor
         Check.Range(Sky, 0, 30); Check.Range(Sun, 0, 30);
         Check.Range(Detail, 0, 2); Check.Range(Forest, .05, 2);
         Weather?.Validate();
+        Hydrology?.Validate();
+        Check.That(Weather is null || Hydrology is null, "Only one participating medium is supported.");
+        Check.That(Base != "crystal-cavern" || Hydrology != null, "The cavern needs an updated lighting descriptor.");
     }
 }
 
@@ -166,6 +196,8 @@ internal sealed record SceneProfile
     public double Forest { get; set; }
     public int Detail { get; set; }
     public Atmosphere? Weather { get; set; }
+    public Hydrology? Hydrology { get; set; }
+    public string Palette { get; set; } = "original";
     public string WallpaperCamera { get; set; } = "";
     public int WallpaperFps { get; set; } = 18;
     public string WallpaperQuality { get; set; } = "wallpaper";
@@ -173,12 +205,17 @@ internal sealed record SceneProfile
     public int WallpaperScale { get; set; } = 100;
     public bool WallpaperTour { get; set; } = true;
 
-    public SceneProfile Copy() => this with { Weather = Weather is null ? null : Weather with { } };
+    public SceneProfile Copy() => this with
+    {
+        Weather = Weather is null ? null : Weather with { },
+        Hydrology = Hydrology is null ? null : Hydrology with { }
+    };
     public static SceneProfile From(Listing info, Descriptor data) => new()
     {
         Camera = info.Entry, WallpaperCamera = info.Wallpaper, Motion = data.Motion, Stars = data.Stars,
         Exposure = data.Exposure, Contrast = data.Contrast, Sky = data.Sky, Sun = data.Sun,
-        Forest = data.Forest, Detail = data.Detail, Weather = data.Weather is null ? null : data.Weather with { }
+        Forest = data.Forest, Detail = data.Detail, Weather = data.Weather is null ? null : data.Weather with { },
+        Hydrology = data.Hydrology is null ? null : data.Hydrology with { }
     };
     public void Validate(Descriptor d)
     {
@@ -190,7 +227,10 @@ internal sealed record SceneProfile
         Check.Range(Motion, 0, 20); Check.Range(Stars, 0, 3); Check.Range(Detail, 0, 2);
         Check.Range(Exposure, .001, 100); Check.Range(Contrast, .25, 3);
         Check.Range(Sky, 0, 30); Check.Range(Sun, 0, 30); Check.Range(Forest, .05, 2);
-        Check.That((Weather is null) == (d.Weather is null), "Scene settings have changed.");
+        Check.That((Weather is null) == (d.Weather is null) && (Hydrology is null) == (d.Hydrology is null),
+            "Scene settings have changed.");
+        Check.One(Palette, "original", "silver", "steel", "amber");
+        Hydrology?.Validate();
         Weather?.Validate();
         Check.Range(WallpaperFps, 1, 60);
         Check.One(WallpaperQuality, "performance", "quality", "wallpaper", "fine");

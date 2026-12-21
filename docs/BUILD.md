@@ -1,6 +1,6 @@
 # Build, test and distribute
 
-Use the source archive or the `AstraEngine` directory as your working directory. A portable release is already built. Start that copy using the [launch instructions](../README.md). Windows uses the static C++ runtime. Neither portable executable requires Python for playback.
+Use the source archive or the `AstraEngine` directory as your working directory. Use the [launch instructions](../README.md) if you already have a portable build. Selenite requires version 2.1 or later. Windows uses the static C++ runtime. Neither portable executable requires Python for playback.
 
 ## Windows x64
 
@@ -21,7 +21,7 @@ Open PowerShell at the project root. Prefer a short local extraction path for th
 - `.\build.ps1 -Preset cpu` builds the standalone terminal, reference renderer and exports without GLFW or Vulkan.
 - `.\build.ps1 -Preset rt` adds headless Vulkan and shaders. `release` adds GLFW, the graphics presentation paths and the inspector.
 - `.\build.ps1 -Preset asan -Jobs 3` builds and tests the instrumented CPU renderer.
-- `.\build.ps1 -Preset release -Validation -Jobs 3` builds the pinned validation tools when missing, verifies all seven SPIR-V modules, runs CTest and repeats GPU comparisons with the synchronization validation layer. This last pass requires an actual compatible adapter. It is a larger build than the standard release.
+- `.\build.ps1 -Preset release -Validation -Jobs 3` builds the pinned validation tools when missing, verifies all nine SPIR-V modules, runs CTest and repeats GPU comparisons with the synchronization validation layer. This last pass requires an actual compatible adapter. It is a larger build than the standard release.
 - Add `-Offline` to forbid bootstrap downloads or `-SkipTests` to build without running the test suite. Validation tools are private to `.build/validation/bin`. The script restores the caller's process environment when it finishes.
 
 `tools/msvc.ps1` uses vswhere to find the x64 compiler. If CMake or Ninja is missing, the online script stages both locally using `python -m pip install --no-deps --only-binary=:all: --target .deps/tools cmake==3.31.6 ninja==1.11.1.4`. There is no global tool installation. `tools/bootstrap.py` verifies SHA-256 against `dependencies.json` and, when requested, `tools/validation-lock.json` before expanding archives. Each extraction records its input digest. To force re-extraction of an edited dependency use a fresh source directory with the original archive files. Font bytes are copied into `assets/fonts`. The packaged notices are reproduced by `python tools/licenses.py`.
@@ -43,7 +43,7 @@ cmake --build --preset release --parallel 3
 ctest --preset release --output-on-failure
 ```
 
-The default backend uses GLSL compiled by glslang 15.1.0 with `-V --target-env vulkan1.3`. The CMake shader rules track `shared.glsl` and `engine/environment/atmosphere.inl`, use Python to emit the stable arithmetic variants, and invoke `spirv-val` when available. The output directory holds `ascii-render.exe`, four primary modules, three outdoor precision variants, fonts, scenes, models and presets. Keep them together. Tests use a separate executable. Use `cmake --preset cpu -DASTRA_SCALAR_BVH=ON` to compare traversal against the scalar implementation. Reset the cache option to `OFF` when finished.
+The default backend uses GLSL compiled by glslang 15.1.0 with `-V --target-env vulkan1.3`. CMake tracks `shared.glsl` and the shared atmosphere, optics, water and mineral kernels. It uses Python to emit stable arithmetic variants and invokes `spirv-val` when available. The build directory holds `ascii-render.exe`, five primary modules, four precision variants, fonts, scenes, models and presets. The portable ZIP omits the intermediate `optics.spv` and uses `optics.stable.spv` for transmissive scenes. Keep them together. Tests use a separate executable. Use `cmake --preset cpu -DASTRA_SCALAR_BVH=ON` to compare traversal against the scalar implementation. Reset the cache option to `OFF` when finished.
 
 ### Reproduce diagnostics
 
@@ -96,7 +96,7 @@ make -f tools/posix.mk -j2 check
 .build/posix/ascii-render validate --backend cpu
 ```
 
-This path uses GNU Make, a C++20 compiler, pthreads and Python. It runs the core, import, lighting, megastructure, observatory, command, export and POSIX PTY suites. For a CMake build use the same `cpu` configure/build/test commands shown above. For the headless CPU and shader CI path use `bash tools/ci.sh --offline` with CMake, Ninja, GCC, Python, spirv-tools and optionally FFmpeg installed. Omit `--offline` in a clean repository without archives. The included workflow targets Ubuntu 24.04. GPU tests can skip when the runner lacks ray queries.
+This path uses GNU Make, a C++20 compiler, pthreads and Python. It runs the core, import, lighting, megastructure, observatory, cavern, command, export and POSIX PTY suites. For a CMake build use the same `cpu` configure/build/test commands shown above. For the headless CPU and shader CI path use `bash tools/ci.sh --offline` with CMake, Ninja, GCC, Python, spirv-tools and optionally FFmpeg installed. Omit `--offline` in a clean repository without archives. The included workflow targets Ubuntu 24.04. GPU tests can skip when the runner lacks ray queries.
 
 The Linux desktop configuration additionally needs X11 and OpenGL development headers, for example `xorg-dev` and `libgl1-mesa-dev`, and a working display and driver. The Linux desktop and hardware backend were not verified here. The Windows x64 package is the primary desktop build.
 
@@ -106,13 +106,13 @@ Start with a release build using `-Publish`. Make the Windows download with the 
 
 ```powershell
 python tools/package.py --desktop-only
-Expand-Archive -LiteralPath dist/Astra-2.0.0-Windows-x64.zip -DestinationPath dist
-python tools/verify_install.py dist/Astra-2.0.0-Windows-x64 --vulkan
+Expand-Archive -LiteralPath dist/Astra-2.1.0-Windows-x64.zip -DestinationPath dist
+python tools/verify_install.py dist/Astra-2.1.0-Windows-x64 --vulkan
 ```
 
-Omit `--vulkan` on a CPU-only machine. The archive places the app next to `Runtime`, a quick guide, an example import and per-file hashes. The packaging script checks the built-in camera index, both motion streams and the native shaders. The verifier checks digests and cell streams, exercises out-of-directory launches, registers a temporary third library entry and replays a sample. Pass `--gallery dist/Astra-2.0.0-Gallery` after extracting the optional gallery to include all published grid replays and ANSI checks. Use a new extraction directory when testing another build.
+Omit `--vulkan` on a CPU-only machine. The archive places the app next to `Runtime`, a quick guide, an example import and per-file hashes. The packaging script checks the built-in camera index, all three motion streams and the native shaders. The verifier checks digests and cell streams, exercises out-of-directory launches, registers a temporary imported library entry and replays a sample. Pass `--gallery dist/Astra-2.1.0-Gallery` after extracting the matching optional gallery to include all grid replays and ANSI checks. You can also verify the published 2.0 gallery by passing its directory. Use a new extraction directory when testing another build.
 
-The other packaging modes need the gallery and wallpaper data. Copy those folders from the [matching gallery](GALLERY.md) into the source tree, or render them using `python tools/art.py --gallery --stills` and `python tools/art.py --scene rt64 --gallery --stills`. The two live captures belong in `benchmarks/rt64/frames`. Their times depend on actual presentation. Keep the PNG, text, index and grid together if refreshing them.
+The other packaging modes need the gallery and wallpaper data. Copy those folders from the [matching gallery](GALLERY.md) into the source tree, or render them using `python tools/art.py --gallery --stills` and `python tools/art.py --scene rt64 --gallery --stills`. Add `python tools/art.py --scene crystal-cavern --gallery --stills` for Selenite. The gallery packager includes its 24 prints and four wallpapers when the complete set is present. The two live captures belong in `benchmarks/rt64/frames`. Their times depend on actual presentation. Keep the PNG, text, index and grid together if refreshing them.
 
 - `python tools/package.py --gallery-only` assembles the optional stills.
 - `python tools/package.py --release-only` assembles the Windows and gallery ZIPs plus their combined SHA-256 file.

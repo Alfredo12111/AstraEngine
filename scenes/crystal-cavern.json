@@ -1,0 +1,47 @@
+{
+  "format": "astra.scene",
+  "version": 1,
+  "base": "crystal-cavern",
+  "name": "Selenite / Subterranean Crystal Cavern",
+  "preset": "confluence",
+  "generator": {
+    "detail": 2,
+    "seed": 761923,
+    "scale": 1,
+    "lights": 1,
+    "speed": 1
+  },
+  "environment": {
+    "hydrology": {
+      "sparkle": 1,
+      "transparency": 1,
+      "flow": 1,
+      "ripples": 1,
+      "falls": 1,
+      "caustics": 1,
+      "mist": 0.89,
+      "visibility": 2300,
+      "particles": 1,
+      "biology": 1,
+      "steps": 12,
+      "interfaces": 5,
+      "reflect": true
+    }
+  },
+  "render": {
+    "dense": true,
+    "tight": true,
+    "loopHistory": 24,
+    "palette": "physical",
+    "mapper": "shape",
+    "exposure": 3.85,
+    "contrast": 1.37,
+    "edges": 0.36,
+    "bloom": 0.035,
+    "stability": 0.8,
+    "font": "ExtraBold",
+    "ramp": "",
+    "skyScale": 1,
+    "sunScale": 1
+  }
+}

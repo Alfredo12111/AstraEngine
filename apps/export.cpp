@@ -146,7 +146,7 @@ struct Export::Impl {
         double duration=o.duration>0?o.duration:(o.loop&&o.loopHistory?double(path.seconds):30.);
         expected=o.frames?o.frames:int(std::round(duration*o.fps));
         if(expected<1||expected>518400)throw std::runtime_error("Video frame count outside 1 to 518400");
-        atlas.build(o.font(),o.glyphW,o.glyphH,o.ramp);
+        o.makeAtlas(atlas);
         cols=o.cols?o.cols:o.width/o.glyphW;rows=o.rows?o.rows:o.height/o.glyphH;
         if(cols*o.glyphW>o.width||rows*o.glyphH>o.height||!cols||!rows)throw std::runtime_error("Glyph grid does not fit movie");
         if(o.aspect==0)o.aspect=float(o.glyphH)/o.glyphW;

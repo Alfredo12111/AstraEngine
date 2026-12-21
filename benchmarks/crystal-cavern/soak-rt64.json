@@ -1,0 +1,152 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 18,
+  "checkpoints": [
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 263.1575,
+      "frame": 1,
+      "peakWorkingBytes": 460697600,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 1.5e-06,
+      "tier": 0,
+      "workingBytes": 460697600
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 30049.1081,
+      "frame": 538,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 29.89835609999999,
+      "tier": 0,
+      "workingBytes": 435503104
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 60050.5786,
+      "frame": 1078,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 59.89807940000006,
+      "tier": 0,
+      "workingBytes": 401530880
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 90050.4156,
+      "frame": 1618,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 89.89834920000006,
+      "tier": 0,
+      "workingBytes": 356028416
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 120047.8354,
+      "frame": 2158,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 119.89833490000005,
+      "tier": 0,
+      "workingBytes": 352751616
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 150050.3455,
+      "frame": 2698,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 149.89809600000018,
+      "tier": 0,
+      "workingBytes": 352731136
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 180047.2625,
+      "frame": 3238,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 179.8981040000002,
+      "tier": 0,
+      "workingBytes": 352739328
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 210043.9507,
+      "frame": 3777,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 209.89143749999994,
+      "tier": 0,
+      "workingBytes": 391696384
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 240056.3684,
+      "frame": 4317,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 239.89154710000003,
+      "tier": 0,
+      "workingBytes": 329383936
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 270041.3157,
+      "frame": 4857,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 269.8917858999999,
+      "tier": 0,
+      "workingBytes": 300875776
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 300040.9563,
+      "frame": 5397,
+      "peakWorkingBytes": 463818752,
+      "rendererBytes": 216144608,
+      "simulationSeconds": 299.8917969000007,
+      "tier": 0,
+      "workingBytes": 200990720
+    }
+  ],
+  "columns": 320,
+  "elapsedMs": 300312.678,
+  "firstPresentationMs": 263.1575,
+  "format": "astra.presentation",
+  "frames": 5401,
+  "height": 900,
+  "hidden": true,
+  "intervalMs": {
+    "max": 105.2998,
+    "mean": 55.56461251622474,
+    "median": 55.5605,
+    "p95": 58.11628
+  },
+  "lastTier": 0,
+  "presentFPS": 17.99706602305563,
+  "presentMs": {
+    "max": 2.7642,
+    "mean": 0.37643369182273295,
+    "median": 0.286,
+    "p95": 0.7289399999999999
+  },
+  "preset": "winter",
+  "quality": "fine",
+  "renderMs": {
+    "max": 32.8506,
+    "mean": 6.843882866679021,
+    "median": 5.8711,
+    "p95": 11.439899999999996
+  },
+  "rows": 100,
+  "samples": 5393,
+  "scene": "RT-64 / Soviet Brutalist Observatory",
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 1600
+}

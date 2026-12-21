@@ -4,7 +4,7 @@
 #include <bit>
 #include <fstream>
 #include <iostream>
-#include <json.hpp>
+#include "engine/scene/hydrology_format.hpp"
 
 namespace astra {
 // This path is shared by the release tooling and the package installer. Never
@@ -23,6 +23,7 @@ int describeScene(const Options& o) {
     for(const auto& camera:scene.paths)
         document["cameras"].push_back({{"id",camera.id},{"name",camera.title},
             {"seconds",camera.seconds},{"moving",camera.keys.size()>1}});
+    if(scene.hydrology.enabled)document["hydrology"]=format::hydrologyFields(scene.hydrology);
     const auto& c=scene.climate;
     if(c.enabled)document["weather"]={{"fog",c.fog},{"snow",c.snow},{"wind",c.wind},
         {"visibility",c.visibility},{"daylight",c.daylight},{"interval",c.interval},
@@ -40,7 +41,7 @@ int describeScene(const Options& o) {
 int preview(Options o) {
     if(o.output.extension()!=".acells")throw std::runtime_error("Preview needs --output NAME.acells");
     Atlas font;
-    font.build(o.font(),o.glyphW,o.glyphH,o.ramp);
+    o.makeAtlas(font);
     int w=o.width/font.width,h=o.height/font.height,n=std::max(o.frames,1);
     if(!w||!h||w>1024||h>512||o.width>4096||o.height>2304||n>360||
        std::uint64_t(w)*h*n*4>(64ull<<20))

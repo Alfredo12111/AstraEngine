@@ -1,0 +1,152 @@
+{
+  "settings": [
+    "--scene",
+    "crystal-cavern",
+    "--backend",
+    "vulkan",
+    "--quality",
+    "fine",
+    "--width",
+    "1920",
+    "--height",
+    "1080",
+    "--time",
+    "26",
+    "--spp",
+    "5"
+  ],
+  "columns": 384,
+  "rows": 120,
+  "baselinesRepeated": true,
+  "tests": [
+    {
+      "camera": "forest",
+      "override": [
+        "--sparkle",
+        "0"
+      ],
+      "changedCells": 22068,
+      "changedGlyphs": 1779,
+      "glyphOrChannelDelta8": 2612
+    },
+    {
+      "camera": "forest",
+      "override": [
+        "--transparency",
+        "0"
+      ],
+      "changedCells": 28472,
+      "changedGlyphs": 20839,
+      "glyphOrChannelDelta8": 26135
+    },
+    {
+      "camera": "forest",
+      "override": [
+        "--interfaces",
+        "1"
+      ],
+      "changedCells": 27712,
+      "changedGlyphs": 16566,
+      "glyphOrChannelDelta8": 23589
+    },
+    {
+      "camera": "confluence",
+      "override": [
+        "--no-reflections"
+      ],
+      "changedCells": 23825,
+      "changedGlyphs": 10738,
+      "glyphOrChannelDelta8": 13574
+    },
+    {
+      "camera": "confluence",
+      "override": [
+        "--ripples",
+        "0"
+      ],
+      "changedCells": 31882,
+      "changedGlyphs": 19274,
+      "glyphOrChannelDelta8": 24225
+    },
+    {
+      "camera": "confluence",
+      "override": [
+        "--water-visibility",
+        "800"
+      ],
+      "changedCells": 45965,
+      "changedGlyphs": 20431,
+      "glyphOrChannelDelta8": 36995
+    },
+    {
+      "camera": "plunge",
+      "override": [
+        "--flow",
+        "0"
+      ],
+      "changedCells": 45534,
+      "changedGlyphs": 31311,
+      "glyphOrChannelDelta8": 38523
+    },
+    {
+      "camera": "plunge",
+      "override": [
+        "--falls",
+        "0"
+      ],
+      "changedCells": 45759,
+      "changedGlyphs": 39901,
+      "glyphOrChannelDelta8": 43302
+    },
+    {
+      "camera": "submerged",
+      "override": [
+        "--caustics",
+        "0"
+      ],
+      "changedCells": 46036,
+      "changedGlyphs": 30922,
+      "glyphOrChannelDelta8": 43551
+    },
+    {
+      "camera": "submerged",
+      "override": [
+        "--particles",
+        "0"
+      ],
+      "changedCells": 6154,
+      "changedGlyphs": 2658,
+      "glyphOrChannelDelta8": 2986
+    },
+    {
+      "camera": "vault",
+      "override": [
+        "--mist",
+        "0"
+      ],
+      "changedCells": 46029,
+      "changedGlyphs": 32424,
+      "glyphOrChannelDelta8": 43606
+    },
+    {
+      "camera": "vault",
+      "override": [
+        "--mist-steps",
+        "3"
+      ],
+      "changedCells": 41596,
+      "changedGlyphs": 11307,
+      "glyphOrChannelDelta8": 15701
+    },
+    {
+      "camera": "foxfire",
+      "override": [
+        "--biology",
+        "0"
+      ],
+      "changedCells": 9492,
+      "changedGlyphs": 7076,
+      "glyphOrChannelDelta8": 8079
+    }
+  ]
+}

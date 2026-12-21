@@ -1,4 +1,4 @@
-"""Review native shot boundaries and motion from the fully decoded Winter Watch."""
+"""Review native shot boundaries and motion in a decoded Astra film."""
 from pathlib import Path
 import argparse
 import json
@@ -6,20 +6,23 @@ import operator
 import statistics
 import subprocess
 
-from rt64_collection import FILM
-
 root = Path(__file__).resolve().parents[1]
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument('--overwrite', action='store_true')
+ap.add_argument('--scene', choices=('rt64','crystal-cavern'), default='rt64')
 args = ap.parse_args()
-folder = root/'benchmarks/rt64'
+if args.scene == 'rt64':
+    from rt64_collection import FILM
+else:
+    from cavern_collection import FILM
+folder = root/'benchmarks'/args.scene
 meta = json.loads((folder/'film.json').read_bytes())
-path = root/'gallery/rt64'/meta['file']
+path = root/'gallery'/args.scene/meta['file']
 report = folder/'film-motion.json'
 if report.exists() and not args.overwrite:
     ap.error('Use --overwrite to replace film-motion.json')
 if len(meta['shots']) != len(FILM) or path.stat().st_size != meta['bytes']:
-    raise ValueError('Regenerate the tour with tools/flight.py --scene rt64')
+    raise ValueError('Regenerate the tour with tools/flight.py --scene '+args.scene)
 # Read a small area-weighted diagnostic signal. Never write it back to the film.
 pixels = subprocess.check_output([
     'ffmpeg','-loglevel','error','-xerror','-nostdin','-threads','3','-filter_threads','2','-i',path,

@@ -251,6 +251,41 @@ void lod(){
     check(g.tier()==5&&g.effective(settings,4).samples==4,"Adaptive bounds");
     for(int i=0;i<1000;++i)g.update(2,16);
     check(g.tier()==0&&g.effective(settings,4).samples==12,"Adaptive recovery");
+    // A stationary optical view used to switch repeatedly between 36 and
+    // 6 paths per character, throwing away accumulated detail on each cut.
+    settings.spp=3;
+    int switches=0;
+    for(int i=0;i<1800;++i){
+        auto q=g.effective(settings,2,true);
+        q.validate();
+        switches+=g.update(1.0+.5*q.samples*q.spp,14);
+    }
+    auto held=g.effective(settings,2,true);
+    check(switches==1&&g.tier()==1&&held.samples==12&&held.spp==2,"Optical budget hunts near the target");
+    // A doubling in ray count can put the cheaper tier below the old 62%
+    // threshold while there is still too little headroom for twice the work.
+    switches=0;
+    for(int i=0;i<1200;++i){
+        auto q=g.effective(settings,2,true);
+        switches+=g.update(.65*q.samples*q.spp,14);
+    }
+    check(switches==1&&g.tier()==2&&g.effective(settings,2,true).samples==12,"Optical recovery overshoot");
+    for(int i=0;i<500;++i){g.effective(settings,2,true);g.update(2,14);}
+    check(g.tier()==0&&g.effective(settings,2,true).spp==3,"Optical recovery");
+    for(int paths:{1,2,3,12})for(int positions:{1,2,4,6,12}){
+        settings.spp=paths;settings.samples=positions;
+        int prior=paths*positions;
+        for(int tier=0;tier<=5;++tier){
+            g.reset(tier);
+            auto q=g.effective(settings,4,true);
+            q.validate();
+            check(q.samples>=std::min(4,positions)&&q.spp*q.samples<=prior,"Optical sampling bounds");
+            prior=q.spp*q.samples;
+        }
+    }
+    g.reset(1);settings.spp=3;settings.samples=12;
+    auto opaque=g.effective(settings,2);
+    check(opaque.samples==6&&opaque.spp==1,"Opaque adaptive preset changed");
 }
 }
 int main()try{

@@ -324,7 +324,7 @@ int wallpaper(Options o){
         }
         cols=o.width/o.glyphW;rows=o.height/o.glyphH;
         if(cols>1024||rows>512)throw std::runtime_error("Choose larger characters or reduce the wallpaper resolution.");
-        font.build(o.font(),o.glyphW,o.glyphH,o.ramp);
+        o.makeAtlas(font);
         session.cut=true;dirty=true;governor.reset(session.renderer->slots()==1?3:0);
         surface.attach(screen);
     };
@@ -370,7 +370,7 @@ int wallpaper(Options o){
         last=now;
         nav.update(scene,o,count?dt:0);
         float aspect=o.aspect>0?o.aspect:float(font.height)/font.width;
-        auto params=governor.effective(o.settings,o.minSamples);
+        auto params=governor.effective(o.settings,o.minSamples,scene.usesOptics());
         auto tick=Clock::now();
         auto frame=session.frame(View(nav.camera,cols,rows,aspect),font,params,nav.time,nav.phase(scene,o));
         double renderTime=ms(tick);

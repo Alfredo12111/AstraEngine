@@ -1,0 +1,253 @@
+{
+  "scene": "crystal-cavern",
+  "runs": [
+    {
+      "command": "ascii-render desktop --config presets/cavern-live.json --backend vulkan --hidden --preset passage --time 0 --width 1920 --height 1080 --fps 30 --frames 368 --report result.json",
+      "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+      "cap": 30,
+      "checkpoints": [
+        {
+          "activeInstances": 29581,
+          "elapsedMs": 267.7266,
+          "frame": 1,
+          "peakWorkingBytes": 709443584,
+          "rendererBytes": 381496320,
+          "simulationSeconds": 0.0000084,
+          "tier": 0,
+          "workingBytes": 709443584
+        }
+      ],
+      "columns": 384,
+      "elapsedMs": 12486.3851,
+      "firstPresentationMs": 267.7266,
+      "format": "astra.presentation",
+      "frames": 368,
+      "height": 1080,
+      "hidden": true,
+      "intervalMs": {
+        "max": 39.9842,
+        "mean": 33.328127500000015,
+        "median": 33.362,
+        "p95": 37.04883
+      },
+      "lastTier": 1,
+      "presentFPS": 30.004685981833198,
+      "presentMs": {
+        "max": 1.4798,
+        "mean": 0.33191944444444443,
+        "median": 0.29175,
+        "p95": 0.5435400000000002
+      },
+      "preset": "passage",
+      "quality": "fine",
+      "renderMs": {
+        "max": 28.7388,
+        "mean": 20.7523463888889,
+        "median": 20.64845,
+        "p95": 25.843519999999998
+      },
+      "rows": 120,
+      "samples": 360,
+      "scene": "Selenite / Subterranean Crystal Cavern",
+      "swapchain": "Vulkan",
+      "tierChanges": 1,
+      "tierFrames": [
+        200,
+        168,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 1,
+      "warmup": 8,
+      "width": 1920
+    },
+    {
+      "command": "ascii-render desktop --config presets/cavern-live.json --backend vulkan --hidden --preset forest --time 26 --width 1920 --height 1080 --fps 60 --frames 728 --target-ms 14 --report result.json",
+      "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+      "cap": 60,
+      "checkpoints": [
+        {
+          "activeInstances": 25850,
+          "elapsedMs": 253.4266,
+          "frame": 1,
+          "peakWorkingBytes": 708427776,
+          "rendererBytes": 381496320,
+          "simulationSeconds": 26.0000036,
+          "tier": 0,
+          "workingBytes": 708427776
+        }
+      ],
+      "columns": 384,
+      "elapsedMs": 12377.1713,
+      "firstPresentationMs": 253.4265,
+      "format": "astra.presentation",
+      "frames": 728,
+      "height": 1080,
+      "hidden": true,
+      "intervalMs": {
+        "max": 18.7978,
+        "mean": 16.667867916666694,
+        "median": 16.6906,
+        "p95": 17.654315
+      },
+      "lastTier": 1,
+      "presentFPS": 59.99567581166578,
+      "presentMs": {
+        "max": 2.6394,
+        "mean": 0.4859743055555557,
+        "median": 0.44165,
+        "p95": 0.8233399999999993
+      },
+      "preset": "forest",
+      "quality": "fine",
+      "renderMs": {
+        "max": 16.2504,
+        "mean": 13.519194861111103,
+        "median": 13.5416,
+        "p95": 14.441880000000001
+      },
+      "rows": 120,
+      "samples": 720,
+      "scene": "Selenite / Subterranean Crystal Cavern",
+      "swapchain": "Vulkan",
+      "tierChanges": 1,
+      "tierFrames": [
+        5,
+        723,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 1,
+      "warmup": 8,
+      "width": 1920
+    },
+    {
+      "command": "ascii-render desktop --config presets/cavern-live.json --backend vulkan --hidden --preset passage --time 0 --width 3440 --height 1440 --fps 30 --frames 368 --report result.json",
+      "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+      "cap": 30,
+      "checkpoints": [
+        {
+          "activeInstances": 30695,
+          "elapsedMs": 275.8388,
+          "frame": 1,
+          "peakWorkingBytes": 708341760,
+          "rendererBytes": 487224320,
+          "simulationSeconds": 0.0000042,
+          "tier": 0,
+          "workingBytes": 708341760
+        }
+      ],
+      "columns": 688,
+      "elapsedMs": 12499.3734,
+      "firstPresentationMs": 275.8388,
+      "format": "astra.presentation",
+      "frames": 368,
+      "height": 1440,
+      "hidden": true,
+      "intervalMs": {
+        "max": 38.9021,
+        "mean": 33.31290777777778,
+        "median": 33.327650000000006,
+        "p95": 37.17095
+      },
+      "lastTier": 2,
+      "presentFPS": 30.018394271396367,
+      "presentMs": {
+        "max": 2.2912,
+        "mean": 0.3385752777777776,
+        "median": 0.30545,
+        "p95": 0.5163950000000002
+      },
+      "preset": "passage",
+      "quality": "fine",
+      "renderMs": {
+        "max": 33.8835,
+        "mean": 19.58895055555554,
+        "median": 19.3367,
+        "p95": 26.713265
+      },
+      "rows": 160,
+      "samples": 360,
+      "scene": "Selenite / Subterranean Crystal Cavern",
+      "swapchain": "Vulkan",
+      "tierChanges": 2,
+      "tierFrames": [
+        5,
+        29,
+        334,
+        0,
+        0,
+        0
+      ],
+      "version": 1,
+      "warmup": 8,
+      "width": 3440
+    },
+    {
+      "command": "ascii-render desktop --config presets/cavern-wallpaper.json --backend vulkan --hidden --preset wallpaper --time 26 --width 3840 --height 2160 --fps 24 --frames 296 --report result.json",
+      "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+      "cap": 24,
+      "checkpoints": [
+        {
+          "activeInstances": 30590,
+          "elapsedMs": 271.4974,
+          "frame": 1,
+          "peakWorkingBytes": 709087232,
+          "rendererBytes": 533744640,
+          "simulationSeconds": 26.0000039,
+          "tier": 0,
+          "workingBytes": 709087232
+        }
+      ],
+      "columns": 640,
+      "elapsedMs": 12538.1244,
+      "firstPresentationMs": 271.4974,
+      "format": "astra.presentation",
+      "frames": 296,
+      "height": 2160,
+      "hidden": true,
+      "intervalMs": {
+        "max": 45.0926,
+        "mean": 41.664503124999996,
+        "median": 41.6595,
+        "p95": 43.169605
+      },
+      "lastTier": 1,
+      "presentFPS": 24.001246264712297,
+      "presentMs": {
+        "max": 2.2187,
+        "mean": 0.5040135416666669,
+        "median": 0.39295,
+        "p95": 0.9069449999999993
+      },
+      "preset": "wallpaper",
+      "quality": "wallpaper",
+      "renderMs": {
+        "max": 17.4607,
+        "mean": 16.057189236111107,
+        "median": 15.6147,
+        "p95": 17.270105
+      },
+      "rows": 216,
+      "samples": 288,
+      "scene": "Selenite / Subterranean Crystal Cavern",
+      "swapchain": "Vulkan",
+      "tierChanges": 1,
+      "tierFrames": [
+        5,
+        291,
+        0,
+        0,
+        0,
+        0
+      ],
+      "version": 1,
+      "warmup": 8,
+      "width": 3840
+    }
+  ]
+}

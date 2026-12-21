@@ -10,6 +10,12 @@ Add an `environment.weather` object to opt into outdoor integration. It accepts 
 
 Outdoor materials can use a procedural `finish`. The values in order from 0 through 13 are plain, enamel, aluminium, iron, cement, powder, rime, bark, needles, tarmac, lens, limestone, glass and snowfield. This changes the base response using geometric position, normals and instance identity. The glass finish is reflective and opaque. An optional camera `follow` field preserves the group ID of a transit study. Keep its reference consistent on every key of a camera. Use a field camera to see ambient traffic.
 
+## Cavern and transmissive materials
+
+Open `ascii-render desktop --editor --scene crystal-cavern` to adjust the generator, water, mist, optics and camera. The [starter](../scenes/crystal-cavern.json) uses seed 761923. The procedural layout supplies catchment levels, skylights and emitters. [Selenite](CAVERN.md) lists the controls and their limits. `environment.hydrology` and `environment.weather` select different volume integrators and cannot be active together.
+
+Materials can set `transmission` from 0 to 1 and `ior` from 1 to 10. Positive transmission selects the refractive tracer even without a cavern. Use a closed mesh with outward-facing triangles for a solid. In a cavern, the additional finish values 14–22 select strata, flowstone, crystal, cleavage, pool, cascade, froth, microbe and runoff, in that order. A custom project can override materials on existing geometry or introduce materials and assets. The procedural generator owns the spring positions and water boundaries.
+
 ## Add a scene to the library
 
 For your own projects use [a scene package](PACKAGES.md). The app checks the model, installs an independent copy and renders its previews. Drag the bundled Resonance archive into Astra to try it.
@@ -45,7 +51,7 @@ From the source checkout, run `python tools/preview_library.py --scene resonance
 
 ## Project layout
 
-Read [the Meridian starter](../scenes/meridian.json) for the complete default generator recipe. A project is a UTF-8 JSON object with `format` set to `astra.scene` and `version` set to 1. The optional `base` selects `empty`, `studio`, `mirror`, `rt64` or `orbital-megastructure`. Use `name` for display, `preset` for the initial camera ID and `render` for [rendering overrides](SETTINGS.md). Use relative asset paths. The loader validates keys, types, ranges and references and reports a JSON location for field errors. Projects may reference local assets. Keep a project and its referenced models together when moving it.
+Read [the Meridian starter](../scenes/meridian.json) for the complete default generator recipe. A project is a UTF-8 JSON object with `format` set to `astra.scene` and `version` set to 1. The optional `base` selects `empty`, `studio`, `mirror`, `rt64`, `crystal-cavern` or `orbital-megastructure`. Use `name` for display, `preset` for the initial camera ID and `render` for [rendering overrides](SETTINGS.md). Use relative asset paths. The loader validates keys, types, ranges and references and reports a JSON location for field errors. Projects may reference local assets. Keep a project and its referenced models together when moving it.
 
 | Generator field | Range | Meaning |
 | --- | --- | --- |

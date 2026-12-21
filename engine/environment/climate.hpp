@@ -4,7 +4,8 @@
 namespace astra {
 // Opt-in outdoor medium. All distances, including the fog extinction length,
 // are in scene metres. Animation drivers depend on this state, never a scene ID.
-enum class Finish : U { Plain, Enamel, Aluminium, Iron, Cement, Powder, Rime, Bark, Needles, Tarmac, Lens, Limestone, Glass, Snowfield };
+enum class Finish : U { Plain, Enamel, Aluminium, Iron, Cement, Powder, Rime, Bark, Needles, Tarmac, Lens, Limestone, Glass, Snowfield,
+    Strata, Flowstone, Crystal, Cleavage, Pool, Cascade, Froth, Microbe, Runoff };
 enum class Driver : U { Clock, Tracking, Gust, Transit, Rotor };
 struct Climate {
     bool enabled=false;

@@ -89,19 +89,24 @@ void Scene::assignIds(){
     }
     for(auto& o:objects)assign(o.id,groups.at(o.group).id+"@",o.name);
 }
+bool Scene::usesOptics()const{
+    return hydrology.enabled||std::any_of(materials.begin(),materials.end(),[](const Material& m){return m.transmission>0;});
+}
 void Scene::validate()const{
     if(meshes.empty()||objects.empty()||materials.empty()||paths.empty()||groups.empty())throw std::runtime_error("Scene needs geometry, material and camera");
     if(objects.size()>250000||meshes.size()>4096||lights.size()>16384||bytes()>(768ull<<20))throw std::runtime_error("Scene exceeds engine safety limit");
     auto in=[](float v,float low,float high){return std::isfinite(v)&&v>=low&&v<=high;};
     auto positive=[](V p,float high){return valid(p)&&-peak(-p)>=0&&peak(p)<=high;};
     climate.validate();
+    hydrology.validate();waterways.validate();
+    if(climate.enabled&&hydrology.enabled)throw std::runtime_error("Choose a single participating medium");
     if(!valid(terrain)||terrain.x<0||terrain.y<0||terrain.z<0||
        (terrain.x>0&&(!(terrain.y>.001f)||!(terrain.z>.001f)))||!valid(stack.xyz)||!in(stack.w,0,100))
         throw std::runtime_error("Invalid terrain or thermal source");
     for(U g:trails)if(g!=none&&g>=groups.size())throw std::runtime_error("Invalid atmospheric emitter");
     if(!in(metres,.001f,1000)||!positive(sky,100)||!in(stars,0,3)||!in(speed,0,20))throw std::runtime_error("Invalid environment");
     for(auto& m:materials)if(!positive(m.albedo,1)||!positive(m.emission,1.e6f)||!in(m.roughness,.025f,1)||
-        !in(m.metal,0,1)||!in(m.variation,0,1)||!in(m.transmission,0,1)||!in(m.ior,1,10)||U(m.finish)>U(Finish::Snowfield))
+        !in(m.metal,0,1)||!in(m.variation,0,1)||!in(m.transmission,0,1)||!in(m.ior,1,10)||U(m.finish)>U(Finish::Runoff))
         throw std::runtime_error("Invalid surface: "+m.name);
     for(auto& mesh:meshes){
         if(mesh.vertices.empty()||mesh.triangles.empty()||!valid(mesh.bounds.lo)||!valid(mesh.bounds.hi)||
@@ -187,11 +192,12 @@ void Pose::evaluate(const Scene& s,const View& cam,double time,float phase,bool 
     groups.resize(s.groups.size());draws.resize(s.objects.size());visible.resize(s.groups.size());
     auto& weather=s.climate;
     auto clock=time*s.speed;
-    if(phase>=0&&weather.enabled){
+    if(phase>=0&&(weather.enabled||s.hydrology.enabled)){
         if(!std::isfinite(period)||period<=0)throw std::runtime_error("Invalid weather period");
         period=std::clamp(period*s.speed,.001f,86400.f);
     }
     air=Air::sample(weather,clock,phase,period,s.metres);
+    water=WaterFrame::sample(s.hydrology,s.waterways,clock,phase,period,s.metres);
     air.terrain={s.terrain};
     air.stack=s.stack;
     auto pass=Passage::sample(weather,clock,phase,period);

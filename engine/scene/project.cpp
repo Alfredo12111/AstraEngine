@@ -1,6 +1,6 @@
 #include "engine/core/path.hpp"
 #include "project.hpp"
-#include "json_tools.hpp"
+#include "hydrology_format.hpp"
 #include "engine/assets/import.hpp"
 #include "engine/geometry/builder.hpp"
 #include <mutex>
@@ -46,15 +46,18 @@ Motion movement(const J& group,const std::string& at){
     return m;
 }
 Material material(const J& j,Material value,const std::string& at){
-    keys(j,at,{"id","albedo","metallic","roughness","emission","variation","finish"});
-    value.finish=Finish(integer(j,"finish",int(value.finish),at,0,int(Finish::Snowfield)));
+    keys(j,at,{"id","albedo","metallic","roughness","emission","variation","finish","transmission","ior"});
+    value.finish=Finish(integer(j,"finish",int(value.finish),at,0,int(Finish::Runoff)));
+    value.transmission=num(j,"transmission",value.transmission,at,0,1);
+    value.ior=num(j,"ior",value.ior,at,1,10);
     value.albedo=vec(j,"albedo",value.albedo,at,0,1);value.metal=num(j,"metallic",value.metal,at,0,1);
     value.roughness=num(j,"roughness",value.roughness,at,.025f,1);
     value.emission=vec(j,"emission",value.emission,at,0,1.e5f);value.variation=num(j,"variation",value.variation,at,0,1);
     return value;
 }
 J materialJson(const Material& m){
-    return {{"id",m.name},{"albedo",vector(m.albedo)},{"emission",vector(m.emission)},{"metallic",m.metal},{"roughness",m.roughness},{"variation",m.variation},{"finish",U(m.finish)}};
+    return {{"id",m.name},{"albedo",vector(m.albedo)},{"emission",vector(m.emission)},{"metallic",m.metal},{"roughness",m.roughness},{"variation",m.variation},{"finish",U(m.finish)},
+            {"transmission",m.transmission},{"ior",m.ior}};
 }
 Light light(const J& j,Light l,const Ids& groups,const Ids& objects,const std::string& at){
     keys(j,at,{"id","type","power","position","direction","radius","inner","outer","parent","emitter"});
@@ -116,7 +119,8 @@ U primitive(Scene& s,const J& j,const std::string& id,const std::string& at,U ma
     return s.asset(b.take());
 }
 void environment(const J& j,Scene& s){
-    keys(j,"/environment",{"sky","stars","speed","weather"});
+    keys(j,"/environment",{"sky","stars","speed","weather","hydrology"});
+    if(j.contains("hydrology"))readHydrology(j.at("hydrology"),s.hydrology);
     if(j.contains("weather")){
         const auto& w=j.at("weather");std::string at="/environment/weather";
         keys(w,at,{"fog","snow","wind","visibility","daylight","tracking","traffic","beacons","vegetation","interval","cloudBase","steps"});
@@ -153,10 +157,10 @@ Scene cachedOrbital(const Generator& g,std::stop_token stop){
 }
 }
 
-State::State(const Scene& s):groups(s.groups),objects(s.objects),lights(s.lights),materials(s.materials),paths(s.paths),sky(s.sky),stars(s.stars),speed(s.speed),climate(s.climate){}
+State::State(const Scene& s):groups(s.groups),objects(s.objects),lights(s.lights),materials(s.materials),paths(s.paths),sky(s.sky),stars(s.stars),speed(s.speed),climate(s.climate),hydrology(s.hydrology){}
 void State::restore(Scene& s)const{
     if(s.objects.size()!=objects.size()||s.groups.size()!=groups.size()||s.materials.size()!=materials.size())throw std::runtime_error("Checkpoint does not match the scene");
-    s.groups=groups;s.objects=objects;s.lights=lights;s.materials=materials;s.paths=paths;s.sky=sky;s.stars=stars;s.speed=speed;s.climate=climate;
+    s.groups=groups;s.objects=objects;s.lights=lights;s.materials=materials;s.paths=paths;s.sky=sky;s.stars=stars;s.speed=speed;s.climate=climate;s.hydrology=hydrology;
 }
 Project readProject(const std::filesystem::path& file,Generator& g){
     Project p;p.origin=std::filesystem::absolute(file);p.source=load(file);
@@ -165,7 +169,7 @@ Project readProject(const std::filesystem::path& file,Generator& g){
     require(string(j,"format","","",true)=="astra.scene","/format","expected astra.scene");
     require(integer(j,"version",0,"",1,1)==1,"/version","expected version 1");
     p.base=string(j,"base","empty","");
-    require(p.base=="empty"||p.base=="studio"||p.base=="mirror"||p.base=="rt64"||p.base=="orbital-megastructure","/base","unknown generator "+p.base);
+    require(p.base=="empty"||p.base=="studio"||p.base=="mirror"||p.base=="rt64"||p.base=="crystal-cavern"||p.base=="orbital-megastructure","/base","unknown generator "+p.base);
     if(j.contains("generator")){
         auto& a=j.at("generator");std::string at="/generator";
         keys(a,at,{"sectors","rings","lattice","detail","seed","scale","speed","lights","forest"});
@@ -183,6 +187,7 @@ Scene compileProject(const Project& p,const Generator& g,std::stop_token stop){
     check();Scene s;
     if(p.base=="orbital-megastructure")s=cachedOrbital(g,stop);
     else if(p.base=="rt64")s=observatory(g,stop);
+    else if(p.base=="crystal-cavern")s=cavern(g,stop);
     else if(p.base=="studio"||p.base=="mirror")s=studio(p.base=="mirror");
     else if(p.base=="empty"){s.seed=g.seed;s.speed=g.speed;}
     else throw std::runtime_error("Unknown base scene "+p.base);
@@ -284,7 +289,10 @@ Scene compileProject(const Project& p,const Generator& g,std::stop_token stop){
             keys(v,at,{"transform","material","tint","mask"});auto& o=s.objects.at(n);
             if(v.contains("transform"))o.local=matrix(v,at);
             if(v.contains("material"))o.material=lookup(materials,string(v,"material","",at),at+"/material");
-            o.tint=num(v,"tint",o.tint,at,0,16);o.mask=U(integer(v,"mask",int(o.mask),at,0,255));
+            o.tint=num(v,"tint",o.tint,at,0,16);
+            U mask=U(integer(v,"mask",int(o.mask),at,0,255));
+            if(mask)o.mask=mask;
+            else o.setVisible(false);
         });
         apply("lights",lights,[&](U n,const J& v,const std::string& at){s.lights.at(n)=light(v,s.lights[n],groups,objects,at);});
         apply("materials",materials,[&](U n,const J& v,const std::string& at){s.materials.at(n)=material(v,s.materials[n],at);});
@@ -299,6 +307,7 @@ std::string serializeProject(const Project& p,const Generator& g,const Scene& s,
     j["format"]="astra.scene";j["version"]=1;j["base"]=p.base;j["name"]=s.name;
     if(p.base=="orbital-megastructure")j["generator"]={{"sectors",g.sectors},{"rings",g.rings},{"lattice",g.lattice},{"detail",g.detail},
         {"scale",g.scale},{"lights",g.lights},{"speed",g.speed},{"seed",g.seed}};
+    if(p.base=="crystal-cavern")j["generator"]={{"detail",g.detail},{"scale",g.scale},{"lights",g.lights},{"speed",g.speed},{"seed",g.seed}};
     if(p.base=="rt64")j["generator"]={{"detail",g.detail},{"scale",g.scale},{"lights",g.lights},{"speed",g.speed},{"seed",g.seed},{"forest",g.forest}};
     if(j.contains("assets")){
         auto folder=std::filesystem::absolute(destination).parent_path();
@@ -310,6 +319,7 @@ std::string serializeProject(const Project& p,const Generator& g,const Scene& s,
         }
     }
     j["environment"]={{"sky",vector(s.sky)},{"stars",s.stars},{"speed",s.speed}};
+    if(s.hydrology.enabled)j["environment"]["hydrology"]=hydrologyFields(s.hydrology);
     if(auto& c=s.climate;c.enabled)j["environment"]["weather"]={
         {"fog",c.fog},{"snow",c.snow},{"wind",c.wind},{"visibility",c.visibility},{"daylight",c.daylight},
         {"tracking",c.tracking},{"traffic",c.traffic},{"beacons",c.beacons},{"vegetation",c.vegetation},

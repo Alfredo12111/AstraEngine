@@ -1,5 +1,6 @@
 """Black-box CLI and project tests. No drivers or display needed."""
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -8,9 +9,10 @@ import tempfile
 
 EXE = Path(sys.argv[1]).resolve()
 DATA = EXE.parent
+PROCESS_TIMEOUT = 180 if os.environ.get('ASTRA_TEST_SANITIZED') == '1' else 60
 
 def run(*args, fail=False):
-    p = subprocess.run([EXE, *args], capture_output=True, timeout=60)
+    p = subprocess.run([EXE, *args], capture_output=True, timeout=PROCESS_TIMEOUT)
     assert p.returncode == (1 if fail else 0), (args, p.returncode, p.stderr[-1000:])
     if fail:
         assert b'ascii-render:' in p.stderr, p.stderr[-1000:]
@@ -92,7 +94,7 @@ with tempfile.TemporaryDirectory(prefix='Astra cli ') as folder:
     # Outdoor settings, material edits, actual Library data and motion.
     library=run('library').stdout
     assert b'orbital-megastructure' in library and b'rt64' in library
-    assert library.count(b'ASCII preview')>=2
+    assert b'crystal-cavern' in library and library.count(b'ASCII preview')>=3
     paths=run('views','--scene','rt64').stdout.splitlines()
     assert len(paths)>=30 and any(p.startswith(b'turboprop |') for p in paths)
     out=tmp/'snow.png'
@@ -125,5 +127,44 @@ with tempfile.TemporaryDirectory(prefix='Astra cli ') as folder:
                          ('--forest','0'),('--interval','30'),('--wind','-2')]:
         run(*base,'--scene','rt64',option,value,fail=True)
     run(*base,'--scene','meridian','--snow','2',fail=True)
+    paths=run('views','--scene','cavern','--detail','0').stdout.splitlines()
+    assert len(paths)>=24 and any(p.startswith(b'drift |') for p in paths)
+    lake=tmp/'lake.png'
+    project=tmp/'pool.json'
+    run('render','--scene','crystal-cavern','--detail','0','--preset','submerged','--backend','cpu',
+        '--quality','performance','--width','480','--height','270','--glyph-width','5','--glyph-height','9',
+        '--sparkle','1.75','--transparency','.625','--flow','.5','--ripples','2','--falls','1.25',
+        '--caustics','1.5','--mist','.875','--water-visibility','795','--particles','0','--biology','3',
+        '--mist-steps','7','--interfaces','4','--no-reflections','--time','8','--metadata','--output',lake,
+        '--save-scene',project)
+    data=json.loads(project.read_bytes())
+    assert data['base']=='crystal-cavern' and data['preset']=='submerged' and data['render']['tight']
+    assert data['environment']['hydrology']==dict(sparkle=1.75,transparency=.625,flow=.5,ripples=2,
+        falls=1.25,caustics=1.5,mist=.875,visibility=795,particles=0,biology=3,steps=7,interfaces=4,reflect=False)
+    replay=tmp/'replayed.png'
+    meta=lake.with_suffix('.grid.json')
+    grid=json.loads(meta.read_bytes())
+    assert grid['tight'] and grid['background']=='000000'
+    assert grid['columns']==96 and grid['rows']==30
+    chars=set(''.join(grid['text']))
+    assert len(chars)>=12 and all(32<=ord(c)<=126 for c in chars)
+    assert any(rgb[i:i+2]*3!=rgb[i:i+6] for rgb in grid['rgb'] for i in range(0,len(rgb),6))
+    run('replay','--input',meta,'--output',replay)
+    assert lake.read_bytes()==replay.read_bytes(),'dense ASCII archive did not reconstruct the image'
+    run('render','--scene',project,'--backend','cpu','--output',tmp/'from-pool.png')
+    assert lake.read_bytes()==(tmp/'from-pool.png').read_bytes(),'optics or typography changed on project load'
+    report=tmp/'lake-metrics.json'
+    run('benchmark','--scene',project,'--backend','cpu','--columns','36','--rows','14',
+        '--frames','2','--report',report)
+    measures=json.loads(report.read_bytes())
+    assert measures['hydrology']==data['environment']['hydrology'] and 'weather' not in measures
+    assert measures['lastFrame']['representedTriangles']>0 and measures['work']['secondaryBounces']>0
+    assert measures['tierChanges']==0 and measures['tierFrames']==[2,0,0,0,0,0]
+    terminal=run(*base,'--scene','cavern','--backend','cpu','--detail','0','--mono').stdout.splitlines()
+    assert len(terminal)==23 and all(len(row)==64 for row in terminal) and len(set(b''.join(terminal)))>12
+    for option,value in [('--flow','nan'),('--water-visibility','0'),('--interfaces','13'),
+                         ('--sparkle','3.1'),('--mist-steps','2'),('--biology','-1')]:
+        run(*base,'--scene','cavern',option,value,fail=True)
+    run(*base,'--scene','rt64','--flow','1',fail=True)
     assert not list(tmp.rglob('*.partial-*'))
 print('CLI validation, overrides, recovery, UTF-8 paths, fallback and shipped presets passed.')

@@ -1,16 +1,16 @@
 # Astra for Windows
 
-Extract the entire Windows x64 ZIP into a folder you can keep. Open **Astra.exe**. The application, runtime and artwork work locally. Keep the `Runtime` folder next to the executable. This portable build includes .NET Desktop, the native C++ renderer, both environments and JetBrains Mono. A separate SDK is only needed to build from source.
+Extract the entire Windows x64 ZIP into a folder you can keep. Open **Astra.exe**. The application, runtime and artwork work locally. Keep the `Runtime` folder next to the executable. This portable build includes .NET Desktop, the native C++ renderer, the three built-in environments and JetBrains Mono. A separate SDK is only needed to build from source.
 
 ## Explore a scene
 
-1. Choose **Meridian** to enter the Orbital Megastructure or **RT-64** to visit the Soviet Brutalist Observatory. Double-click a scene to open it in your preferred mode.
+1. Choose **Meridian** for the orbital habitat, **RT-64** for the observatory or **Selenite** for the [crystal cavern](CAVERN.md). Double-click a scene to open it in your preferred mode.
 2. On the opening camera, press **Space** for an eight-second preview. Drag the playback position to inspect a frame. Other cameras have still previews. The gallery uses the original authored settings. Opening a scene applies your personal settings.
 3. Press **C** for the visual camera picker. You can also use the camera menu or the comma and period keys. The small strip under the preview appears when there is room for more views.
 4. Click the image or press **Z**. Select **Actual size** to read the characters. Use the wheel to zoom and drag to pan. Double-click to toggle the fit. Press **Esc** to return.
 5. Choose **Open viewer** or **F11**. Each new live scene replaces the last one. The control bar shows the running scene even when you browse another. It can bring the viewer forward, pause, restart, capture, toggle fullscreen and close. Click its thumbnail to return to the playing scene.
 
-The library can preview without initializing a ray tracer. Both motion clips contain 120 frames at 15 fps. They store the 384 × 120 character grid, ASCII codes, ink colors and measured masks for the font. They expand to a 1920 × 1080 picture only when displayed. Only one animation plays at a time. Previews pause when you leave the window. Automatic playback is optional in Preferences.
+The library can preview without initializing a ray tracer. The three motion clips each contain 120 frames at 15 fps. They store the 384 × 120 character grid, ASCII codes, ink colors and measured masks for the font. They expand to a 1920 × 1080 picture only when displayed. Only one animation plays at a time. Previews pause when you leave the window. Automatic playback is optional in Preferences.
 
 ### Preview your settings
 
@@ -47,7 +47,7 @@ Focused input controls keep their normal keyboard behavior. The window uses logi
 
 The viewer opens without controls over the artwork by default. The live inspector remains available for experimenting with a running scene. Use **Scene settings** in the library for persistent choices. Changing the camera also updates the matching live session. Other profile changes take effect on restart. The scene and wallpaper remember separate cameras, quality, character density and frame budgets. **Restore scene defaults** resets that scene. **Restore defaults** in Preferences resets global options when you save.
 
-Meridian exposes mechanical speed, starfield, lighting, contrast and geometry. RT-64 adds dish tracking, the aircraft and their interval, obstruction lights, moving vegetation, forest density, snow, wind, fog, visibility, cloud base, daylight and atmosphere samples. The available controls follow the loaded scene. Imported scenes use their declared native capabilities.
+Meridian exposes mechanical speed, starfield, lighting, contrast and geometry. RT-64 adds dish tracking, the aircraft and their interval, obstruction lights, moving vegetation, forest density, snow, wind, fog, visibility, cloud base, daylight and atmosphere samples. Selenite adds sparkle, transmission, refraction depth, reflections, water movement, waterfalls, caustics, mist, visibility, suspended particles and bioluminescence. The available controls follow the loaded scene. Imported scenes use their declared native capabilities.
 
 ## Wallpaper
 

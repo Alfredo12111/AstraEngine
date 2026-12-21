@@ -1,0 +1,730 @@
+{
+  "runs": [
+    {
+      "id": "library-stress",
+      "frames": 202,
+      "args": [
+        "--backend",
+        "vulkan",
+        "--validation"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query / Vulkan glyph swapchain",
+      "checkedFrames": 202,
+      "sizes": [
+        "1280x720",
+        "1363x767"
+      ],
+      "unequalChannels": 0,
+      "transitions": 100,
+      "visits": [
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 376942592,
+          "peakWorkingBytes": 379707392,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 631336960,
+          "peakWorkingBytes": 634474496,
+          "rendererBytes": 201536224
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 890368000,
+          "peakWorkingBytes": 968052736,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 519860224,
+          "peakWorkingBytes": 968052736,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 751906816,
+          "peakWorkingBytes": 968052736,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 908070912,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 558956544,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 786780160,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 899436544,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 502980608,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 765116416,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 944783360,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 503365632,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 746938368,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 950177792,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 483799040,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 739164160,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1013084160,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 710021120,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 870944768,
+          "peakWorkingBytes": 1038569472,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 990793728,
+          "peakWorkingBytes": 1048436736,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 516112384,
+          "peakWorkingBytes": 1048436736,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 767737856,
+          "peakWorkingBytes": 1048436736,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 980971520,
+          "peakWorkingBytes": 1048436736,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 688521216,
+          "peakWorkingBytes": 1048436736,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 864845824,
+          "peakWorkingBytes": 1048436736,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1049055232,
+          "peakWorkingBytes": 1063768064,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 718262272,
+          "peakWorkingBytes": 1063768064,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 884551680,
+          "peakWorkingBytes": 1063768064,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1060270080,
+          "peakWorkingBytes": 1100476416,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 740409344,
+          "peakWorkingBytes": 1100476416,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 815239168,
+          "peakWorkingBytes": 1100476416,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1085939712,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 717438976,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 883187712,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1088311296,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 738914304,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 902168576,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1051750400,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 730406912,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 791281664,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1080524800,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 729079808,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 796696576,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 978878464,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 647176192,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 687894528,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 920100864,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 536559616,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 655364096,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 909729792,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 726032384,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 710246400,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 919490560,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 624607232,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 707850240,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 923271168,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 538656768,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 799232000,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 972288000,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 756518912,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 930639872,
+          "peakWorkingBytes": 1101729792,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1070632960,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 759209984,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 947662848,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1089187840,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 526319616,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 780378112,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 947437568,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 712290304,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 901120000,
+          "peakWorkingBytes": 1110679552,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1112838144,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 768933888,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 949121024,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1001836544,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 530718720,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 779821056,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1007726592,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 761225216,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 951951360,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 996249600,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 777871360,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 959283200,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1001660416,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 761913344,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 951545856,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1103290368,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 768868352,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 968269824,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 1105121280,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 761982976,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 808943616,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 997216256,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 751656960,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 950677504,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 796524544,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 505774080,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 776331264,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        },
+        {
+          "scene": "crystal-cavern",
+          "triangles": 4251300,
+          "workingBytes": 797089792,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 339205120
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 684556288,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 35041248
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 794779648,
+          "peakWorkingBytes": 1125183488,
+          "rendererBytes": 197113568
+        }
+      ]
+    }
+  ]
+}

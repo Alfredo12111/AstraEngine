@@ -1,0 +1,152 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 18,
+  "checkpoints": [
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 1133.197,
+      "frame": 1,
+      "peakWorkingBytes": 706805760,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 7.8e-06,
+      "tier": 0,
+      "workingBytes": 706805760
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 30042.133,
+      "frame": 519,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 28.9811083,
+      "tier": 0,
+      "workingBytes": 558718976
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 60033.1651,
+      "frame": 1059,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 58.98126379999998,
+      "tier": 1,
+      "workingBytes": 542134272
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 90033.2859,
+      "frame": 1599,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 88.98114489999982,
+      "tier": 1,
+      "workingBytes": 496439296
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 120042.0972,
+      "frame": 2139,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 118.98117299999971,
+      "tier": 0,
+      "workingBytes": 552886272
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 150001.8815,
+      "frame": 2678,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 148.92565149999973,
+      "tier": 0,
+      "workingBytes": 543375360
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 180033.109,
+      "frame": 3219,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 178.98126659999988,
+      "tier": 1,
+      "workingBytes": 395231232
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 210053.7932,
+      "frame": 3759,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 208.98124689999972,
+      "tier": 0,
+      "workingBytes": 333221888
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 240052.1398,
+      "frame": 4298,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 238.99071179999962,
+      "tier": 0,
+      "workingBytes": 294674432
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 270042.987,
+      "frame": 4838,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 268.99048029999955,
+      "tier": 1,
+      "workingBytes": 251191296
+    },
+    {
+      "activeInstances": 28848,
+      "elapsedMs": 300052.3029,
+      "frame": 5378,
+      "peakWorkingBytes": 710856704,
+      "rendererBytes": 358236160,
+      "simulationSeconds": 298.9905115999995,
+      "tier": 0,
+      "workingBytes": 206733312
+    }
+  ],
+  "columns": 320,
+  "elapsedMs": 301206.981,
+  "firstPresentationMs": 1133.197,
+  "format": "astra.presentation",
+  "frames": 5398,
+  "height": 900,
+  "hidden": true,
+  "intervalMs": {
+    "max": 145.3583,
+    "mean": 55.600245361781,
+    "median": 55.5567,
+    "p95": 65.30378
+  },
+  "lastTier": 0,
+  "presentFPS": 17.985532140967656,
+  "presentMs": {
+    "max": 97.1065,
+    "mean": 0.334694248608534,
+    "median": 0.2825,
+    "p95": 0.5438350000000003
+  },
+  "preset": "confluence",
+  "quality": "fine",
+  "renderMs": {
+    "max": 62.8684,
+    "mean": 14.632504545454543,
+    "median": 11.97095,
+    "p95": 35.683690000000006
+  },
+  "rows": 100,
+  "samples": 5390,
+  "scene": "Selenite / Subterranean Crystal Cavern",
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 1600
+}
