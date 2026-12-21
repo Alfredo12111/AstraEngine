@@ -1,0 +1,945 @@
+{
+  "format": "astra.scene",
+  "version": 1,
+  "base": "empty",
+  "name": "Resonance / calibration armillary",
+  "environment": {
+    "sky": [
+      0.058,
+      0.072,
+      0.087
+    ],
+    "stars": 0.18
+  },
+  "materials": [
+    {
+      "id": "shell",
+      "albedo": [
+        0.64,
+        0.67,
+        0.71
+      ],
+      "roughness": 0.4,
+      "metallic": 0.28
+    },
+    {
+      "id": "nickel",
+      "albedo": [
+        0.88,
+        0.81,
+        0.76
+      ],
+      "roughness": 0.25,
+      "metallic": 0.79
+    },
+    {
+      "id": "shadow",
+      "albedo": [
+        0.051,
+        0.072,
+        0.108
+      ],
+      "roughness": 0.55,
+      "metallic": 0.26
+    },
+    {
+      "id": "plasma",
+      "emission": [
+        2.4,
+        2.8,
+        3
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "crystal",
+      "file": "../assets/models/crystal.gltf"
+    },
+    {
+      "id": "bezel",
+      "type": "torus",
+      "segments": 100,
+      "radius": 3.38,
+      "width": 0.062,
+      "material": "nickel"
+    },
+    {
+      "id": "teeth",
+      "type": "arc",
+      "radius": 3.34,
+      "width": 0.29,
+      "depth": 0.42,
+      "start": -12,
+      "end": 12,
+      "material": "shell",
+      "segments": 8
+    },
+    {
+      "id": "filament",
+      "type": "torus",
+      "segments": 96,
+      "radius": 1.67,
+      "width": 0.024,
+      "material": "plasma"
+    },
+    {
+      "id": "port",
+      "type": "hex",
+      "radius": 0.21,
+      "width": 0.09,
+      "depth": 0.62,
+      "material": "shadow"
+    },
+    {
+      "id": "spoke",
+      "type": "beam",
+      "a": [
+        0,
+        1.85,
+        0
+      ],
+      "b": [
+        0,
+        3.13,
+        0
+      ],
+      "width": 0.23,
+      "depth": 0.18,
+      "material": "nickel"
+    },
+    {
+      "id": "shell",
+      "type": "arc",
+      "radius": 2.49,
+      "width": 0.23,
+      "depth": 0.23,
+      "start": -62,
+      "end": 62,
+      "material": "shell",
+      "segments": 48
+    },
+    {
+      "id": "vent",
+      "type": "pipe",
+      "radius": 0.05,
+      "path": [
+        [
+          2.4,
+          0,
+          0
+        ],
+        [
+          2.61,
+          0,
+          0.24
+        ],
+        [
+          2.8,
+          0,
+          0.24
+        ],
+        [
+          3.05,
+          0,
+          0
+        ]
+      ],
+      "material": "plasma",
+      "segments": 8
+    }
+  ],
+  "groups": [
+    {
+      "id": "assembly",
+      "transform": {
+        "rotation": [
+          17,
+          -28,
+          -17
+        ]
+      },
+      "animation": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "swingDegrees": 16,
+        "cyclesPerMinute": 1
+      }
+    },
+    {
+      "id": "wheel",
+      "parent": "assembly",
+      "animation": {
+        "degreesPerSecond": 2,
+        "loopSwingDegrees": 12
+      }
+    },
+    {
+      "id": "gimbal",
+      "parent": "assembly",
+      "transform": {
+        "rotation": [
+          0,
+          75,
+          0
+        ]
+      },
+      "animation": {
+        "axis": [
+          0,
+          1,
+          0
+        ],
+        "degreesPerSecond": -7,
+        "loopTurns": -1
+      }
+    },
+    {
+      "id": "oscillator",
+      "parent": "assembly",
+      "animation": {
+        "seconds": 8,
+        "keyframes": [
+          {
+            "phase": 0,
+            "translation": [
+              0,
+              -0.15,
+              0
+            ]
+          },
+          {
+            "phase": 0.5,
+            "translation": [
+              0,
+              0.15,
+              0
+            ],
+            "rotation": [
+              0,
+              60,
+              0
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "instances": [
+    {
+      "id": "heart",
+      "asset": "crystal",
+      "parent": "oscillator"
+    },
+    {
+      "id": "teeth-0",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "port-0",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "translation": [
+          3.19,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-0",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "teeth-1",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "id": "port-1",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          30
+        ],
+        "translation": [
+          2.76262,
+          1.595,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-1",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          30
+        ]
+      }
+    },
+    {
+      "id": "teeth-2",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          60
+        ]
+      }
+    },
+    {
+      "id": "port-2",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          60
+        ],
+        "translation": [
+          1.595,
+          2.76262,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-2",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          60
+        ]
+      }
+    },
+    {
+      "id": "teeth-3",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "port-3",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          90
+        ],
+        "translation": [
+          0,
+          3.19,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-3",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          90
+        ]
+      }
+    },
+    {
+      "id": "teeth-4",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          120
+        ]
+      }
+    },
+    {
+      "id": "port-4",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          120
+        ],
+        "translation": [
+          -1.595,
+          2.76262,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-4",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          120
+        ]
+      }
+    },
+    {
+      "id": "teeth-5",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          150
+        ]
+      }
+    },
+    {
+      "id": "port-5",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          150
+        ],
+        "translation": [
+          -2.76262,
+          1.595,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-5",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          150
+        ]
+      }
+    },
+    {
+      "id": "teeth-6",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      }
+    },
+    {
+      "id": "port-6",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ],
+        "translation": [
+          -3.19,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-6",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      }
+    },
+    {
+      "id": "teeth-7",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          210
+        ]
+      }
+    },
+    {
+      "id": "port-7",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          210
+        ],
+        "translation": [
+          -2.76262,
+          -1.595,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-7",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          210
+        ]
+      }
+    },
+    {
+      "id": "teeth-8",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          240
+        ]
+      }
+    },
+    {
+      "id": "port-8",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          240
+        ],
+        "translation": [
+          -1.595,
+          -2.76262,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-8",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          240
+        ]
+      }
+    },
+    {
+      "id": "teeth-9",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          270
+        ]
+      }
+    },
+    {
+      "id": "port-9",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          270
+        ],
+        "translation": [
+          0,
+          -3.19,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-9",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          270
+        ]
+      }
+    },
+    {
+      "id": "teeth-10",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          300
+        ]
+      }
+    },
+    {
+      "id": "port-10",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          300
+        ],
+        "translation": [
+          1.595,
+          -2.76262,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-10",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          300
+        ]
+      }
+    },
+    {
+      "id": "teeth-11",
+      "asset": "teeth",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          330
+        ]
+      }
+    },
+    {
+      "id": "port-11",
+      "asset": "port",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          330
+        ],
+        "translation": [
+          2.76262,
+          -1.595,
+          0
+        ]
+      }
+    },
+    {
+      "id": "vent-11",
+      "asset": "vent",
+      "parent": "wheel",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          330
+        ]
+      }
+    },
+    {
+      "id": "bezel1",
+      "asset": "bezel",
+      "parent": "wheel",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          0.18
+        ]
+      }
+    },
+    {
+      "id": "shell1",
+      "asset": "shell",
+      "parent": "gimbal",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "filament1",
+      "asset": "filament",
+      "parent": "assembly",
+      "transform": {
+        "translation": [
+          0,
+          0.43,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spoke1",
+      "asset": "spoke",
+      "parent": "assembly",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "bezel-1",
+      "asset": "bezel",
+      "parent": "wheel",
+      "transform": {
+        "translation": [
+          0,
+          0,
+          -0.18
+        ]
+      }
+    },
+    {
+      "id": "shell-1",
+      "asset": "shell",
+      "parent": "gimbal",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      }
+    },
+    {
+      "id": "filament-1",
+      "asset": "filament",
+      "parent": "assembly",
+      "transform": {
+        "translation": [
+          0,
+          -0.43,
+          0
+        ],
+        "rotation": [
+          90,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "spoke-1",
+      "asset": "spoke",
+      "parent": "assembly",
+      "transform": {
+        "rotation": [
+          0,
+          0,
+          180
+        ]
+      }
+    }
+  ],
+  "lights": [
+    {
+      "id": "sun",
+      "type": "sun",
+      "power": [
+        5.7,
+        5.5,
+        5.2
+      ],
+      "direction": [
+        0.55,
+        -0.74,
+        -1
+      ]
+    },
+    {
+      "id": "fill",
+      "type": "point",
+      "position": [
+        4,
+        1,
+        1
+      ],
+      "power": [
+        7,
+        8,
+        9
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "id": "resonance",
+      "title": "Resonance",
+      "closed": true,
+      "seconds": 36,
+      "keys": [
+        {
+          "eye": [
+            1,
+            0,
+            11
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 43
+        },
+        {
+          "eye": [
+            3,
+            1,
+            11
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 41
+        },
+        {
+          "eye": [
+            1,
+            2,
+            12
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 40
+        },
+        {
+          "eye": [
+            -2,
+            1,
+            11
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ],
+          "fov": 43
+        }
+      ]
+    }
+  ],
+  "bookmarks": [
+    {
+      "id": "detail",
+      "title": "Escapement",
+      "eye": [
+        2.5,
+        0,
+        4.3
+      ],
+      "target": [
+        1.5,
+        0,
+        0
+      ],
+      "fov": 52
+    }
+  ]
+}

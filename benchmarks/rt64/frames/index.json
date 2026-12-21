@@ -1,0 +1,26 @@
+{
+  "live-capture": {
+    "report": "desktop-capture-live.json",
+    "frame": 75,
+    "width": 3440,
+    "height": 1440,
+    "columns": 688,
+    "rows": 160,
+    "inkAccents": 4,
+    "glyphKinds": 89,
+    "bytes": 5313605,
+    "sha256": "cb13bf4ea65cd63bc7235c69f2bdabd981a6c2728903529dab107116882b77bc"
+  },
+  "watch-frame": {
+    "report": "desktop-capture-4k.json",
+    "frame": 6049,
+    "width": 3840,
+    "height": 2160,
+    "columns": 640,
+    "rows": 216,
+    "inkAccents": 10,
+    "glyphKinds": 89,
+    "bytes": 7793546,
+    "sha256": "3b74f0c10ae4309ba43a84240299eeb591d5df6397022477e78a4ba5210b250c"
+  }
+}

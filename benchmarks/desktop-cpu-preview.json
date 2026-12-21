@@ -1,0 +1,38 @@
+{
+  "backend": "CPU BVH / 6 threads",
+  "cap": 30,
+  "columns": 142,
+  "elapsedMs": 3019.7847,
+  "firstPresentationMs": 11.1591,
+  "format": "astra.presentation",
+  "frames": 91,
+  "height": 720,
+  "hidden": true,
+  "intervalMs": {
+    "max": 50.4376,
+    "mean": 33.46175903614457,
+    "median": 33.2777,
+    "p95": 41.47723
+  },
+  "lastTier": 2,
+  "presentFPS": 29.88486047370745,
+  "presentMs": {
+    "max": 1.0979,
+    "mean": 0.45369518072289183,
+    "median": 0.4113,
+    "p95": 0.68182
+  },
+  "quality": "performance",
+  "renderMs": {
+    "max": 25.0839,
+    "mean": 10.861219277108434,
+    "median": 8.3449,
+    "p95": 18.74378999999999
+  },
+  "rows": 45,
+  "samples": 83,
+  "swapchain": "OpenGL",
+  "version": 1,
+  "warmup": 8,
+  "width": 1280
+}

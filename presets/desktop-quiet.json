@@ -1,0 +1,18 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "orbital-megastructure",
+  "preset": "wallpaper",
+  "render": {
+    "quality": "performance",
+    "fps": 16,
+    "glyphWidth": 10,
+    "glyphHeight": 18,
+    "adaptive": true,
+    "targetMs": 22,
+    "quiet": true,
+    "tour": true,
+    "loop": true,
+    "duration": 60
+  }
+}

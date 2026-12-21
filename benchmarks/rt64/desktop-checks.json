@@ -1,0 +1,591 @@
+{
+  "runs": [
+    {
+      "id": "inspector-vulkan",
+      "frames": 18,
+      "args": [
+        "--backend",
+        "vulkan",
+        "--validation"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query / Vulkan glyph swapchain",
+      "checkedFrames": 18,
+      "sizes": [
+        "1043x587",
+        "3440x1440",
+        "960x540"
+      ],
+      "unequalChannels": 0,
+      "liveCapture": "1043x587, frame three, before HUD",
+      "restore": true,
+      "weatherUndoRedo": true,
+      "fullscreenRoundTrip": true,
+      "stillReplay": "3840x2160",
+      "sha256": "80400896fe241cff058173b2c582402b6ac13c88c433569188c48249bb7e1f96",
+      "movie": "480x270 H.264, 12 frames at 12 fps",
+      "exactLoopCellsCompared": 2880,
+      "returnedToLive": true
+    },
+    {
+      "id": "library-vulkan",
+      "frames": 26,
+      "args": [
+        "--backend",
+        "vulkan",
+        "--validation"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query / Vulkan glyph swapchain",
+      "checkedFrames": 26,
+      "sizes": [
+        "1280x720",
+        "1363x767"
+      ],
+      "unequalChannels": 0,
+      "transitions": 12,
+      "visits": [
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 373334016,
+          "peakWorkingBytes": 376098816,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 630804480,
+          "peakWorkingBytes": 633942016,
+          "rendererBytes": 201534640
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 469307392,
+          "peakWorkingBytes": 635633664,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 720637952,
+          "peakWorkingBytes": 723406848,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 555216896,
+          "peakWorkingBytes": 725798912,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 778854400,
+          "peakWorkingBytes": 781623296,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 521732096,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 763183104,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 469073920,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 716128256,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 419762176,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 656646144,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 485736448,
+          "peakWorkingBytes": 783634432,
+          "rendererBytes": 35039664
+        }
+      ]
+    },
+    {
+      "id": "library-long",
+      "frames": 82,
+      "args": [
+        "--backend",
+        "vulkan"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query / Vulkan glyph swapchain",
+      "checkedFrames": 82,
+      "sizes": [
+        "1280x720",
+        "1363x767"
+      ],
+      "unequalChannels": 0,
+      "transitions": 40,
+      "visits": [
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 357343232,
+          "peakWorkingBytes": 360108032,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 608210944,
+          "peakWorkingBytes": 611348480,
+          "rendererBytes": 201534640
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 446627840,
+          "peakWorkingBytes": 613322752,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 651141120,
+          "peakWorkingBytes": 653910016,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 480686080,
+          "peakWorkingBytes": 655638528,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 717508608,
+          "peakWorkingBytes": 720277504,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 437211136,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 682921984,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 428744704,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 694132736,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 391741440,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 647094272,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 449417216,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 699805696,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 478773248,
+          "peakWorkingBytes": 721739776,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 722657280,
+          "peakWorkingBytes": 725426176,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 522686464,
+          "peakWorkingBytes": 726626304,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 754245632,
+          "peakWorkingBytes": 757014528,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 502583296,
+          "peakWorkingBytes": 758808576,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 762183680,
+          "peakWorkingBytes": 764952576,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 518451200,
+          "peakWorkingBytes": 766148608,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 722354176,
+          "peakWorkingBytes": 766148608,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 566534144,
+          "peakWorkingBytes": 766148608,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 768942080,
+          "peakWorkingBytes": 771710976,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 529747968,
+          "peakWorkingBytes": 772911104,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 758345728,
+          "peakWorkingBytes": 772911104,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 560431104,
+          "peakWorkingBytes": 772911104,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 772677632,
+          "peakWorkingBytes": 775446528,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 561319936,
+          "peakWorkingBytes": 776642560,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 764170240,
+          "peakWorkingBytes": 776642560,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 578506752,
+          "peakWorkingBytes": 776642560,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 771481600,
+          "peakWorkingBytes": 776642560,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 553357312,
+          "peakWorkingBytes": 776642560,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 779182080,
+          "peakWorkingBytes": 781950976,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 561651712,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 764338176,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 548098048,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 749109248,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 578940928,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 777666560,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 599969792,
+          "peakWorkingBytes": 783151104,
+          "rendererBytes": 35039664
+        }
+      ]
+    },
+    {
+      "id": "inspector-vulkan-gl",
+      "frames": 18,
+      "args": [
+        "--backend",
+        "vulkan",
+        "--gl"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query / NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+      "checkedFrames": 18,
+      "maxChannelError": 0,
+      "excessInk": 0,
+      "liveCapture": "1043x587, frame three, before HUD",
+      "restore": true,
+      "weatherUndoRedo": true,
+      "fullscreenRoundTrip": true,
+      "stillReplay": "3840x2160",
+      "sha256": "80400896fe241cff058173b2c582402b6ac13c88c433569188c48249bb7e1f96",
+      "movie": "480x270 H.264, 12 frames at 12 fps",
+      "exactLoopCellsCompared": 2880,
+      "returnedToLive": true
+    },
+    {
+      "id": "library-vulkan-gl",
+      "frames": 10,
+      "args": [
+        "--backend",
+        "vulkan",
+        "--gl"
+      ],
+      "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query / NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+      "checkedFrames": 10,
+      "maxChannelError": 0,
+      "excessInk": 0,
+      "transitions": 4,
+      "visits": [
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 317620224,
+          "peakWorkingBytes": 323153920,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 561688576,
+          "peakWorkingBytes": 580055040,
+          "rendererBytes": 201534640
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 375398400,
+          "peakWorkingBytes": 580055040,
+          "rendererBytes": 35039664
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 616734720,
+          "peakWorkingBytes": 622272512,
+          "rendererBytes": 197111984
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 406941696,
+          "peakWorkingBytes": 622272512,
+          "rendererBytes": 35039664
+        }
+      ]
+    },
+    {
+      "id": "inspector-cpu-gl",
+      "frames": 18,
+      "args": [
+        "--backend",
+        "cpu",
+        "--gl"
+      ],
+      "device": "CPU BVH / 6 threads / NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+      "checkedFrames": 18,
+      "maxChannelError": 0,
+      "excessInk": 0,
+      "liveCapture": "1043x587, frame three, before HUD",
+      "restore": true,
+      "weatherUndoRedo": true,
+      "fullscreenRoundTrip": true,
+      "stillReplay": "3840x2160",
+      "sha256": "4df572be6fbe04ce94b28ffd3a522697bf080f0eef2cf5425b8d75c74371deb9",
+      "movie": "480x270 H.264, 12 frames at 12 fps",
+      "exactLoopCellsCompared": 2880,
+      "returnedToLive": true
+    },
+    {
+      "id": "library-cpu-gl",
+      "frames": 10,
+      "args": [
+        "--backend",
+        "cpu",
+        "--gl"
+      ],
+      "device": "CPU BVH / 6 threads / NVIDIA GeForce RTX 5060 Ti/PCIe/SSE2",
+      "checkedFrames": 10,
+      "maxChannelError": 0,
+      "excessInk": 0,
+      "transitions": 4,
+      "visits": [
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 158380032,
+          "peakWorkingBytes": 163909632,
+          "rendererBytes": 0
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 376852480,
+          "peakWorkingBytes": 396754944,
+          "rendererBytes": 0
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 150679552,
+          "peakWorkingBytes": 396754944,
+          "rendererBytes": 0
+        },
+        {
+          "scene": "rt64",
+          "triangles": 1441937,
+          "workingBytes": 381624320,
+          "peakWorkingBytes": 396754944,
+          "rendererBytes": 0
+        },
+        {
+          "scene": "orbital-megastructure",
+          "triangles": 111172,
+          "workingBytes": 152166400,
+          "peakWorkingBytes": 396754944,
+          "rendererBytes": 0
+        }
+      ]
+    }
+  ]
+}

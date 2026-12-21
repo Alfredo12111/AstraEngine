@@ -1,0 +1,118 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "shared.glsl"
+float film(float inputValue){
+    float x=max(0.,inputValue*p.mapping.x);
+    return sqrt(sat(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14)));
+}
+uint packCell(uint ch,vec3 c){
+    uvec3 v=uvec3(clamp(c,0,1)*255+.5);
+    return ch|(v.r<<8)|(v.g<<16)|(v.b<<24);
+}
+uint glyph(uint cell){
+    vec2 pos=pixel(cell);Feature f=features[cell];
+    bool outdoor=p.air.clock.w>0.;
+    float avg=luma(f.radiance.xyz),exposure=p.mapping.x;
+    float light=0,edge=0,localAvg=0;vec4 neighbor=vec4(0);
+    const vec2 side[4]=vec2[4](vec2(-1,0),vec2(1,0),vec2(0,-1),vec2(0,1));
+    if(avg>0||f.tag.x>0u||p.mapping.w>0){
+        for(int i=0;i<4;++i){
+            uint idx=coord(clamp(pos+side[i],vec2(0),vec2(p.grid.xy)-1));
+            float d=luma(features[idx].radiance.xyz);
+            neighbor[i]=film(d);localAvg+=neighbor[i]*.25;
+            light+=min(max(d*exposure-1.4,0.),4.);
+            if(f.tag.x==0u||p.mapping.z==0)continue;
+            vec4 n=features[idx].normal;
+            float diff=1-dot(n.xyz,f.normal.xyz);
+            float front=(n.w-f.normal.w)/max(f.normal.w,.01);
+            edge=max(edge,features[idx].tag.x==0u?1.:max(sat(front*6),sat(diff)*.55));
+        }
+    }
+    float glow=min(light*.0625*p.mapping.w,.18);
+    if(f.tag.x==0u&&avg<=.00001&&glow<.018)return 32u;
+    float tone=film(avg),sub[12],filtered=0.;
+    for(int j=0;j<12;++j){sub[j]=film(f.pattern[j]);filtered+=sub[j];}
+    if(f.tag.x>0u)tone=mix(tone,filtered/12,.76);
+    if(f.tag.x>0u){
+        tone+=(outdoor?.31:.089)*(tone-localAvg);
+        tone+=(outdoor?.46:1.)*p.mapping.z*edge*(.059+.092*tone);
+        tone=max(tone,.021*sqrt(f.radiance.w));
+    }
+    tone=pow(sat(tone+glow),p.mapping.y);
+    if(outdoor&&!option(4u))tone=sat(tone*(0.589+0.472*smoothstep(0.391,0.918,tone)));
+    float threshold=option(4u)&&f.tag.x>0u?clamp(dict[0].base.y*.62,.061,.125):.021;
+    if(tone<threshold)return 32u;
+    float density=clamp(option(4u)?tone:pow(tone,.57),.035,1.);
+    // Choose among equally bright marks by changing coverage and compensating
+    // the ink, rather than adding noise to radiance. This breaks the screen
+    // door pattern in smooth skies. The sample does not change over time.
+    if(outdoor&&!option(4u)){
+        float variant=randomFloat(cell*39829u+24979u);
+        // Weight dense, dimmer marks in negative space. This preserves
+        // average ink while reducing the glare of isolated white strokes.
+        float soft=1.-smoothstep(.02,.69,edge);
+        float fog=1.-smoothstep(.13,.42,f.radiance.w);
+        float fill=0.218+0.195*variant+0.126*soft+0.323*fog;
+        density=clamp(tone+.015+(1.-tone)*fill,.048,1.);
+    }
+    uint best=ramp[uint(density*255+.5)];
+    uint last=0u;
+    if(!option(2u)&&f.motion.w>1.001)last=oldCells[coord(f.motion.xy)]&255u;
+    if(p.counts.w!=0u){
+        vec4 a=vec4(0),b=vec4(0),c=vec4(0);
+        float mu=0,energy=0,cx=0,cy=0;
+        float dx=neighbor.y-neighbor.x,dy=neighbor.w-neighbor.z;
+        for(int k=0;k<12;++k){
+            float xk=float(k%3)-1,yk=(float(k/3)-1.5)*.6666667;
+            float v=sub[k]+.13*(xk*dx+yk*dy);
+            if(k<4)a[k]=v;else if(k<8)b[k-4]=v;else c[k-8]=v;
+            mu+=v;cx+=xk*v;cy+=yk*v;
+        }
+        cx/=max(mu,.2);cy/=max(mu,.2);mu/=12;
+        a-=mu;b-=mu;c-=mu;
+        energy=dot(a,a)+dot(b,b)+dot(c,c);
+        float norm=inversesqrt(energy+.0001),signal=sat(sqrt(energy)*1.8);
+        float weight=signal*(p.counts.w==2u?.21:.11)*(.5+.5*p.mapping.z);
+        float band=abs(dict[best].base.y-density)+.075+.27*signal;
+        float gx=dx+.94*cx,gy=dy+.94*cy;
+        float inv=1./(gx*gx+gy*gy+.016);
+        float cos2=(gx*gx-gy*gy)*inv,sin2=2*gx*gy*inv;
+        float directionWeight=weight*(p.counts.w==1u?.94:.24);
+        float score=1.e9;
+        if(weight>.0001||last>0u)for(uint i=0;i<p.seeds.w;++i){
+            vec4 base=dict[i].base;float dev=base.y-density;
+            if(abs(dev)>band)continue;
+            float loss=2.7*dev*dev;
+            if(p.counts.w==2u){
+                float sim=0;
+                for(int k=0;k<4;++k)sim+=a[k]*dict[i].mask[k]+b[k]*dict[i].mask[k+4]+c[k]*dict[i].mask[k+8];
+                loss-=sim*norm*weight;
+            }
+            loss+=weight*(p.counts.w==1u?1.7:.31)*(sq(base.z-cx)+sq(base.w-cy));
+            vec3 shape=dict[i].direction.xyz;
+            float alignment=((shape.y-shape.x)*cos2-2*shape.z*sin2)/(shape.x+shape.y+.035);
+            loss-=alignment*directionWeight;
+            if(last==uint(base.x))loss-=.029*p.reuse.y;
+            if(loss<score){score=loss;best=i;}
+        }
+    }
+    vec4 g=dict[best].base;
+    uint ch=uint(g.x);
+    if(!outdoor&&f.tag.x==0u&&avg>0&&avg<.2&&option(8u))ch=46u;
+    float intensity=option(4u)?1.:clamp(.04+.98*tone/max(g.y,.08),.11,1.);
+    if(outdoor&&!option(4u))intensity=clamp(tone/max(0.908*density,g.y),.045,1.);
+    if(outdoor&&option(4u))return packCell(ch,vec3(1));
+    vec3 color=vec3(1);
+    if(p.counts.z==2u)color=mix(vec3(.51,.72,.97),vec3(.94,.98,1),tone);
+    if(p.counts.z==1u)color=mix(vec3(1,.46,.13),vec3(1,.89,.65),tone);
+    if(p.counts.z==3u)color=mix(vec3(1),sqrt(f.radiance.xyz/max(peak(f.radiance.xyz),.0001)),.95);
+    if(outdoor&&!option(4u)){
+        float red=f.radiance.x-f.radiance.y;
+        if(red>.017)return packCell(ch,vec3(.79,.14,.12)*(.32+.68*smoothstep(.017,.51,red)));
+        color=vec3(1);
+    }
+    return packCell(ch,color*intensity);
+}
+void main(){
+    uint id=work.first+gl_GlobalInvocationID.x;if(id<work.end)cells[id]=glyph(id);
+}

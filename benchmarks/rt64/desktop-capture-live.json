@@ -1,0 +1,52 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 30,
+  "checkpoints": [
+    {
+      "activeInstances": 24588,
+      "elapsedMs": 282.2503,
+      "frame": 1,
+      "peakWorkingBytes": 460066816,
+      "rendererBytes": 345131184,
+      "simulationSeconds": 33.0000026,
+      "tier": 0,
+      "workingBytes": 460066816
+    }
+  ],
+  "columns": 688,
+  "elapsedMs": 6267.5537,
+  "firstPresentationMs": 282.2502,
+  "format": "astra.presentation",
+  "frames": 181,
+  "height": 1440,
+  "hidden": true,
+  "intervalMs": {
+    "max": 35.4084,
+    "mean": 33.32735664739887,
+    "median": 33.4635,
+    "p95": 34.87312
+  },
+  "lastTier": 0,
+  "presentFPS": 30.005379981974894,
+  "presentMs": {
+    "max": 1.3798,
+    "mean": 0.3398057803468207,
+    "median": 0.3078,
+    "p95": 0.5138600000000001
+  },
+  "preset": "winter",
+  "quality": "fine",
+  "renderMs": {
+    "max": 19.5338,
+    "mean": 17.701036994219653,
+    "median": 17.7891,
+    "p95": 18.81942
+  },
+  "rows": 160,
+  "samples": 173,
+  "scene": "RT-64 / Soviet Brutalist Observatory",
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 3440
+}

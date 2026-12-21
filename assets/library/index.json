@@ -1,0 +1,28 @@
+{
+  "format": "astra.library",
+  "version": 1,
+  "scenes": [
+    {
+      "id": "orbital-megastructure",
+      "title": "Meridian",
+      "subtitle": "Orbital Megastructure",
+      "description": "A city in orbit, seen from within the rotating habitat.",
+      "thumbnail": "meridian.grid.json",
+      "entry": "inside-ring",
+      "highlights": ["inside-ring", "exterior", "crossing", "industrial", "axial-abyss", "wallpaper"],
+      "wallpaper": "wallpaper",
+      "seconds": 30
+    },
+    {
+      "id": "rt64",
+      "title": "RT-64",
+      "subtitle": "Soviet Brutalist Observatory",
+      "description": "A northern research station on the last road through the snow.",
+      "thumbnail": "rt64.grid.json",
+      "entry": "winter",
+      "highlights": ["winter", "aperture", "motherland", "duga", "passing", "reserve"],
+      "wallpaper": "wallpaper",
+      "seconds": 120
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+# Winter watch
+
+![RT-64 above the access road](01-winter-watch.png)
+
+Open an image at native size to read the letters. Each row links to the original character string and to the full grid with ink, type and dimensions. The wide opening shot uses 327,680 cells. For a closer look at the type, start with the [contact print](20-contact-print.png).
+
+| Frame | Study | Columns × rows | Source |
+| --- | --- | ---: | --- |
+| [01 · Winter watch](01-winter-watch.png) | Three aircraft enter the opening view. | 1024×320 | [TXT](01-winter-watch.txt) · [Grid](01-winter-watch.grid.json) |
+| [02 · Access road](02-access-road.png) | The tyre ruts carry the eye between the trees. | 640×200 | [TXT](02-access-road.txt) · [Grid](02-access-road.grid.json) |
+| [03 · Gatehouse](03-gatehouse.png) | The raised barrier crosses the service stair. | 640×200 | [TXT](03-gatehouse.txt) · [Grid](03-gatehouse.grid.json) |
+| [04 · Field van](04-field-van.png) | A roof carrier, wipers and the wire grille. | 640×200 | [TXT](04-field-van.txt) · [Grid](04-field-van.grid.json) |
+| [05 · Night shift](05-night-shift.png) | Lit window bays and heavy canopy. | 640×200 | [TXT](05-night-shift.txt) · [Grid](05-night-shift.grid.json) |
+| [06 · Reflector](06-reflector.png) | The annular panel seams in the bowl. | 768×240 | [TXT](06-reflector.txt) · [Grid](06-reflector.grid.json) |
+| [07 · Secondary mirror](07-secondary.png) | The frame behind the Cassegrain secondary. | 640×200 | [TXT](07-secondary.txt) · [Grid](07-secondary.grid.json) |
+| [08 · Elevation drive](08-elevation-drive.png) | The bearing hub and the edge of the elevation sector. | 640×200 | [TXT](08-elevation-drive.txt) · [Grid](08-elevation-drive.grid.json) |
+| [09 · The other side](09-the-other-side.png) | The reverse lattice against the cloud base. | 768×240 | [TXT](09-the-other-side.txt) · [Grid](09-the-other-side.grid.json) |
+| [10 · The call](10-the-call.png) | The full gesture from the hill. | 768×240 | [TXT](10-the-call.txt) · [Grid](10-the-call.grid.json) |
+| [11 · Stone and wind](11-stone-and-wind.png) | A study of the head, eyelids and lips. | 640×200 | [TXT](11-stone-and-wind.txt) · [Grid](11-stone-and-wind.grid.json) |
+| [12 · The reserve](12-the-reserve.png) | Three old caps between the trees. | 640×200 | [TXT](12-the-reserve.txt) · [Grid](12-the-reserve.grid.json) |
+| [13 · Sealed](13-sealed.png) | Flaking concrete and slush in the joints. | 640×200 | [TXT](13-sealed.txt) · [Grid](13-sealed.grid.json) |
+| [14 · Curtain](14-curtain.png) | The two spans through clear winter air. | 768×240 | [TXT](14-curtain.txt) · [Grid](14-curtain.grid.json) |
+| [15 · Footings](15-footings.png) | View from the snow line along the bracing. | 640×200 | [TXT](15-footings.txt) · [Grid](15-footings.grid.json) |
+| [16 · Wire baskets](16-wire-baskets.png) | A service walk among suspended cages. | 640×200 | [TXT](16-wire-baskets.txt) · [Grid](16-wire-baskets.grid.json) |
+| [17 · High passage](17-high-passage.png) | The sky above the antenna and the monument. | 768×240 | [TXT](17-high-passage.txt) · [Grid](17-high-passage.grid.json) |
+| [18 · Over the clouds](18-over-the-clouds.png) | A moving study of the forward airframe. | 640×200 | [TXT](18-over-the-clouds.txt) · [Grid](18-over-the-clouds.grid.json) |
+| [19 · Last light](19-last-light.png) | Steam, cloud and wires in the snow. | 640×200 | [TXT](19-last-light.txt) · [Grid](19-last-light.grid.json) |
+| [20 · Contact print](20-contact-print.png) | Larger type makes the characters easy to see. | 320×96 | [TXT](20-contact-print.txt) · [Grid](20-contact-print.grid.json) |
+| [21 · Contra-rotation](21-contra-rotation.png) | The four pairs of propellers seen from below. | 640×200 | [TXT](21-contra-rotation.txt) · [Grid](21-contra-rotation.grid.json) |
+| [22 · The windbreak](22-the-windbreak.png) | Birch and spruce against the western laboratory. | 640×200 | [TXT](22-the-windbreak.txt) · [Grid](22-the-windbreak.grid.json) |
+| [23 · The last watch](23-the-last-watch.png) | A broken gate frames the crossing above the hill. | 768×240 | [TXT](23-the-last-watch.txt) · [Grid](23-the-last-watch.grid.json) |
+| [24 · Beyond the basin](24-beyond-the-basin.png) | The far side of the instrument facing an open horizon. | 768×240 | [TXT](24-beyond-the-basin.txt) · [Grid](24-beyond-the-basin.grid.json) |
+
+## Reconstruct a still
+
+From the root of the extracted gallery with the Windows download extracted beside it, run the following commands.
+
+```powershell
+..\Astra-2.0.0-Windows-x64\Runtime\ascii-render.exe replay --input gallery/rt64/07-secondary.grid.json --output mirror.png
+..\Astra-2.0.0-Windows-x64\Runtime\ascii-render.exe replay --input gallery/rt64/01-winter-watch.grid.json --output winter.ans --color truecolor
+```
+
+Replay uses the character grid and the bundled JetBrains Mono font. The print settings used 12 sample positions per character, six maximum bounces, 24 atmospheric steps and full mesh detail. The opener used 36 paths per position and the other plates used 24. In a source build, `tools/rt64_collection.py` holds the exact camera, exposure and weather recipes for each plate.
+
+The optional film recipe for `winter-watch.mp4` follows 18 shots through the grounds and over the cloud layer. The two-minute wallpaper files hold the access-road view without cuts. The [field guide](https://github.com/Alfredo12111/AstraEngine/blob/v2.0.0/docs/RT64.md) explains movement and cameras. [Wallpaper instructions](https://github.com/Alfredo12111/AstraEngine/blob/v2.0.0/docs/WALLPAPER.md) cover live and behind-icon viewing. [Measurements](https://github.com/Alfredo12111/AstraEngine/blob/v2.0.0/benchmarks/rt64/README.md) document the output checks.

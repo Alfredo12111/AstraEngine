@@ -1,0 +1,360 @@
+<Window x:Class="Astra.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:u="clr-namespace:Astra.UI"
+    Title="Astra" Width="1280" Height="838" MinWidth="860" MinHeight="576" WindowStartupLocation="CenterScreen"
+    Background="{StaticResource Canvas}" Foreground="{StaticResource Text}" FontFamily="{StaticResource UI}"
+    FontSize="13" TextOptions.TextFormattingMode="Display" UseLayoutRounding="True"
+    SnapsToDevicePixels="True" WindowStyle="None" ResizeMode="CanResize" ToolTipService.InitialShowDelay="380">
+    <WindowChrome.WindowChrome>
+        <WindowChrome ResizeBorderThickness="6" CaptionHeight="55" CornerRadius="0"
+                      GlassFrameThickness="0" UseAeroCaptionButtons="False"/>
+    </WindowChrome.WindowChrome>
+
+    <Grid x:Name="Surface" Background="{StaticResource Canvas}">
+        <Grid x:Name="Work">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="57"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <Border BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Background="{StaticResource Bar}">
+                <DockPanel LastChildFill="True">
+                    <StackPanel Orientation="Horizontal" Margin="20,0,0,0" DockPanel.Dock="Left">
+                        <u:Mark Width="30" Height="30" VerticalAlignment="Center"/>
+                        <TextBlock Text="Astra" FontSize="20" FontWeight="SemiBold" FontFamily="{StaticResource DisplayFace}" Margin="9,0,0,2"/>
+                        <Border Background="{StaticResource Edge}" Height="20" Margin="28,0,18,0" Width="1"/>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" Margin="0,0,4,0" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button x:Name="Help" Style="{StaticResource Icon}" ToolTip="Keyboard shortcuts  ·  F1" AutomationProperties.Name="Keyboard shortcuts">
+                            <u:Glyph Kind="Help"/>
+                        </Button>
+                        <Button x:Name="Settings" Style="{StaticResource Icon}" ToolTip="Preferences  ·  Ctrl+," AutomationProperties.Name="Preferences">
+                            <u:Glyph Kind="Settings"/>
+                        </Button>
+                        <Border Background="{StaticResource Edge}" Height="20" Margin="12,0,6,0" Width="1"/>
+                        <Button x:Name="Minimize" Style="{StaticResource Caption}" AutomationProperties.Name="Minimize">
+                            <u:Glyph Kind="Minimize" Width="13" Height="13"/>
+                        </Button>
+                        <Button x:Name="Maximize" Style="{StaticResource Caption}" AutomationProperties.Name="Maximize">
+                            <u:Glyph x:Name="MaxGlyph" Kind="Maximize" Width="14" Height="14"/>
+                        </Button>
+                        <Button x:Name="Quit" AutomationProperties.Name="Close" ToolTip="Close Astra">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource Caption}">
+                                    <Style.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter Property="Background" Value="#A9343A"/>
+                                        </Trigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
+                            <u:Glyph Kind="Close" Width="17" Height="17"/>
+                        </Button>
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" WindowChrome.IsHitTestVisibleInChrome="True">
+                        <Button x:Name="LibraryNav" Style="{StaticResource Nav}" Tag="selected" AutomationProperties.Name="Library">
+                            <StackPanel Orientation="Horizontal"><u:Glyph Kind="Library" Width="17" Height="17"/><TextBlock Margin="8,0,0,0" Text="Library"/></StackPanel>
+                        </Button>
+                        <Button x:Name="WallpaperNav" Style="{StaticResource Nav}" AutomationProperties.Name="Wallpaper">
+                            <StackPanel Orientation="Horizontal"><u:Glyph Kind="Wallpaper"/><TextBlock Margin="8,0,0,0" Text="Wallpaper"/></StackPanel>
+                        </Button>
+                        <Button x:Name="ExportNav" Style="{StaticResource Nav}" AutomationProperties.Name="Export">
+                            <StackPanel Orientation="Horizontal"><u:Glyph Kind="Export" Width="17" Height="17"/><TextBlock Margin="8,0,0,0" Text="Export"/></StackPanel>
+                        </Button>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="RailColumn" Width="264"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition x:Name="InspectorColumn" Width="0"/>
+                </Grid.ColumnDefinitions>
+                <Border x:Name="Rail" BorderThickness="0,0,1,0" BorderBrush="{StaticResource Line}" Background="{StaticResource Panel}">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top" Height="65" Margin="22,0,11,0">
+                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                <Button x:Name="FindScene" Style="{StaticResource Icon}" Width="31" ToolTip="Find scene  ·  Ctrl+F" AutomationProperties.Name="Find scene"><u:Glyph Kind="Search" Width="16" Height="16"/></Button>
+                                <Button x:Name="Refresh" Style="{StaticResource Icon}" Width="31" ToolTip="Refresh library  ·  F5" AutomationProperties.Name="Refresh library"><u:Glyph Kind="Refresh" Width="16" Height="16"/></Button>
+                            </StackPanel>
+                            <TextBlock Text="Scenes" FontSize="15" FontWeight="SemiBold" HorizontalAlignment="Left"/>
+                        </Grid>
+                        <Grid DockPanel.Dock="Top" x:Name="SearchBar" Margin="17,0,17,14" Visibility="Collapsed">
+                            <TextBox x:Name="Search" Padding="9,0,32,0" AutomationProperties.Name="Search scenes"/>
+                            <TextBlock x:Name="SearchHint" Text="Search scenes" Margin="11,0" Foreground="{StaticResource Dim}" IsHitTestVisible="False"/>
+                            <Button x:Name="ClearSearch" Style="{StaticResource Icon}" HorizontalAlignment="Right" ToolTip="Close search" AutomationProperties.Name="Close search"><u:Glyph Kind="Close" Width="15" Height="15"/></Button>
+                        </Grid>
+                        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="18,16">
+                            <Button x:Name="ImportScene" AutomationProperties.Name="Import scene" ToolTip="Import or drop an .astra file  ·  Ctrl+I">
+                                <StackPanel Orientation="Horizontal"><u:Glyph Kind="Add" Width="17" Height="17"/><TextBlock Margin="7,0,0,0" Text="Import scene"/></StackPanel>
+                            </Button>
+                        </Border>
+                        <Grid>
+                            <TextBlock x:Name="NoMatches" Text="No matching scenes" Style="{StaticResource Body}" VerticalAlignment="Top"
+                                       HorizontalAlignment="Center" Margin="14" Visibility="Collapsed"/>
+                            <ListBox x:Name="Shelf" Background="Transparent" BorderThickness="0" Padding="0"
+                                ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                HorizontalContentAlignment="Stretch" AutomationProperties.Name="Scenes" VirtualizingPanel.ScrollUnit="Pixel"
+                                VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling" SelectionMode="Single">
+                                <ListBox.Template>
+                                    <ControlTemplate TargetType="ListBox">
+                                        <ScrollViewer CanContentScroll="True" Focusable="False" HorizontalScrollBarVisibility="Disabled"
+                                            VerticalScrollBarVisibility="Auto" Padding="{TemplateBinding Padding}" PanningMode="VerticalOnly">
+                                            <ItemsPresenter/>
+                                        </ScrollViewer>
+                                    </ControlTemplate>
+                                </ListBox.Template>
+                                <ListBox.ItemContainerStyle>
+                                    <Style TargetType="ListBoxItem">
+                                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                        <Setter Property="Foreground" Value="{StaticResource Label}"/>
+                                        <Setter Property="Margin" Value="12,0,12,11"/>
+                                        <Setter Property="Cursor" Value="Hand"/>
+                                        <Setter Property="AutomationProperties.Name" Value="{Binding Title}"/>
+                                        <Setter Property="Template">
+                                            <Setter.Value>
+                                                <ControlTemplate TargetType="ListBoxItem">
+                                                    <Border Background="Transparent" CornerRadius="6" x:Name="Tile" Padding="8,8,8,11">
+                                                        <Grid>
+                                                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                                                            <Border x:Name="Edge" BorderBrush="Transparent" BorderThickness="1" Padding="0" CornerRadius="3" Background="Black">
+                                                                <u:FilmAspect>
+                                                                    <Image Source="{Binding Thumbnail}" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                                                </u:FilmAspect>
+                                                            </Border>
+                                                            <StackPanel Grid.Row="1" Margin="3,9,3,0">
+                                                                <DockPanel>
+                                                                    <TextBlock DockPanel.Dock="Right" FontWeight="Medium" FontSize="11.5" Foreground="{StaticResource Live}" Text="{Binding State}"/>
+                                                                    <TextBlock FontWeight="SemiBold" FontSize="14" Text="{Binding Title}"/>
+                                                                </DockPanel>
+                                                                <TextBlock Foreground="{StaticResource Muted}" FontSize="12" Margin="0,3,0,0" Text="{Binding Subtitle}"/>
+                                                            </StackPanel>
+                                                        </Grid>
+                                                    </Border>
+                                                    <ControlTemplate.Triggers>
+                                                        <Trigger Property="IsMouseOver" Value="True">
+                                                            <Setter TargetName="Tile" Property="Background" Value="#1F2024"/>
+                                                            <Setter TargetName="Edge" Property="BorderBrush" Value="#54565E"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsSelected" Value="True">
+                                                            <Setter TargetName="Tile" Property="Background" Value="#26272C"/>
+                                                            <Setter TargetName="Edge" Property="BorderBrush" Value="#C9CBD1"/>
+                                                            <Setter Property="Foreground" Value="White"/>
+                                                        </Trigger>
+                                                        <Trigger Property="IsKeyboardFocused" Value="True">
+                                                            <Setter TargetName="Edge" Property="BorderBrush" Value="White"/>
+                                                        </Trigger>
+                                                    </ControlTemplate.Triggers>
+                                                </ControlTemplate>
+                                            </Setter.Value>
+                                        </Setter>
+                                    </Style>
+                                </ListBox.ItemContainerStyle>
+                            </ListBox>
+                        </Grid>
+                    </DockPanel>
+                </Border>
+
+                <Grid Grid.Column="1" x:Name="ContentArea" Margin="32,23,32,22">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel x:Name="Heading" Margin="0,0,0,20">
+                        <DockPanel LastChildFill="True">
+                            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Margin="10,0,0,0">
+                                <Button x:Name="Customize" Height="34" ToolTip="Scene settings" AutomationProperties.Name="Scene settings" Padding="11,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <u:Glyph Kind="Tune" Width="17" Height="17"/>
+                                        <TextBlock x:Name="SettingsLabel" Margin="8,0,0,0" Text="Scene settings"/>
+                                    </StackPanel>
+                                </Button>
+                                <Button x:Name="Info" Style="{StaticResource Icon}" ToolTip="About this scene" AutomationProperties.Name="About scene" Margin="6,0,0,0">
+                                    <u:Glyph Kind="Info"/>
+                                </Button>
+                            </StackPanel>
+                            <TextBlock x:Name="SceneTitle" Style="{StaticResource Title}"/>
+                        </DockPanel>
+                        <TextBlock x:Name="Description" Style="{StaticResource Body}" Margin="0,6,0,0" FontSize="13.5" MaxHeight="40"/>
+                    </StackPanel>
+
+                    <Grid x:Name="PreviewBed" Grid.Row="1">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Border x:Name="Stage" Background="#050506" CornerRadius="5" ClipToBounds="True" BorderBrush="#313237" BorderThickness="1">
+                            <Grid>
+                                <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="44"/></Grid.RowDefinitions>
+                                <Grid Background="Black" x:Name="Frame" Cursor="Hand" ToolTip="Inspect preview  ·  Z">
+                                    <Image x:Name="Artwork" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                                    <TextBlock x:Name="PictureMessage" MaxWidth="400" TextWrapping="Wrap" Margin="20" Foreground="{StaticResource Muted}"
+                                               HorizontalAlignment="Center" TextAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                                <Border Grid.Row="1" Background="#191A1D" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}" Padding="8,0,8,0">
+                                    <DockPanel>
+                                        <Button x:Name="PlayPreview" DockPanel.Dock="Left" Style="{StaticResource Icon}" Foreground="{StaticResource Text}"
+                                                ToolTip="Play preview  ·  Space" AutomationProperties.Name="Play preview">
+                                            <u:Glyph x:Name="PlayGlyph" Kind="Play" Width="16" Height="16"/>
+                                        </Button>
+                                        <TextBlock x:Name="Timecode" DockPanel.Dock="Left" Style="{StaticResource Fine}" Margin="6,0,15,0"/>
+                                        <Button x:Name="Enlarge" Style="{StaticResource Icon}" DockPanel.Dock="Right" ToolTip="Inspect preview  ·  Z" AutomationProperties.Name="Inspect preview">
+                                            <u:Glyph Kind="Full" Width="17" Height="17"/>
+                                        </Button>
+                                        <TextBlock x:Name="PlateLabel" DockPanel.Dock="Right" Margin="9,0,12,0" Style="{StaticResource Fine}"/>
+                                        <Grid>
+                                            <Slider x:Name="Timeline" Minimum="0" Maximum="119" TickFrequency="1" Margin="0,0,5,0" IsSnapToTickEnabled="True"
+                                                    VerticalAlignment="Center" AutomationProperties.Name="Preview position"/>
+                                            <TextBlock x:Name="StillHint" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="7,0,4,0" Visibility="Collapsed"/>
+                                        </Grid>
+                                    </DockPanel>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <UniformGrid Grid.Row="1" x:Name="Strip" Rows="1" Visibility="Collapsed" Margin="-4,16,-4,0"/>
+                    </Grid>
+                    <Grid Grid.Row="2" x:Name="Actions" Margin="0,20,0,0" Height="40">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" MaxWidth="345"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0" x:Name="CameraBox">
+                            <ComboBox x:Name="Camera" Padding="40,0,32,0" Height="38" AutomationProperties.Name="Camera preset"
+                                      TextSearch.TextPath="Name" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                            <u:Glyph Kind="Frame" Margin="12,0,0,0" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                     TextElement.Foreground="{StaticResource Muted}"/>
+                        </Grid>
+                        <StackPanel Orientation="Horizontal" Grid.Column="1" x:Name="Arrows" Margin="7,0,0,0">
+                            <Button x:Name="BrowseCameras" Style="{StaticResource Icon}" Width="32" Margin="0,0,4,0" ToolTip="Browse camera previews  ·  C" AutomationProperties.Name="Browse cameras"><u:Glyph Kind="Library"/></Button>
+                            <Button x:Name="Previous" Style="{StaticResource Icon}" Width="30" ToolTip="Previous camera  ·  ," AutomationProperties.Name="Previous camera"><u:Glyph Kind="Left"/></Button>
+                            <Button x:Name="Next" Style="{StaticResource Icon}" Width="30" ToolTip="Next camera  ·  ." AutomationProperties.Name="Next camera"><u:Glyph Kind="Right"/></Button>
+                        </StackPanel>
+                        <Button x:Name="Proof" Grid.Column="3" Visibility="Collapsed" ToolTip="Render a still with the current settings"
+                                AutomationProperties.Name="Render preview" ToolTipService.ShowOnDisabled="True">
+                            <StackPanel Orientation="Horizontal">
+                                <u:Glyph Kind="Camera"/><TextBlock Margin="8,0,0,0" Text="Render preview"/>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel Grid.Column="3" x:Name="QuickLaunch" Orientation="Horizontal">
+                            <Button x:Name="Terminal" Style="{StaticResource Icon}" Width="39" Height="38" ToolTip="Open terminal  ·  Ctrl+T" AutomationProperties.Name="Open terminal"><u:Glyph Kind="Terminal" Width="20" Height="20"/></Button>
+                            <Button x:Name="Fullscreen" Style="{StaticResource Icon}" Width="39" Height="38" ToolTip="Open fullscreen  ·  F11" AutomationProperties.Name="Open fullscreen"><u:Glyph Kind="Full"/></Button>
+                            <Button x:Name="Apply" Margin="11,0,10,0" AutomationProperties.Name="Set wallpaper" ToolTip="Apply behind desktop icons">
+                                <StackPanel Orientation="Horizontal">
+                                    <u:Glyph Kind="Wallpaper" Width="17" Height="17"/>
+                                    <TextBlock x:Name="ApplyText" Margin="8,0,0,0" Text="Set wallpaper"/>
+                                </StackPanel>
+                            </Button>
+                            <Button x:Name="Open" Style="{StaticResource Primary}" ToolTip="Open viewer  ·  Enter" AutomationProperties.Name="Open viewer">
+                                <StackPanel Orientation="Horizontal">
+                                    <u:Glyph x:Name="OpenGlyph" Kind="Play" Width="15" Height="15"/>
+                                    <TextBlock x:Name="OpenLabel" Margin="9,0,0,0" Text="Open viewer"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+
+                <Border Grid.Column="2" x:Name="Inspector" Background="{StaticResource Panel}"
+                        BorderBrush="{StaticResource Line}" BorderThickness="1,0,0,0" Visibility="Collapsed">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Height="65" Margin="21,0,13,0">
+                            <Button x:Name="Back" Style="{StaticResource Icon}" DockPanel.Dock="Right" ToolTip="Return to library" AutomationProperties.Name="Back"><u:Glyph Kind="Close"/></Button>
+                            <TextBlock x:Name="InspectorTitle" FontSize="17" FontWeight="SemiBold"/>
+                        </DockPanel>
+                        <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="19,15">
+                            <StackPanel x:Name="Commands"/>
+                        </Border>
+                        <ScrollViewer x:Name="Scroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="21,0,20,22" PanningMode="VerticalOnly">
+                            <StackPanel x:Name="Options"/>
+                        </ScrollViewer>
+                    </DockPanel>
+                </Border>
+                <Border x:Name="Empty" Grid.Column="1" Background="{StaticResource Canvas}" Visibility="Collapsed">
+                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="370">
+                        <u:Mark Width="54" Height="54" HorizontalAlignment="Center"/>
+                        <TextBlock Text="Your scene library" Style="{StaticResource Title}" HorizontalAlignment="Center" Margin="0,14,0,8"/>
+                        <TextBlock x:Name="EmptyText" Text="Loading cameras…" Style="{StaticResource Body}" TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Border Grid.Row="2" x:Name="Transport" Background="#1D1E22" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Edge}"
+                    Visibility="Collapsed" MinHeight="69" Padding="20,10">
+                <DockPanel>
+                    <Border DockPanel.Dock="Left" Background="Black" CornerRadius="3" Margin="0,0,14,0" Width="76" Height="43">
+                        <Image x:Name="LiveThumb" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                    </Border>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button x:Name="BringForward" Style="{StaticResource Icon}" ToolTip="Show viewer" AutomationProperties.Name="Show viewer"><u:Glyph Kind="Open" Width="17" Height="17"/></Button>
+                        <Button x:Name="ToggleFull" Style="{StaticResource Icon}" ToolTip="Toggle fullscreen" AutomationProperties.Name="Toggle fullscreen"><u:Glyph x:Name="FullGlyph" Kind="Full"/></Button>
+                        <Button x:Name="TakePicture" Style="{StaticResource Icon}" ToolTip="Save a clean PNG" AutomationProperties.Name="Capture"><u:Glyph Kind="Camera"/></Button>
+                        <Button x:Name="Restart" Style="{StaticResource Icon}" ToolTip="Restart with current settings" AutomationProperties.Name="Restart"><u:Glyph Kind="Reset"/></Button>
+                        <Button x:Name="Pause" Style="{StaticResource Icon}" ToolTip="Pause" AutomationProperties.Name="Pause or resume"><u:Glyph x:Name="TransportGlyph" Kind="Pause" Width="16" Height="16"/></Button>
+                        <Button x:Name="Stop" Margin="12,0,0,0" Height="34" AutomationProperties.Name="Stop">
+                            <StackPanel Orientation="Horizontal"><u:Glyph Kind="Stop" Width="13" Height="13"/><TextBlock x:Name="StopLabel" Margin="7,0,0,0" Text="Stop"/></StackPanel>
+                        </Button>
+                    </StackPanel>
+                    <StackPanel VerticalAlignment="Center" Margin="0,0,18,0">
+                        <StackPanel Orientation="Horizontal">
+                            <Ellipse x:Name="Beacon" Width="6" Height="6" Margin="0,1,8,0" Fill="{StaticResource Live}"/>
+                            <TextBlock x:Name="NowPlaying" FontSize="13.5" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <TextBlock x:Name="SessionText" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="14,3,0,0"/>
+                        <ProgressBar x:Name="Progress" Margin="14,6,0,0" Maximum="1" Visibility="Collapsed"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Grid x:Name="Lightbox" Background="Black" Visibility="Collapsed">
+            <Grid x:Name="InspectionArea" ClipToBounds="True" Background="Black">
+                <Image x:Name="Magnified" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin=".5,.5">
+                    <Image.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform x:Name="Zoom"/>
+                            <TranslateTransform x:Name="Pan"/>
+                        </TransformGroup>
+                    </Image.RenderTransform>
+                </Image>
+            </Grid>
+            <Border Background="#E6151619" Padding="17,0" Height="52" VerticalAlignment="Top">
+                <DockPanel>
+                    <Button x:Name="CloseInspection" Style="{StaticResource Icon}" DockPanel.Dock="Right" AutomationProperties.Name="Close inspection"><u:Glyph Kind="Close"/></Button>
+                    <Button x:Name="ZoomButton" Style="{StaticResource Quiet}" DockPanel.Dock="Right" Content="Actual size" Margin="0,0,12,0"/>
+                    <TextBlock x:Name="InspectTitle" FontWeight="SemiBold"/>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <Border x:Name="Shade" Background="#AD000000" Visibility="Collapsed" WindowChrome.IsHitTestVisibleInChrome="True">
+            <Border x:Name="Sheet" Background="#191A1E" BorderBrush="#3B3D44" BorderThickness="1" CornerRadius="8"
+                HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30" Width="540" MaxHeight="692">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="26,16,15,15">
+                        <Button x:Name="Dismiss" Style="{StaticResource Icon}" DockPanel.Dock="Right" AutomationProperties.Name="Dismiss dialog"><u:Glyph Kind="Close"/></Button>
+                        <TextBlock x:Name="SheetTitle" FontSize="19" FontFamily="{StaticResource DisplayFace}" FontWeight="SemiBold"/>
+                    </DockPanel>
+                    <Border DockPanel.Dock="Bottom" BorderBrush="{StaticResource Line}" BorderThickness="0,1,0,0" Padding="24,15">
+                        <StackPanel x:Name="SheetActions" Orientation="Horizontal" HorizontalAlignment="Right"/>
+                    </Border>
+                    <ScrollViewer x:Name="SheetScroller" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="26,0,26,24" PanningMode="VerticalOnly">
+                        <StackPanel x:Name="SheetContent"/>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Border>
+
+        <Border x:Name="Toast" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="26,0,26,78" Visibility="Collapsed"
+                Background="#292A30" BorderBrush="#494B52" BorderThickness="1" CornerRadius="6" MaxWidth="660" Padding="16,9,8,9">
+            <DockPanel>
+                <u:Glyph x:Name="ToastIcon" DockPanel.Dock="Left" Kind="Check" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                <Button x:Name="CloseToast" DockPanel.Dock="Right" Style="{StaticResource Icon}" AutomationProperties.Name="Dismiss message"><u:Glyph Kind="Close" Width="15" Height="15"/></Button>
+                <Button x:Name="ToastAction" DockPanel.Dock="Right" Style="{StaticResource Quiet}"/>
+                <TextBlock x:Name="ToastMessage" Margin="0,0,12,0" TextWrapping="Wrap" MaxHeight="108" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

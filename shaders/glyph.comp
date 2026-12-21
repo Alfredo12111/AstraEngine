@@ -1,0 +1,30 @@
+#version 460
+// The final swapchain pass has no access to radiance, geometry or depth.
+// There is exactly one ink source at each pixel, the current glyph's mask.
+layout(local_size_x=8,local_size_y=8) in;
+layout(std430,binding=0) readonly buffer Source { uint cells[]; };
+layout(std430,binding=1) readonly buffer Alphabet { uint alpha[]; };
+layout(std430,binding=2) writeonly buffer Result { uint pixels[]; };
+layout(push_constant) uniform Draw { uvec4 extent;uvec4 font; } d;
+void main(){
+    uvec2 p=gl_GlobalInvocationID.xy;
+    if(any(greaterThanEqual(p,d.extent.xy)))return;
+    uint index=p.y*d.extent.x+p.x;
+    uvec2 glyph=d.font.xy;
+    ivec2 local=ivec2(p)-(ivec2(d.extent.xy)-ivec2(d.extent.zw*glyph))/2;
+    uint result=0xff000000u;
+    if(all(greaterThanEqual(local,ivec2(0)))&&all(lessThan(local,ivec2(d.extent.zw*glyph)))){
+        uvec2 addr=uvec2(local)/glyph;
+        uint cell=cells[addr.y*d.extent.z+addr.x],ch=cell&255u;
+        if(ch>=33u&&ch<=126u){
+            uvec2 uv=uvec2(local)%glyph;
+            uint i=((ch-32u)*glyph.y+uv.y)*glyph.x+uv.x;
+            uint t=(alpha[i>>2]>>((i&3u)*8))&255u;
+            uvec3 color=((uvec3(cell)>>uvec3(8,16,24))&255u);
+            color=(color*t+127u)/255u;
+            if(d.font.z!=0u)color=color.bgr;
+            result|=color.r|(color.g<<8)|(color.b<<16);
+        }
+    }
+    pixels[index]=result;
+}

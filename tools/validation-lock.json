@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Vulkan-ValidationLayers.zip",
+    "url": "https://codeload.github.com/KhronosGroup/Vulkan-ValidationLayers/zip/refs/tags/vulkan-sdk-1.3.296.0",
+    "sha256": "4917e66bfa3c8c245ae4ff0cae2fff52652053bb2eb8a8e186ab68548204f3ac"
+  },
+  {
+    "file": "Vulkan-Utility-Libraries.zip",
+    "url": "https://codeload.github.com/KhronosGroup/Vulkan-Utility-Libraries/zip/refs/tags/v1.3.296",
+    "sha256": "2112d00e99704f87d087a37cd674bfb1b1e248290c11ddfbf1377b751a53c938"
+  },
+  {
+    "file": "SPIRV-Headers.zip",
+    "url": "https://codeload.github.com/KhronosGroup/SPIRV-Headers/zip/2a9b6f951c7d6b04b6c21fe1bf3f475b68b84801",
+    "sha256": "104a04b4a179253e82531b75d9273d556e552c911be613d703638d67a804bce3"
+  },
+  {
+    "file": "SPIRV-Tools.zip",
+    "url": "https://codeload.github.com/KhronosGroup/SPIRV-Tools/zip/6dcc7e350a0b9871a825414d42329e44b0eb8109",
+    "sha256": "69232c080e4e0e0b9a28617fdfbf645d7a0017ae937a498e3a44182928506465"
+  },
+  {
+    "file": "robin-hood-hashing.zip",
+    "url": "https://codeload.github.com/martinus/robin-hood-hashing/zip/refs/tags/3.11.5",
+    "sha256": "7aa183252527ded7f46186c1e2f4efe7d6139a3b7c0869c1b6051bd7260587ed"
+  },
+  {
+    "file": "mimalloc.zip",
+    "url": "https://codeload.github.com/microsoft/mimalloc/zip/refs/tags/v2.1.2",
+    "sha256": "86281c918921c1007945a8a31e5ad6ae9af77e510abfec20d000dd05d15123c7"
+  }
+]

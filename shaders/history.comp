@@ -1,0 +1,53 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "shared.glsl"
+void main(){
+    uint cell=work.first+gl_GlobalInvocationID.x;if(cell>=work.end)return;
+    Feature f;
+    f.radiance=f.normal=f.albedo=f.emission=vec4(0);
+    f.tag=uvec4(0);f.motion=vec4(0,0,0,1);
+    float closest=1.e7;
+    float values[12];uint firstHits=0,secondary=0;
+    for(uint i=0;i<p.grid.z;++i){
+        Probe v=probes[cell*p.grid.z+i];
+        vec4 avg=v.radiance/float(max(v.tag.w,1u));f.radiance+=avg;
+        values[i]=luma(avg.xyz);
+        f.tag.zw+=v.tag.zw;firstHits+=uint(v.radiance.w);
+        secondary+=uint(v.moments.w<0?-1-v.moments.w:v.moments.w);
+        if(v.moments.z<closest){
+            closest=v.moments.z;f.normal=v.normal;f.motion=v.motion;f.tag.xy=v.tag.xy;
+            f.albedo=v.albedo;f.emission=v.emission;
+        }
+    }
+    f.radiance/=float(p.grid.z);
+    ivec2 s=ivec2(strata(p.grid.z));
+    for(int k=0;k<12;++k){
+        vec2 uv=clamp((vec2(k%3,k/3)+.5)*vec2(s)/vec2(3,4)-.5,vec2(0),vec2(s-1));
+        ivec2 a=ivec2(uv),b=min(a+1,s-1);
+        vec2 t=fract(uv);
+        f.pattern[k]=mix(mix(values[a.y*s.x+a.x],values[a.y*s.x+b.x],t.x),mix(values[b.y*s.x+a.x],values[b.y*s.x+b.x],t.x),t.y);
+    }
+    if(p.air.clock.w>0.&&f.tag.x==0&&p.camera.eye.w==0.&&p.last.eye.w==0.){
+        vec2 ndc=(pixel(cell)+.5)/vec2(p.grid.xy)*2.-1.;
+        vec3 delta=p.camera.right.xyz*(ndc.x*p.camera.right.w)-p.camera.up.xyz*(ndc.y*p.camera.up.w);
+        f.motion.xyz=projectPrev(p.last.eye.xyz+normalize(p.camera.forward.xyz+delta)*1000.);
+    }
+    vec3 prev=f.motion.xyz;
+    if(!option(2u)&&p.reuse.x>0&&prev.z>0&&all(greaterThanEqual(prev.xy,vec2(0)))&&all(lessThan(prev.xy,vec2(p.grid.xy)))){
+        Feature old=history[coord(prev.xy)];
+        if(f.tag.x==old.tag.x&&f.tag.y==old.tag.y&&(f.tag.x==0||(dot(f.normal.xyz,old.normal.xyz)>=.91&&abs(old.normal.w-prev.z)<=.018*prev.z+.002))&&abs(f.radiance.w-old.radiance.w)<=.28){
+            float d=abs(luma(old.radiance.xyz)-luma(f.radiance.xyz))/(.07+luma(f.radiance.xyz)+luma(old.radiance.xyz));
+            float amt=min(p.reuse.x,old.motion.w/(old.motion.w+1))*(1-smoothstep(.17,.69,d));
+            if(f.tag.x==0)amt*=.66*(1.-smoothstep(.023,.15,d));
+            f.radiance.xyz=mix(f.radiance.xyz,old.radiance.xyz,amt);
+            f.motion.w=1+amt*old.motion.w;
+            vec2 offset=prev.xy-(pixel(cell)+.5);
+            float blend=amt/(1+dot(offset,offset)*3);
+            for(int k=0;k<12;k++)f.pattern[k]=mix(f.pattern[k],old.pattern[k],blend);
+        }
+    }
+    features[cell]=f;
+    if(atomicAdd(stats.rays,f.tag.z)>0xffffffffu-f.tag.z)atomicAdd(stats.raysHigh,1u);
+   atomicAdd(stats.primary,f.tag.w);
+    atomicAdd(stats.hits,firstHits);if(atomicAdd(stats.secondary,secondary)>0xffffffffu-secondary)atomicAdd(stats.secondaryHigh,1u);
+}

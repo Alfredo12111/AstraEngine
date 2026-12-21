@@ -1,0 +1,176 @@
+{
+  "backend": "vulkan",
+  "arguments": [
+    "render",
+    "--scene",
+    "rt64",
+    "--preset",
+    "wallpaper",
+    "--backend",
+    "vulkan",
+    "--threads",
+    "2",
+    "--quality",
+    "quality",
+    "--no-loop",
+    "--fixed-noise",
+    "--no-tracking",
+    "--no-vegetation",
+    "--no-traffic",
+    "--no-beacons",
+    "--width",
+    "960",
+    "--height",
+    "540",
+    "--glyph-width",
+    "5",
+    "--glyph-height",
+    "9"
+  ],
+  "rows": 60,
+  "columns": 192,
+  "sampleCount": 20,
+  "stepSeconds": 0.0625,
+  "windows": [
+    {
+      "time": 900,
+      "steps": [
+        {
+          "differingGlyphs": 1387,
+          "differingInks": 3468,
+          "inkMAE": 3.5618055555555554,
+          "maxInkStep": 232
+        },
+        {
+          "differingGlyphs": 1424,
+          "differingInks": 3479,
+          "inkMAE": 3.552864583333333,
+          "maxInkStep": 225
+        },
+        {
+          "differingGlyphs": 1412,
+          "differingInks": 3481,
+          "inkMAE": 3.7925347222222223,
+          "maxInkStep": 199
+        },
+        {
+          "differingGlyphs": 1371,
+          "differingInks": 3488,
+          "inkMAE": 3.4529513888888888,
+          "maxInkStep": 192
+        }
+      ],
+      "controlInkMAE": 3.5073784722222223
+    },
+    {
+      "time": 1800,
+      "steps": [
+        {
+          "differingGlyphs": 1592,
+          "differingInks": 3680,
+          "inkMAE": 3.7114583333333333,
+          "maxInkStep": 192
+        },
+        {
+          "differingGlyphs": 1542,
+          "differingInks": 3635,
+          "inkMAE": 3.6918402777777777,
+          "maxInkStep": 190
+        },
+        {
+          "differingGlyphs": 1513,
+          "differingInks": 3643,
+          "inkMAE": 3.5789930555555554,
+          "maxInkStep": 195
+        },
+        {
+          "differingGlyphs": 1497,
+          "differingInks": 3550,
+          "inkMAE": 3.6171006944444444,
+          "maxInkStep": 172
+        }
+      ],
+      "controlInkMAE": 3.664279513888889
+    }
+  ],
+  "samePhase": [
+    {
+      "t1": 0,
+      "t2": 1800,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 0,
+      "t2": 86400,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 0,
+      "t2": 604800,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 0.0625,
+      "t2": 1800.0625,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 0.0625,
+      "t2": 86400.0625,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 0.0625,
+      "t2": 604800.0625,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 900,
+      "t2": 2700,
+      "differingGlyphs": 2,
+      "differingInks": 36,
+      "inkMAE": 0.0045138888888888885,
+      "maxInkStep": 13
+    },
+    {
+      "t1": 900,
+      "t2": 87300,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    },
+    {
+      "t1": 900,
+      "t2": 605700,
+      "differingGlyphs": 0,
+      "differingInks": 0,
+      "inkMAE": 0,
+      "maxInkStep": 0
+    }
+  ],
+  "controlAt450": {
+    "differingGlyphs": 4378,
+    "differingInks": 10347,
+    "inkMAE": 11.609635416666666,
+    "maxInkStep": 195
+  }
+}

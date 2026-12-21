@@ -1,0 +1,142 @@
+{
+  "file": "winter-watch.mp4",
+  "bytes": 440461701,
+  "width": 1920,
+  "height": 1080,
+  "columns": 384,
+  "rows": 120,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "audio": false,
+  "fps": 24,
+  "seconds": 103,
+  "decodedFrames": 2472,
+  "shots": [
+    {
+      "camera": "approach",
+      "firstFrame": 0,
+      "seconds": 8,
+      "sceneStartSecond": 6,
+      "settings": "--fog 1.41 --snow .76"
+    },
+    {
+      "camera": "checkpoint",
+      "firstFrame": 192,
+      "seconds": 4,
+      "sceneStartSecond": 16,
+      "settings": "--sky-scale .84 --snow .81"
+    },
+    {
+      "camera": "motorpool",
+      "firstFrame": 288,
+      "seconds": 4,
+      "sceneStartSecond": 16,
+      "settings": "--sky-scale .84 --snow .49 --exposure 2.26"
+    },
+    {
+      "camera": "rounds",
+      "firstFrame": 384,
+      "seconds": 6,
+      "sceneStartSecond": 9,
+      "settings": "--sky-scale .88 --snow .81 --contrast 1.42 --exposure 2.34"
+    },
+    {
+      "camera": "trunnion",
+      "firstFrame": 528,
+      "seconds": 4,
+      "sceneStartSecond": 64,
+      "settings": "--sky-scale .91 --exposure 2.37 --contrast 1.32 --snow .34"
+    },
+    {
+      "camera": "assembly",
+      "firstFrame": 624,
+      "seconds": 8,
+      "sceneStartSecond": 53,
+      "settings": "--sky-scale .9 --contrast 1.3 --snow .45 --exposure 2.36 --fov 58"
+    },
+    {
+      "camera": "receiver",
+      "firstFrame": 816,
+      "seconds": 4,
+      "sceneStartSecond": 23,
+      "settings": "--sky-scale .78 --snow .38 --exposure 1.97"
+    },
+    {
+      "camera": "aperture",
+      "firstFrame": 912,
+      "seconds": 5,
+      "sceneStartSecond": 69,
+      "settings": "--snow .37 --exposure 1.97"
+    },
+    {
+      "camera": "barrow",
+      "firstFrame": 1032,
+      "seconds": 7,
+      "sceneStartSecond": 15,
+      "settings": "--snow .72 --fog 1.49 --contrast 1.42"
+    },
+    {
+      "camera": "portrait",
+      "firstFrame": 1200,
+      "seconds": 4,
+      "sceneStartSecond": 21,
+      "settings": "--sky-scale .88 --contrast 1.26 --snow .46 --exposure 2.42 --eye 108,69.4,-166.6 --target 97.3,67.52,-187.5 --fov 22.4"
+    },
+    {
+      "camera": "reserve",
+      "firstFrame": 1296,
+      "seconds": 5,
+      "sceneStartSecond": 19,
+      "settings": "--snow .71 --exposure 1.94"
+    },
+    {
+      "camera": "closure",
+      "firstFrame": 1416,
+      "seconds": 4,
+      "sceneStartSecond": 27,
+      "settings": "--sky-scale .81 --snow .88"
+    },
+    {
+      "camera": "drift",
+      "firstFrame": 1512,
+      "seconds": 7,
+      "sceneStartSecond": 25,
+      "settings": "--snow .69 --fog 1.2 --sky-scale .78"
+    },
+    {
+      "camera": "duga",
+      "firstFrame": 1680,
+      "seconds": 5,
+      "sceneStartSecond": 87,
+      "settings": "--fog 1.17 --sky-scale .78"
+    },
+    {
+      "camera": "formation",
+      "firstFrame": 1800,
+      "seconds": 4,
+      "sceneStartSecond": 7,
+      "settings": "--fog .99 --daylight .87 --cloud-base 287"
+    },
+    {
+      "camera": "turboprop",
+      "firstFrame": 1896,
+      "seconds": 7,
+      "sceneStartSecond": 51.5,
+      "settings": "--snow .29 --fog .97 --cloud-base 296 --daylight .96 --fov 36 --exposure 2.49 --contrast 1.42 --sky-scale .81"
+    },
+    {
+      "camera": "winter",
+      "firstFrame": 2064,
+      "seconds": 11,
+      "sceneStartSecond": 31,
+      "settings": "--snow .78"
+    },
+    {
+      "camera": "trellis",
+      "firstFrame": 2328,
+      "seconds": 6,
+      "sceneStartSecond": 62,
+      "settings": "--sky-scale .88 --snow .86 --fog 1.41 --contrast 1.35"
+    }
+  ]
+}

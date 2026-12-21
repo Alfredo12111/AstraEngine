@@ -1,0 +1,22 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "rt64",
+  "preset": "wallpaper",
+  "render": {
+    "quality": "wallpaper",
+    "width": 1920,
+    "height": 1080,
+    "glyphWidth": 5,
+    "glyphHeight": 9,
+    "fps": 24,
+    "duration": 120,
+    "loop": true,
+    "tour": true,
+    "spp": 3,
+    "crf": 14,
+    "loopHistory": 24,
+    "codec": "h264",
+    "adaptive": false
+  }
+}

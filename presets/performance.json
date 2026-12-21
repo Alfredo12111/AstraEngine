@@ -1,0 +1,15 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "orbital-megastructure",
+  "preset": "inside-ring",
+  "render": {
+    "quality": "performance",
+    "fps": 60,
+    "glyphWidth": 10,
+    "glyphHeight": 18,
+    "adaptive": true,
+    "minSamples": 2,
+    "targetMs": 13
+  }
+}

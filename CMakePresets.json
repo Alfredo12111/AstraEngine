@@ -1,0 +1,23 @@
+{
+ "version":5,
+ "configurePresets":[
+   {"name":"base","hidden":true,"generator":"Ninja","binaryDir":"${sourceDir}/.build/${presetName}",
+    "cacheVariables":{"CMAKE_BUILD_TYPE":"Release","CMAKE_TRY_COMPILE_CONFIGURATION":"Release","CMAKE_MSVC_DEBUG_INFORMATION_FORMAT":"Embedded","BUILD_TESTING":"ON"}},
+   {"name":"cpu","inherits":"base","cacheVariables":{"ASTRA_GPU":"OFF","ASTRA_DESKTOP":"OFF"}},
+   {"name":"rt","inherits":"base","cacheVariables":{"ASTRA_GPU":"ON","ASTRA_DESKTOP":"OFF"}},
+   {"name":"release","inherits":"base","cacheVariables":{"ASTRA_GPU":"ON","ASTRA_DESKTOP":"ON"}},
+   {"name":"asan","inherits":"cpu","cacheVariables":{"ASTRA_SANITIZERS":"ON"}}
+ ],
+ "buildPresets":[
+   {"name":"cpu","configurePreset":"cpu","jobs":5},
+   {"name":"rt","configurePreset":"rt","jobs":5},
+   {"name":"release","configurePreset":"release","jobs":5},
+   {"name":"asan","configurePreset":"asan","jobs":4}
+ ],
+ "testPresets":[
+   {"name":"cpu","configurePreset":"cpu","output":{"outputOnFailure":true}},
+   {"name":"release","configurePreset":"release","output":{"outputOnFailure":true}},
+   {"name":"rt","configurePreset":"rt","output":{"outputOnFailure":true}},
+   {"name":"asan","configurePreset":"asan","output":{"outputOnFailure":true}}
+ ]
+}

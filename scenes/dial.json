@@ -1,0 +1,28 @@
+{
+  "format": "astra.scene",
+  "version": 1,
+  "base": "empty",
+  "name": "Dial",
+  "materials": [
+    {"id": "alloy", "albedo": [0.8, 0.82, 0.85], "metallic": 0.44, "roughness": 0.32}
+  ],
+  "assets": [
+    {"id": "sector", "type": "arc", "radius": 3, "width": 0.6, "depth": 0.45,
+     "start": 20, "end": 330, "segments": 80, "material": "alloy"},
+    {"id": "hub", "type": "sphere", "radius": 1.1, "segments": 32, "material": "alloy"}
+  ],
+  "groups": [
+    {"id": "rotor", "transform": {"rotation": [15, -30, -7]},
+     "animation": {"axis": [0, 0, 1], "degreesPerSecond": 10, "loopTurns": 1}}
+  ],
+  "instances": [
+    {"id": "rim", "asset": "sector", "parent": "rotor"},
+    {"id": "pivot", "asset": "hub"}
+  ],
+  "lights": [
+    {"id": "key", "type": "sun", "direction": [0.4, -0.65, -1], "power": [5, 5, 5]}
+  ],
+  "bookmarks": [
+    {"id": "face", "eye": [0, 0, 11], "target": [0, 0, 0], "fov": 42}
+  ]
+}

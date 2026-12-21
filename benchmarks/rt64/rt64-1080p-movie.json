@@ -1,0 +1,27 @@
+{
+  "file": "rt64-1080p.mp4",
+  "bytes": 250987562,
+  "width": 1920,
+  "height": 1080,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "frames": 2880,
+  "fps": 24,
+  "seconds": 120,
+  "audio": false,
+  "exactLoopCellsCompared": 46080,
+  "firstFrameRGB": {
+    "ssim": 0.999484,
+    "psnrDb": 45.223988
+  },
+  "stepMeanAbsoluteLumaDifference160x90": {
+    "first": 0.5995138888888889,
+    "median": 0.529375,
+    "p95": 0.6322222222222222,
+    "maximum": 0.7934722222222222,
+    "last": 0.5903472222222222,
+    "wrap": 0.8861805555555555
+  },
+  "encodingSeconds": 73.0,
+  "rendererAndReadbackSeconds": 5.8
+}

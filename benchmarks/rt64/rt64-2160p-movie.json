@@ -1,0 +1,27 @@
+{
+  "file": "rt64-2160p.mp4",
+  "bytes": 590854999,
+  "width": 3840,
+  "height": 2160,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "frames": 2880,
+  "fps": 24,
+  "seconds": 120,
+  "audio": false,
+  "exactLoopCellsCompared": 138240,
+  "firstFrameRGB": {
+    "ssim": 0.999531,
+    "psnrDb": 45.77841
+  },
+  "stepMeanAbsoluteLumaDifference160x90": {
+    "first": 0.42020833333333335,
+    "median": 0.36694444444444446,
+    "p95": 0.4495138888888889,
+    "maximum": 0.6220138888888889,
+    "last": 0.42833333333333334,
+    "wrap": 0.6290277777777777
+  },
+  "encodingSeconds": 273.7,
+  "rendererAndReadbackSeconds": 8.3
+}

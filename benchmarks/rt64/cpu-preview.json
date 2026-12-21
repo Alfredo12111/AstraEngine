@@ -1,0 +1,208 @@
+{
+  "backendStartupMs": 430.7183,
+  "cacheBytes": 0,
+  "columns": 142,
+  "configuration": {
+    "adaptive": true,
+    "ao": 0.0,
+    "aspect": 1.7777777910232544,
+    "bloom": 0.02800000086426735,
+    "bounces": 1,
+    "codec": "h264",
+    "contrast": 1.5800000429153442,
+    "crf": 13,
+    "dense": true,
+    "duration": 0.0,
+    "edges": 0.4699999988079071,
+    "error": 0.0,
+    "exposure": 2.1500000953674316,
+    "fixedNoise": true,
+    "font": "ExtraBold",
+    "fov": 0.0,
+    "fps": 60,
+    "fullLod": false,
+    "glyphHeight": 16,
+    "glyphWidth": 9,
+    "height": 720,
+    "integrator": "direct",
+    "localLights": 1,
+    "lod": 0.8500000238418579,
+    "loop": false,
+    "loopHistory": 24,
+    "mapper": "edges",
+    "minSamples": 2,
+    "ortho": 0.0,
+    "palette": "silver",
+    "quality": "performance",
+    "quiet": false,
+    "ramp": "",
+    "reprojection": true,
+    "samples": 4,
+    "seed": 42,
+    "shadows": true,
+    "skyScale": 0.7639999985694885,
+    "spp": 1,
+    "stability": 0.7799999713897705,
+    "sunScale": 1.059999942779541,
+    "targetMs": 0.0,
+    "temporal": 0.6499999761581421,
+    "tour": true,
+    "wallpaperMode": false,
+    "whiteInk": false,
+    "width": 1280
+  },
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+  "device": "CPU BVH / 6 threads",
+  "diagnosticReadback": false,
+  "driver": 0,
+  "firstFrameMs": 54.562,
+  "format": "astra.benchmark",
+  "frames": 100,
+  "generationMs": 587.4263,
+  "generator": {
+    "detail": 2,
+    "forest": 1.0,
+    "lattice": 2,
+    "lights": 1.0,
+    "rings": 4,
+    "scale": 1.0,
+    "sectors": 48,
+    "seed": 19694,
+    "speed": 1.0
+  },
+  "lastFrame": {
+    "entered": 0,
+    "evicted": 0,
+    "instances": 24731,
+    "lodTiers": [
+      769,
+      26,
+      10295,
+      13641
+    ],
+    "meshes": 143,
+    "representedTriangles": 4261462,
+    "residentInstances": 11090,
+    "uniqueTriangles": 1441937
+  },
+  "maxPending": 1,
+  "measurementMs": 3514.9441,
+  "memoryBytes": {
+    "acceleration": 116240176,
+    "allocator": 0,
+    "blasPacked": 0,
+    "blasRaw": 0,
+    "geometry": 101216432,
+    "gpuAllowance": 0,
+    "gpuTotal": 0,
+    "hostAvailable": 2144759808,
+    "hostTotal": 17042616320,
+    "peakWorkingSet": 257290240,
+    "workingSet": 257290240
+  },
+  "passesMs": {
+    "acceleration": {
+      "max": 18.6618,
+      "mean": 1.336525,
+      "median": 0.7998000000000001,
+      "p95": 1.8727649999999996
+    },
+    "completion": {
+      "max": 156.6025,
+      "mean": 35.149294999999995,
+      "median": 35.3962,
+      "p95": 50.053675
+    },
+    "device": {
+      "max": 155.8491,
+      "mean": 34.60880399999999,
+      "median": 34.97925,
+      "p95": 49.343965000000004
+    },
+    "glyphs": {
+      "max": 1.8166,
+      "mean": 0.7392339999999996,
+      "median": 0.71835,
+      "p95": 0.910535
+    },
+    "history": {
+      "max": 2.2615,
+      "mean": 0.13770899999999997,
+      "median": 0.1101,
+      "p95": 0.2032399999999998
+    },
+    "latency": {
+      "max": 155.9486,
+      "mean": 34.63608000000001,
+      "median": 34.9981,
+      "p95": 49.365860000000005
+    },
+    "lighting": {
+      "max": 149.783,
+      "mean": 32.395336,
+      "median": 32.6995,
+      "p95": 47.07416
+    },
+    "pose": {
+      "max": 3.2496,
+      "mean": 0.49940399999999985,
+      "median": 0.3725,
+      "p95": 0.8908149999999991
+    },
+    "readback": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "submission": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    }
+  },
+  "paused": false,
+  "pipelineMs": 0.0,
+  "preset": "winter",
+  "renderFPS": 28.449954581070006,
+  "rows": 45,
+  "scene": "RT-64 / Soviet Brutalist Observatory",
+  "skipPipelineCache": false,
+  "threadsRequested": 0,
+  "tierFrames": [
+    5,
+    29,
+    29,
+    29,
+    8,
+    0
+  ],
+  "version": 1,
+  "warmup": 8,
+  "weather": {
+    "beacons": true,
+    "cloudBase": 263.0,
+    "daylight": 0.8199999928474426,
+    "fog": 1.3700000047683716,
+    "interval": 300.0,
+    "snow": 0.7400000095367432,
+    "steps": 10,
+    "tracking": true,
+    "traffic": true,
+    "vegetation": true,
+    "visibility": 702.0,
+    "wind": 0.8199999928474426
+  },
+  "work": {
+    "historyReuseFraction": null,
+    "meanSecondaryPerCameraRay": 0.0,
+    "primary": 2083140,
+    "primaryHits": 1036555,
+    "secondaryBounces": 0,
+    "totalRays": 6699296,
+    "visibility": 4616156
+  },
+  "processSeconds": 5.077999999979511,
+  "command": "ascii-render benchmark --backend cpu --scene rt64 --time 33 --fps 60 --quality performance --width 1280 --height 720 --adaptive --glyph-width 9 --glyph-height 16 --frames 100 --report benchmarks/rt64/cpu-preview.json --overwrite"
+}

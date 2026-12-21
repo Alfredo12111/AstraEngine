@@ -1,0 +1,51 @@
+{
+  "format": "astra.scene",
+  "version": 1,
+  "base": "rt64",
+  "name": "RT-64 / Soviet Brutalist Observatory",
+  "preset": "winter",
+  "generator": {
+    "detail": 2,
+    "seed": 19694,
+    "scale": 1,
+    "lights": 1,
+    "speed": 1,
+    "forest": 1
+  },
+  "environment": {
+    "sky": [
+      0.36,
+      0.36,
+      0.36
+    ],
+    "weather": {
+      "fog": 1.37,
+      "snow": 0.74,
+      "wind": 0.82,
+      "visibility": 702,
+      "daylight": 0.82,
+      "tracking": true,
+      "traffic": true,
+      "interval": 300,
+      "beacons": true,
+      "vegetation": true,
+      "cloudBase": 263,
+      "steps": 10
+    }
+  },
+  "render": {
+    "dense": true,
+    "loopHistory": 24,
+    "palette": "silver",
+    "mapper": "shape",
+    "exposure": 2.15,
+    "contrast": 1.58,
+    "edges": 0.47,
+    "bloom": 0.028,
+    "stability": 0.78,
+    "font": "ExtraBold",
+    "ramp": "",
+    "skyScale": 0.764,
+    "sunScale": 1.06
+  }
+}

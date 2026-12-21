@@ -1,0 +1,52 @@
+{
+  "backend": "CPU BVH / 6 threads",
+  "cap": 30,
+  "checkpoints": [
+    {
+      "activeInstances": 19138,
+      "elapsedMs": 62.7304,
+      "frame": 1,
+      "peakWorkingBytes": 326090752,
+      "rendererBytes": 0,
+      "simulationSeconds": 4e-07,
+      "tier": 3,
+      "workingBytes": 322961408
+    }
+  ],
+  "columns": 193,
+  "elapsedMs": 930.9962,
+  "firstPresentationMs": 62.7303,
+  "format": "astra.presentation",
+  "frames": 20,
+  "height": 540,
+  "hidden": true,
+  "intervalMs": {
+    "max": 39.9406,
+    "mean": 37.861675000000005,
+    "median": 38.02545,
+    "p95": 39.812945
+  },
+  "lastTier": 4,
+  "presentFPS": 26.4119323828119,
+  "presentMs": {
+    "max": 5.4083,
+    "mean": 4.991533333333333,
+    "median": 4.9538,
+    "p95": 5.28433
+  },
+  "preset": "winter",
+  "quality": "quality",
+  "renderMs": {
+    "max": 35.0621,
+    "mean": 32.844475,
+    "median": 32.729150000000004,
+    "p95": 34.831375
+  },
+  "rows": 60,
+  "samples": 12,
+  "scene": "RT-64 / Soviet Brutalist Observatory",
+  "swapchain": "OpenGL",
+  "version": 1,
+  "warmup": 8,
+  "width": 968
+}

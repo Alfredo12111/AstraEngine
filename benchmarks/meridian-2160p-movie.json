@@ -1,0 +1,27 @@
+{
+  "file": "meridian-2160p.mp4",
+  "bytes": 636925656,
+  "width": 3840,
+  "height": 2160,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "frames": 900,
+  "fps": 30,
+  "seconds": 30,
+  "audio": false,
+  "exactLoopCellsCompared": 48768,
+  "firstFrameRGB": {
+    "ssim": 0.995004,
+    "psnrDb": 42.973606
+  },
+  "stepMeanAbsoluteLumaDifference160x90": {
+    "first": 1.2236805555555557,
+    "median": 1.04375,
+    "p95": 1.1428472222222221,
+    "maximum": 1.3002777777777779,
+    "last": 1.271111111111111,
+    "wrap": 1.3460416666666666
+  },
+  "encodingSeconds": 55.6,
+  "rendererAndReadbackSeconds": 1.8
+}

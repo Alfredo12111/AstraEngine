@@ -1,0 +1,189 @@
+{
+  "backendStartupMs": 23.2686,
+  "cacheBytes": 0,
+  "columns": 274,
+  "configuration": {
+    "adaptive": false,
+    "ao": 12.0,
+    "aspect": 1.7142857313156128,
+    "bloom": 0.07800000160932541,
+    "bounces": 2,
+    "codec": "h264",
+    "contrast": 1.5299999713897705,
+    "crf": 13,
+    "duration": 0.0,
+    "edges": 0.3400000035762787,
+    "error": 0.0,
+    "exposure": 1.350000023841858,
+    "fixedNoise": true,
+    "font": "ExtraBold",
+    "fov": 0.0,
+    "fps": 30,
+    "fullLod": false,
+    "glyphHeight": 12,
+    "glyphWidth": 7,
+    "height": 1080,
+    "integrator": "reflection",
+    "localLights": 1,
+    "lod": 1.0,
+    "loop": false,
+    "mapper": "shape",
+    "minSamples": 2,
+    "ortho": 0.0,
+    "palette": "silver",
+    "quality": "quality",
+    "ramp": " .,-:;!=+_|/\\^v<>xXoH8MW#@",
+    "reprojection": true,
+    "samples": 12,
+    "seed": 42,
+    "shadows": true,
+    "skyScale": 1.0,
+    "spp": 1,
+    "stability": 0.7799999713897705,
+    "sunScale": 1.0,
+    "targetMs": 0.0,
+    "temporal": 0.6499999761581421,
+    "tour": true,
+    "whiteInk": false,
+    "width": 1920
+  },
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+  "device": "CPU BVH / 6 threads",
+  "diagnosticReadback": false,
+  "driver": 0,
+  "firstFrameMs": 244.2684,
+  "format": "astra.benchmark",
+  "frames": 20,
+  "generationMs": 53.3386,
+  "generator": {
+    "detail": 2,
+    "lattice": 2,
+    "lights": 1.0,
+    "rings": 4,
+    "scale": 1.0,
+    "sectors": 48,
+    "seed": 49152,
+    "speed": 1.0
+  },
+  "lastFrame": {
+    "entered": 1,
+    "evicted": 1,
+    "instances": 2726,
+    "lodTiers": [
+      106,
+      547,
+      1730,
+      343
+    ],
+    "meshes": 170,
+    "representedTriangles": 993288,
+    "residentInstances": 2383,
+    "uniqueTriangles": 111172
+  },
+  "maxPending": 1,
+  "measurementMs": 4907.5816,
+  "memoryBytes": {
+    "acceleration": 9208380,
+    "allocator": 0,
+    "blasPacked": 0,
+    "blasRaw": 0,
+    "geometry": 10996672,
+    "gpuAllowance": 0,
+    "gpuTotal": 0,
+    "hostAvailable": 2784653312,
+    "hostTotal": 17042616320,
+    "peakWorkingSet": 56389632,
+    "workingSet": 56389632
+  },
+  "passesMs": {
+    "acceleration": {
+      "max": 2.567,
+      "mean": 0.3317,
+      "median": 0.19619999999999999,
+      "p95": 0.5144300000000015
+    },
+    "completion": {
+      "max": 306.9681,
+      "mean": 245.37898500000006,
+      "median": 239.7733,
+      "p95": 282.95685000000003
+    },
+    "device": {
+      "max": 306.26809999999995,
+      "mean": 244.97210500000006,
+      "median": 239.3915,
+      "p95": 282.46309500000007
+    },
+    "glyphs": {
+      "max": 2.1466,
+      "mean": 1.8625699999999998,
+      "median": 1.88365,
+      "p95": 2.138525
+    },
+    "history": {
+      "max": 0.5176,
+      "mean": 0.41393,
+      "median": 0.4229,
+      "p95": 0.47675000000000006
+    },
+    "latency": {
+      "max": 306.5671,
+      "mean": 245.10408500000003,
+      "median": 239.51935,
+      "p95": 282.65389000000005
+    },
+    "lighting": {
+      "max": 303.3623,
+      "mean": 242.363905,
+      "median": 236.7153,
+      "p95": 279.69077000000004
+    },
+    "pose": {
+      "max": 0.4717,
+      "mean": 0.25298000000000004,
+      "median": 0.23249999999999998,
+      "p95": 0.36425500000000005
+    },
+    "readback": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    },
+    "submission": {
+      "max": 0.0,
+      "mean": 0.0,
+      "median": 0.0,
+      "p95": 0.0
+    }
+  },
+  "paused": false,
+  "pipelineMs": 0.0,
+  "preset": "inside-ring",
+  "renderFPS": 4.075327040919706,
+  "rows": 90,
+  "scene": "Meridian / Orbital Megastructure",
+  "skipPipelineCache": false,
+  "threadsRequested": 0,
+  "tierFrames": [
+    20,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "version": 1,
+  "warmup": 8,
+  "work": {
+    "historyReuseFraction": null,
+    "meanSecondaryPerCameraRay": 0.5627539537712896,
+    "primary": 5918400,
+    "primaryHits": 5321686,
+    "secondaryBounces": 3330603,
+    "totalRays": 23119170,
+    "visibility": 13870167
+  },
+  "processSeconds": 7.204000000027008,
+  "command": "ascii-render benchmark --backend cpu --quality quality --width 1920 --height 1080 --frames 20 --report benchmarks/cpu-quality.json --overwrite"
+}

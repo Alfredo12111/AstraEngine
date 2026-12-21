@@ -1,0 +1,38 @@
+ASTRA   /   ASCII SCENE LIBRARY                                         2.0
+
+Extract the whole ZIP. Open Astra.exe and keep Runtime beside it.
+Windows x64 and a current graphics driver are recommended. The desktop
+runtime, two scenes, character masks, fonts and shaders are included.
+
+FIRST LOOK
+  Select Meridian or RT-64. Press Space on the opening view for a short
+  motion preview. Click the artwork to inspect it. Use the wheel to zoom,
+  drag to pan and press Esc to return. Press C to browse camera previews.
+
+LIVE VIEWER
+  Press Enter to open a window or F11 for fullscreen. In the live scene,
+  drag to look around. Use W A S D to travel and Q or E to change height.
+  Press Space to pause, Tab for controls, K for a PNG, or B to come back.
+  The library's bottom bar controls the active scene. F1 lists shortcuts.
+
+DESKTOP
+  Select Wallpaper, choose a display and select Set wallpaper. Minimize
+  Astra to keep it running. A tray icon provides pause, stop and quit.
+  Stop wallpaper or close Astra to reveal your previous background.
+  If Windows cannot attach the artwork behind icons, export a PNG or MP4.
+
+ADD A SCENE
+  Drag examples\Resonance.astra into the window. Open the information
+  button on an imported scene to remove it from your collection.
+
+FILES AND HELP
+  Captures default to Pictures\Astra. Preferences lets you choose a folder.
+  Press Ctrl+E to export artwork, Ctrl+T to start the live terminal.
+  Standard MP4 can use Windows Media Foundation. WebM and advanced MP4
+  encodings require FFmpeg. If Vulkan fails, choose CPU in Preferences.
+
+  Your settings and log live in %LOCALAPPDATA%\Astra.
+  The guide is in Runtime\docs\DESKTOP.md and third-party notices are
+  in Runtime\licenses. The native CLI is Runtime\ascii-render.exe.
+
+  https://github.com/Alfredo12111/AstraEngine

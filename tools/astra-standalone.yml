@@ -1,0 +1,37 @@
+name: Astra desktop and native tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux-cpu-and-shaders:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install tools on the ephemeral runner
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build cmake g++ python3 ffmpeg spirv-tools
+      - name: Build and test software and Vulkan headless targets
+        run: bash tools/ci.sh
+  windows-library:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the native CPU renderer and run CTest
+        shell: pwsh
+        run: .\build.ps1 -Preset cpu -Jobs 3
+      - name: Build the .NET desktop library and its tests
+        shell: pwsh
+        run: dotnet build tests/studio/Astra.Tests.csproj -c Release -o .build/check
+      - name: Check scene packages, settings, character previews and the offscreen interface
+        shell: pwsh
+        run: dotnet .build/check/Astra.Tests.dll .build/cpu out/studio/qa --data --ui

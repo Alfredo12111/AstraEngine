@@ -1,0 +1,21 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "orbital-megastructure",
+  "preset": "wallpaper",
+  "render": {
+    "quality": "fine",
+    "width": 2560,
+    "height": 1440,
+    "glyphWidth": 8,
+    "glyphHeight": 14,
+    "fps": 30,
+    "duration": 30,
+    "loop": true,
+    "tour": true,
+    "spp": 4,
+    "crf": 12,
+    "codec": "h264",
+    "adaptive": false
+  }
+}

@@ -1,0 +1,23 @@
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.ttf binary
+*.png binary
+*.ico binary
+*.agz binary
+*.astra binary
+*.acells binary
+*.grid.json binary
+benchmarks/rt64/frames/*.txt text eol=lf -diff
+*.mp4 binary
+*.ans binary
+gallery/*.txt text eol=lf
+wallpaper/*.txt text eol=lf
+gallery/rt64/*.txt text eol=lf
+wallpaper/rt64/*.txt text eol=lf
+fixtures/*.glb binary
+fixtures/*.bin binary
+fixtures/binary.stl binary
+# Preserve upstream text and spacing in unmodified license files.
+licenses/* -text -whitespace
+assets/fonts/OFL.txt -text -whitespace

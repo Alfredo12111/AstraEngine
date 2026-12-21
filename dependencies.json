@@ -1,0 +1,77 @@
+[
+  {
+    "file": "glslang.zip",
+    "url": "https://codeload.github.com/KhronosGroup/glslang/zip/refs/tags/15.1.0",
+    "sha256": "c4cc5083dd198640f3ad9d2014ac9b31433495a57cd3fb2420cd4e8ea8eb4b2b"
+  },
+  {
+    "file": "headers.zip",
+    "url": "https://codeload.github.com/KhronosGroup/Vulkan-Headers/zip/refs/tags/v1.3.296",
+    "sha256": "45a8c99f867a686b85bbb6fa460dad41840ecfa1ca111a29f044387f47308dce"
+  },
+  {
+    "file": "volk.zip",
+    "url": "https://codeload.github.com/zeux/volk/zip/refs/tags/vulkan-sdk-1.3.296.0",
+    "sha256": "c93e38a457e231b2e9dc9e2f0b63ed6bb5f5bb262b490bd88cedde36f6b2c998"
+  },
+  {
+    "file": "vma.zip",
+    "url": "https://codeload.github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator/zip/refs/tags/v3.2.1",
+    "sha256": "46d5f8c529b9102f2d3dd933beba38f3873a59896b249a90dcad009ecca4bfff"
+  },
+  {
+    "file": "glfw.zip",
+    "url": "https://codeload.github.com/glfw/glfw/zip/refs/tags/3.4",
+    "sha256": "a133ddc3d3c66143eba9035621db8e0bcf34dba1ee9514a9e23e96afd39fd57a"
+  },
+  {
+    "file": "imgui.zip",
+    "url": "https://codeload.github.com/ocornut/imgui/zip/refs/tags/v1.91.9b",
+    "sha256": "fd37507c8476a6d14cc7c4b352401f31bcbd0f0d995d35390811e968c466f46e"
+  },
+  {
+    "file": "cgltf.zip",
+    "url": "https://codeload.github.com/jkuhlmann/cgltf/zip/refs/tags/v1.15",
+    "sha256": "a2f5f6db978fd269a107e9284f4a7bac5d1132cd7cc5e6464e60c8aff81001d1"
+  },
+  {
+    "file": "stb.zip",
+    "url": "https://codeload.github.com/nothings/stb/zip/f0569113c93ad095470c54bf34a17b36646bbbb5",
+    "sha256": "b62be3009cb9d4b6385bd4854bddf72d8e91f4e19d1347d6cf9589b19f70d45d"
+  },
+  {
+    "file": "json.hpp",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/single_include/nlohmann/json.hpp",
+    "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+  },
+  {
+    "file": "json-license.txt",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/LICENSE.MIT",
+    "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+  },
+  {
+    "file": "JetBrainsMono-Regular.ttf",
+    "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf",
+    "sha256": "a0bf60ef0f83c5ed4d7a75d45838548b1f6873372dfac88f71804491898d138f"
+  },
+  {
+    "file": "OFL.txt",
+    "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/OFL.txt",
+    "sha256": "30f0c136e3c88e422d0791acd97238870f9054a9729bc34cf2ff0d4ed8cac4ad"
+  },
+  {
+    "file": "JetBrainsMono-Bold.ttf",
+    "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Bold.ttf",
+    "sha256": "5590990c82e097397517f275f430af4546e1c45cff408bde4255dad142479dcb"
+  },
+  {
+    "file": "JetBrainsMono-ExtraBold.ttf",
+    "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-ExtraBold.ttf",
+    "sha256": "8e501d3a6a883e83ea4f7852804fb0894cebdd67751bb1006b37a476cef34cd6"
+  },
+  {
+    "file": "JetBrainsMono-Medium.ttf",
+    "url": "https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Medium.ttf",
+    "sha256": "31c92d01a8a08528b718a43addf0ad3df0af2ca4b7b3290a452f70f358e14d3d"
+  }
+]

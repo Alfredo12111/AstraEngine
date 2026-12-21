@@ -1,0 +1,40 @@
+{
+  "adaptive": true,
+  "aspect": 1.899999976158142,
+  "backend": "CPU BVH / 6 threads",
+  "cap": 30,
+  "color": "mono",
+  "columns": 140,
+  "elapsedMs": 3285.4259,
+  "firstPresentationMs": 17.3759,
+  "format": "astra.presentation",
+  "frames": 99,
+  "intervalMs": {
+    "max": 55.8029,
+    "mean": 33.37194285714287,
+    "median": 33.3008,
+    "p95": 39.77055
+  },
+  "lastTier": 0,
+  "presentFPS": 29.965291630779653,
+  "presentMs": {
+    "max": 0.3927,
+    "mean": 0.20827472527472518,
+    "median": 0.2006,
+    "p95": 0.28535
+  },
+  "preset": "inside-ring",
+  "quality": "compact",
+  "renderMs": {
+    "max": 36.465,
+    "mean": 16.62494505494506,
+    "median": 15.435200000000002,
+    "p95": 21.55505
+  },
+  "rows": 50,
+  "samples": 91,
+  "scene": "Meridian / Orbital Megastructure",
+  "swapchain": "terminal",
+  "version": 1,
+  "warmup": 8
+}

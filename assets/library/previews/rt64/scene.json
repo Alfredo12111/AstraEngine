@@ -1,0 +1,215 @@
+{
+  "base": "rt64",
+  "cameras": [
+    {
+      "id": "winter",
+      "moving": false,
+      "name": "The long winter",
+      "seconds": 300.0
+    },
+    {
+      "id": "wallpaper",
+      "moving": false,
+      "name": "Winter watch / fixed",
+      "seconds": 120.0
+    },
+    {
+      "id": "aperture",
+      "moving": false,
+      "name": "First light on the aperture",
+      "seconds": 120.0
+    },
+    {
+      "id": "trellis",
+      "moving": false,
+      "name": "In the lee of the reflector",
+      "seconds": 120.0
+    },
+    {
+      "id": "trunnion",
+      "moving": false,
+      "name": "The elevation works",
+      "seconds": 120.0
+    },
+    {
+      "id": "receiver",
+      "moving": false,
+      "name": "At the Cassegrain focus",
+      "seconds": 120.0
+    },
+    {
+      "id": "motherland",
+      "moving": false,
+      "name": "The call / south steps",
+      "seconds": 120.0
+    },
+    {
+      "id": "portrait",
+      "moving": false,
+      "name": "The call / detail",
+      "seconds": 120.0
+    },
+    {
+      "id": "duga",
+      "moving": false,
+      "name": "The sleeping array",
+      "seconds": 120.0
+    },
+    {
+      "id": "cages",
+      "moving": false,
+      "name": "Above the maintenance gallery",
+      "seconds": 120.0
+    },
+    {
+      "id": "bents",
+      "moving": false,
+      "name": "Under the high span",
+      "seconds": 120.0
+    },
+    {
+      "id": "footings",
+      "moving": false,
+      "name": "The snow line",
+      "seconds": 120.0
+    },
+    {
+      "id": "passing",
+      "moving": false,
+      "name": "High passage",
+      "seconds": 120.0
+    },
+    {
+      "id": "formation",
+      "moving": true,
+      "name": "Through the scud / formation study",
+      "seconds": 60.0
+    },
+    {
+      "id": "turboprop",
+      "moving": true,
+      "name": "Above the deck / airframe study",
+      "seconds": 60.0
+    },
+    {
+      "id": "laboratory",
+      "moving": false,
+      "name": "After the shift",
+      "seconds": 120.0
+    },
+    {
+      "id": "reserve",
+      "moving": false,
+      "name": "Reserve 12 / abandoned silos",
+      "seconds": 120.0
+    },
+    {
+      "id": "perimeter",
+      "moving": false,
+      "name": "The last watch",
+      "seconds": 120.0
+    },
+    {
+      "id": "closure",
+      "moving": false,
+      "name": "Years beneath the frost",
+      "seconds": 120.0
+    },
+    {
+      "id": "checkpoint",
+      "moving": false,
+      "name": "Lifting the gate",
+      "seconds": 120.0
+    },
+    {
+      "id": "motorpool",
+      "moving": false,
+      "name": "Return from the field",
+      "seconds": 120.0
+    },
+    {
+      "id": "road",
+      "moving": false,
+      "name": "Access road",
+      "seconds": 120.0
+    },
+    {
+      "id": "boiler",
+      "moving": false,
+      "name": "Wind from the west",
+      "seconds": 120.0
+    },
+    {
+      "id": "overlook",
+      "moving": false,
+      "name": "A survey of the basin",
+      "seconds": 120.0
+    },
+    {
+      "id": "patrol",
+      "moving": false,
+      "name": "Beyond the western laboratory",
+      "seconds": 120.0
+    },
+    {
+      "id": "rounds",
+      "moving": true,
+      "name": "The last round / on foot",
+      "seconds": 44.0
+    },
+    {
+      "id": "drift",
+      "moving": true,
+      "name": "An ascent along the curtain",
+      "seconds": 79.0
+    },
+    {
+      "id": "barrow",
+      "moving": true,
+      "name": "A turn on the hill",
+      "seconds": 83.0
+    },
+    {
+      "id": "approach",
+      "moving": true,
+      "name": "Approach through the birches",
+      "seconds": 98.0
+    },
+    {
+      "id": "assembly",
+      "moving": true,
+      "name": "An arc around the instrument",
+      "seconds": 180.0
+    }
+  ],
+  "contrast": 1.5800000429153442,
+  "dense": true,
+  "detail": 2,
+  "entry": "winter",
+  "exposure": 2.1500000953674316,
+  "font": "ExtraBold",
+  "forest": 1.0,
+  "format": "astra.descriptor",
+  "instances": 24731,
+  "motion": 1.0,
+  "name": "RT-64 / Soviet Brutalist Observatory",
+  "sky": 0.7639999985694885,
+  "stars": 0.0,
+  "sun": 1.059999942779541,
+  "triangles": 1441937,
+  "version": 1,
+  "weather": {
+    "beacons": true,
+    "cloudBase": 263.0,
+    "daylight": 0.8199999928474426,
+    "fog": 1.3700000047683716,
+    "interval": 300.0,
+    "snow": 0.7400000095367432,
+    "steps": 10,
+    "tracking": true,
+    "traffic": true,
+    "vegetation": true,
+    "visibility": 702.0,
+    "wind": 0.8199999928474426
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "backendStartupMs": 627.1528,
+  "cacheBytes": 136633,
+  "columns": 384,
+  "configuration": {
+    "adaptive": false,
+    "ao": 0.0,
+    "aspect": 1.7000000476837158,
+    "bloom": 0.07800000160932541,
+    "bounces": 6,
+    "codec": "h264",
+    "contrast": 1.5299999713897705,
+    "crf": 13,
+    "duration": 0.0,
+    "edges": 0.3400000035762787,
+    "error": 0.0,
+    "exposure": 1.350000023841858,
+    "fixedNoise": true,
+    "font": "ExtraBold",
+    "fov": 0.0,
+    "fps": 30,
+    "fullLod": false,
+    "glyphHeight": 17,
+    "glyphWidth": 10,
+    "height": 2160,
+    "integrator": "path",
+    "localLights": 2,
+    "lod": 1.7000000476837158,
+    "loop": false,
+    "mapper": "shape",
+    "minSamples": 2,
+    "ortho": 0.0,
+    "palette": "silver",
+    "quality": "ultra",
+    "ramp": " .,-:;!=+_|/\\^v<>xXoH8MW#@",
+    "reprojection": true,
+    "samples": 12,
+    "seed": 42,
+    "shadows": true,
+    "skyScale": 1.0,
+    "spp": 32,
+    "stability": 0.7799999713897705,
+    "sunScale": 1.0,
+    "targetMs": 0.0,
+    "temporal": 0.0,
+    "tour": true,
+    "whiteInk": false,
+    "width": 3840
+  },
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+  "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "diagnosticReadback": false,
+  "driver": 2588573696,
+  "firstFrameMs": 92.1156,
+  "format": "astra.benchmark",
+  "frames": 35,
+  "generationMs": 68.9362,
+  "generator": {
+    "detail": 2,
+    "lattice": 2,
+    "lights": 1.0,
+    "rings": 4,
+    "scale": 1.0,
+    "sectors": 48,
+    "seed": 49152,
+    "speed": 1.0
+  },
+  "lastFrame": {
+    "entered": 0,
+    "evicted": 0,
+    "instances": 2726,
+    "lodTiers": [
+      491,
+      1356,
+      641,
+      238
+    ],
+    "meshes": 170,
+    "representedTriangles": 1576484,
+    "residentInstances": 2488,
+    "uniqueTriangles": 111172
+  },
+  "maxPending": 3,
+  "measurementMs": 2604.356,
+  "memoryBytes": {
+    "acceleration": 4150784,
+    "allocator": 97572816,
+    "blasPacked": 2987264,
+    "blasRaw": 7386112,
+    "geometry": 10996672,
+    "gpuAllowance": 10233682329,
+    "gpuTotal": 17056137216,
+    "hostAvailable": 2572005376,
+    "hostTotal": 17042616320,
+    "peakWorkingSet": 260444160,
+    "workingSet": 260444160
+  },
+  "passesMs": {
+    "acceleration": {
+      "max": 0.072224,
+      "mean": 0.04782171428571428,
+      "median": 0.045824,
+      "p95": 0.060316800000000004
+    },
+    "completion": {
+      "max": 215.0783,
+      "mean": 74.40993142857143,
+      "median": 74.6132,
+      "p95": 76.22366
+    },
+    "device": {
+      "max": 77.13449599999998,
+      "mean": 74.32772114285716,
+      "median": 74.29392,
+      "p95": 76.983696
+    },
+    "glyphs": {
+      "max": 0.066048,
+      "mean": 0.04817005714285714,
+      "median": 0.047232,
+      "p95": 0.058559999999999994
+    },
+    "history": {
+      "max": 0.919648,
+      "mean": 0.3739593142857142,
+      "median": 0.358528,
+      "p95": 0.3708704
+    },
+    "latency": {
+      "max": 226.5017,
+      "mean": 216.28439142857138,
+      "median": 222.3982,
+      "p95": 225.36484
+    },
+    "lighting": {
+      "max": 76.6536,
+      "mean": 73.83215542857143,
+      "median": 73.80976,
+      "p95": 76.50531199999999
+    },
+    "pose": {
+      "max": 1.0639,
+      "mean": 0.2989628571428572,
+      "median": 0.2472,
+      "p95": 0.45595999999999987
+    },
+    "readback": {
+      "max": 0.063072,
+      "mean": 0.02561462857142857,
+      "median": 0.023232,
+      "p95": 0.04189759999999993
+    },
+    "submission": {
+      "max": 76.3919,
+      "mean": 73.78350285714286,
+      "median": 74.2036,
+      "p95": 75.62152999999999
+    }
+  },
+  "paused": false,
+  "pipelineMs": 2.7681,
+  "preset": "inside-ring",
+  "renderFPS": 13.439022929276948,
+  "rows": 127,
+  "scene": "Meridian / Orbital Megastructure",
+  "skipPipelineCache": false,
+  "threadsRequested": 0,
+  "tierFrames": [
+    35,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "version": 1,
+  "warmup": 8,
+  "work": {
+    "historyReuseFraction": null,
+    "meanSecondaryPerCameraRay": 1.5562709873668135,
+    "primary": 655441920,
+    "primaryHits": 589279178,
+    "secondaryBounces": 1020045244,
+    "totalRays": 3466581796,
+    "visibility": 1791094632
+  },
+  "processSeconds": 4.109000000054948,
+  "command": "ascii-render benchmark --backend vulkan --config presets/ultra.json --frames 35 --report benchmarks/gpu-ultra.json --overwrite"
+}

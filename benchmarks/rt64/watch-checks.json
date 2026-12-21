@@ -1,0 +1,139 @@
+{
+  "paced": {
+    "checkpointCount": 61,
+    "lastSimulationSecond": 1799.973376600019,
+    "rendererBytes": {
+      "first": 345131184,
+      "last": 345131184,
+      "minimum": 345131184,
+      "maximum": 345131184,
+      "median": 345131184,
+      "lastMinusFirst": 0
+    },
+    "workingBytesAfter120s": {
+      "first": 374624256,
+      "last": 88571904,
+      "minimum": 87003136,
+      "maximum": 374624256,
+      "median": 89278464.0,
+      "lastMinusFirst": -286052352
+    },
+    "lastMinusFirstFiveMedianBytes": -67211264,
+    "frames": 32401,
+    "elapsedSeconds": 1801.3887996,
+    "rate": 17.988595022398457,
+    "intervalMs": {
+      "max": 192.1512,
+      "mean": 55.590778421263714,
+      "median": 55.6789,
+      "p95": 59.30074
+    },
+    "checkpointFPS": {
+      "first": 18.02731807313235,
+      "last": 18.002867729671596,
+      "minimum": 17.87625136417725,
+      "maximum": 18.02731807313235,
+      "median": 17.99983374154406,
+      "lastMinusFirst": -0.024450343460753032
+    },
+    "highestSampledTier": 0,
+    "peakWorkingBytes": 494845952,
+    "surfaceChecks": [
+      "Vulkan swapchain vs. atlas at 3440x1440: 0 unequal channels",
+      "Vulkan swapchain vs. atlas at 3440x1440: 0 unequal channels"
+    ]
+  },
+  "accelerated": {
+    "checkpointCount": 60,
+    "lastSimulationSecond": 1800.388888888889,
+    "rendererBytes": {
+      "first": 239403184,
+      "last": 239403184,
+      "minimum": 239403184,
+      "maximum": 239403184,
+      "median": 239403184.0,
+      "lastMinusFirst": 0
+    },
+    "workingBytesAfter120s": {
+      "first": 457723904,
+      "last": 384319488,
+      "minimum": 384319488,
+      "maximum": 469614592,
+      "median": 402423808,
+      "lastMinusFirst": -73404416
+    },
+    "lastMinusFirstFiveMedianBytes": -78340096,
+    "frames": 32400,
+    "elapsedSeconds": 139.9947372,
+    "rate": 231.43727148623125,
+    "checkpointFPS": {
+      "first": 224.15279582876553,
+      "last": 243.2623864589676,
+      "minimum": 198.03675166037294,
+      "maximum": 247.6928670830088,
+      "median": 233.6826659873581,
+      "lastMinusFirst": 19.109590630202064
+    },
+    "tierFrames": [
+      32400,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "peakWorkingBytes": 480710656
+  },
+  "capture4K": {
+    "checkpointCount": 21,
+    "lastSimulationSecond": 599.8527725999993,
+    "rendererBytes": {
+      "first": 391651504,
+      "last": 391651504,
+      "minimum": 391651504,
+      "maximum": 391651504,
+      "median": 391651504,
+      "lastMinusFirst": 0
+    },
+    "workingBytesAfter120s": {
+      "first": 382595072,
+      "last": 89628672,
+      "minimum": 88104960,
+      "maximum": 382595072,
+      "median": 154398720.0,
+      "lastMinusFirst": -292966400
+    },
+    "lastMinusFirstFiveMedianBytes": -85389312,
+    "frames": 10801,
+    "elapsedSeconds": 600.6347988,
+    "rate": 17.992113263423303,
+    "intervalMs": {
+      "max": 138.9303,
+      "mean": 55.57990800518856,
+      "median": 55.5418,
+      "p95": 56.82344
+    },
+    "checkpointFPS": {
+      "first": 18.02598242827908,
+      "last": 17.999548811309808,
+      "minimum": 17.95010081779027,
+      "maximum": 18.02598242827908,
+      "median": 18.000033480062545,
+      "lastMinusFirst": -0.026433616969271156
+    },
+    "highestSampledTier": 0,
+    "peakWorkingBytes": 518209536,
+    "surfaceChecks": [
+      "Vulkan swapchain vs. atlas at 3840x2160: 0 unequal channels",
+      "Vulkan swapchain vs. atlas at 3840x2160: 0 unequal channels"
+    ],
+    "snapshot": {
+      "frame": 6049,
+      "cells": 138240,
+      "redInks": 10,
+      "bytes": 7793546,
+      "sha256": "3b74f0c10ae4309ba43a84240299eeb591d5df6397022477e78a4ba5210b250c",
+      "exactReplay": true
+    }
+  }
+}

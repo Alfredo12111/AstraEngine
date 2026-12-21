@@ -1,0 +1,57 @@
+{
+  "base": "orbital-megastructure",
+  "cameras": [
+    {
+      "id": "inside-ring",
+      "moving": true,
+      "name": "Inside the Ring",
+      "seconds": 86.0
+    },
+    {
+      "id": "crossing",
+      "moving": true,
+      "name": "The Crossing",
+      "seconds": 104.0
+    },
+    {
+      "id": "axial-abyss",
+      "moving": true,
+      "name": "Axial Abyss",
+      "seconds": 78.0
+    },
+    {
+      "id": "exterior",
+      "moving": true,
+      "name": "Exterior Monument",
+      "seconds": 70.0
+    },
+    {
+      "id": "industrial",
+      "moving": true,
+      "name": "Industrial Flythrough",
+      "seconds": 72.0
+    },
+    {
+      "id": "wallpaper",
+      "moving": true,
+      "name": "Desktop Loop",
+      "seconds": 45.0
+    }
+  ],
+  "contrast": 1.5299999713897705,
+  "dense": false,
+  "detail": 2,
+  "entry": "inside-ring",
+  "exposure": 1.350000023841858,
+  "font": "ExtraBold",
+  "forest": 1.0,
+  "format": "astra.descriptor",
+  "instances": 2726,
+  "motion": 1.0,
+  "name": "Meridian / Orbital Megastructure",
+  "sky": 1.0,
+  "stars": 0.5699999928474426,
+  "sun": 1.0,
+  "triangles": 111172,
+  "version": 1
+}

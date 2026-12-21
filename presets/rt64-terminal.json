@@ -1,0 +1,14 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "rt64",
+  "preset": "winter",
+  "render": {
+    "quality": "wallpaper",
+    "spp": 2,
+    "adaptive": true,
+    "fps": 30,
+    "contrast": 1.9,
+    "exposure": 2.25
+  }
+}

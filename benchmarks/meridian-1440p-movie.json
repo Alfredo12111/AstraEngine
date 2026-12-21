@@ -1,0 +1,27 @@
+{
+  "file": "meridian-1440p.mp4",
+  "bytes": 302790928,
+  "width": 2560,
+  "height": 1440,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "frames": 900,
+  "fps": 30,
+  "seconds": 30,
+  "audio": false,
+  "exactLoopCellsCompared": 32640,
+  "firstFrameRGB": {
+    "ssim": 0.994509,
+    "psnrDb": 43.16409
+  },
+  "stepMeanAbsoluteLumaDifference160x90": {
+    "first": 1.3600694444444446,
+    "median": 1.1294444444444445,
+    "p95": 1.2429166666666667,
+    "maximum": 1.4643055555555555,
+    "last": 1.3877083333333333,
+    "wrap": 1.5471527777777778
+  },
+  "encodingSeconds": 23.1,
+  "rendererAndReadbackSeconds": 1.5
+}

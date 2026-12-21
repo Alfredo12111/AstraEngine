@@ -1,0 +1,208 @@
+{
+  "backendStartupMs": 485.127,
+  "cacheBytes": 210906,
+  "columns": 640,
+  "configuration": {
+    "adaptive": false,
+    "ao": 12.0,
+    "aspect": 1.6666666269302368,
+    "bloom": 0.02800000086426735,
+    "bounces": 2,
+    "codec": "h264",
+    "contrast": 1.5800000429153442,
+    "crf": 13,
+    "dense": true,
+    "duration": 0.0,
+    "edges": 0.4699999988079071,
+    "error": 0.0,
+    "exposure": 2.1500000953674316,
+    "fixedNoise": true,
+    "font": "ExtraBold",
+    "fov": 0.0,
+    "fps": 60,
+    "fullLod": false,
+    "glyphHeight": 10,
+    "glyphWidth": 6,
+    "height": 2160,
+    "integrator": "reflection",
+    "localLights": 1,
+    "lod": 1.0,
+    "loop": false,
+    "loopHistory": 24,
+    "mapper": "shape",
+    "minSamples": 2,
+    "ortho": 0.0,
+    "palette": "silver",
+    "quality": "quality",
+    "quiet": false,
+    "ramp": "",
+    "reprojection": true,
+    "samples": 12,
+    "seed": 42,
+    "shadows": true,
+    "skyScale": 0.7639999985694885,
+    "spp": 1,
+    "stability": 0.7799999713897705,
+    "sunScale": 1.059999942779541,
+    "targetMs": 0.0,
+    "temporal": 0.6499999761581421,
+    "tour": true,
+    "wallpaperMode": false,
+    "whiteInk": false,
+    "width": 3840
+  },
+  "cpu": "11th Gen Intel(R) Core(TM) i5-11400F @ 2.60GHz",
+  "device": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "diagnosticReadback": false,
+  "driver": 2588573696,
+  "firstFrameMs": 25.1038,
+  "format": "astra.benchmark",
+  "frames": 480,
+  "generationMs": 659.6605,
+  "generator": {
+    "detail": 2,
+    "forest": 1.0,
+    "lattice": 2,
+    "lights": 1.0,
+    "rings": 4,
+    "scale": 1.0,
+    "sectors": 48,
+    "seed": 19694,
+    "speed": 1.0
+  },
+  "lastFrame": {
+    "entered": 0,
+    "evicted": 0,
+    "instances": 24731,
+    "lodTiers": [
+      2441,
+      2353,
+      19779,
+      158
+    ],
+    "meshes": 143,
+    "representedTriangles": 17664010,
+    "residentInstances": 24573,
+    "uniqueTriangles": 1441937
+  },
+  "maxPending": 3,
+  "measurementMs": 3543.2428,
+  "memoryBytes": {
+    "acceleration": 47786496,
+    "allocator": 391651504,
+    "blasPacked": 37265152,
+    "blasRaw": 89859072,
+    "geometry": 101216432,
+    "gpuAllowance": 10233682329,
+    "gpuTotal": 17056137216,
+    "hostAvailable": 1239638016,
+    "hostTotal": 17042616320,
+    "peakWorkingSet": 425283584,
+    "workingSet": 425283584
+  },
+  "passesMs": {
+    "acceleration": {
+      "max": 2.8864,
+      "mean": 0.5798887333333338,
+      "median": 0.498832,
+      "p95": 1.1461936
+    },
+    "completion": {
+      "max": 26.6851,
+      "mean": 7.381580624999996,
+      "median": 7.18875,
+      "p95": 9.523509999999993
+    },
+    "device": {
+      "max": 12.090112,
+      "mean": 7.310550666666663,
+      "median": 7.13368,
+      "p95": 9.026024
+    },
+    "glyphs": {
+      "max": 2.03584,
+      "mean": 0.23358606666666631,
+      "median": 0.19985599999999998,
+      "p95": 0.40207679999999985
+    },
+    "history": {
+      "max": 4.699872,
+      "mean": 1.1649036666666663,
+      "median": 0.978496,
+      "p95": 2.1610415999999995
+    },
+    "latency": {
+      "max": 50.5219,
+      "mean": 21.326644791666688,
+      "median": 21.37525,
+      "p95": 24.142214999999997
+    },
+    "lighting": {
+      "max": 8.902208,
+      "mean": 5.22893606666667,
+      "median": 5.033856,
+      "p95": 6.7161792
+    },
+    "pose": {
+      "max": 23.7304,
+      "mean": 0.6044164583333331,
+      "median": 0.43855,
+      "p95": 1.0481449999999979
+    },
+    "readback": {
+      "max": 1.498912,
+      "mean": 0.10323613333333338,
+      "median": 0.083568,
+      "p95": 0.16966559999999997
+    },
+    "submission": {
+      "max": 15.6998,
+      "mean": 0.7936164583333327,
+      "median": 0.5843,
+      "p95": 1.6393949999999982
+    }
+  },
+  "paused": false,
+  "pipelineMs": 3.5755,
+  "preset": "winter",
+  "renderFPS": 135.46912449804455,
+  "rows": 216,
+  "scene": "RT-64 / Soviet Brutalist Observatory",
+  "skipPipelineCache": false,
+  "threadsRequested": 0,
+  "tierFrames": [
+    480,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "version": 1,
+  "warmup": 8,
+  "weather": {
+    "beacons": true,
+    "cloudBase": 263.0,
+    "daylight": 0.8199999928474426,
+    "fog": 1.3700000047683716,
+    "interval": 300.0,
+    "snow": 0.7400000095367432,
+    "steps": 10,
+    "tracking": true,
+    "traffic": true,
+    "vegetation": true,
+    "visibility": 702.0,
+    "wind": 0.8199999928474426
+  },
+  "work": {
+    "historyReuseFraction": null,
+    "meanSecondaryPerCameraRay": 0.09550561598789545,
+    "primary": 796262400,
+    "primaryHits": 402960447,
+    "secondaryBounces": 76047531,
+    "totalRays": 3111212327,
+    "visibility": 2238902396
+  },
+  "processSeconds": 5.14000000001397,
+  "command": "ascii-render benchmark --backend vulkan --scene rt64 --time 33 --fps 60 --width 3840 --height 2160 --quality quality --frames 480 --report benchmarks/rt64/gpu-2160p.json --overwrite"
+}

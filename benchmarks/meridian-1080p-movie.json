@@ -1,0 +1,27 @@
+{
+  "file": "meridian-1080p.mp4",
+  "bytes": 199732685,
+  "width": 1920,
+  "height": 1080,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "frames": 900,
+  "fps": 30,
+  "seconds": 30,
+  "audio": false,
+  "exactLoopCellsCompared": 24660,
+  "firstFrameRGB": {
+    "ssim": 0.996274,
+    "psnrDb": 43.564096
+  },
+  "stepMeanAbsoluteLumaDifference160x90": {
+    "first": 1.1843055555555555,
+    "median": 0.9739583333333334,
+    "p95": 1.0740277777777778,
+    "maximum": 1.224513888888889,
+    "last": 1.1492361111111111,
+    "wrap": 1.4130555555555555
+  },
+  "encodingSeconds": 15.3,
+  "rendererAndReadbackSeconds": 1.7
+}

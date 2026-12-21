@@ -1,0 +1,20 @@
+{
+  "orbital-megastructure": {
+    "inside-ring": 0,
+    "crossing": 16,
+    "axial-abyss": 15,
+    "exterior": 12,
+    "industrial": 5,
+    "wallpaper": 3
+  },
+  "rt64": {
+    "winter": 32.5,
+    "wallpaper": 36,
+    "passing": 35,
+    "duga": 28,
+    "formation": 22,
+    "turboprop": 8,
+    "assembly": 20,
+    "approach": 38
+  }
+}

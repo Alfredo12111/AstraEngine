@@ -1,0 +1,101 @@
+[
+  {
+    "view": "inside-ring",
+    "original": "01-inside-the-ring.png",
+    "columns": 320,
+    "rows": 102,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "406a1c7f45fd86d5d837d5c5940815491cf3830f3d4feb32af1e26cdebd7aedd",
+    "newSHA256": "406a1c7f45fd86d5d837d5c5940815491cf3830f3d4feb32af1e26cdebd7aedd",
+    "byteIdentical": true
+  },
+  {
+    "view": "crossing",
+    "original": "02-the-crossing.png",
+    "columns": 320,
+    "rows": 102,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "cd56801e50b6efeba2449b81c664ed5925cf57297b443aed8e59a06812badd0e",
+    "newSHA256": "cd56801e50b6efeba2449b81c664ed5925cf57297b443aed8e59a06812badd0e",
+    "byteIdentical": true
+  },
+  {
+    "view": "axial-abyss",
+    "original": "03-axial-abyss.png",
+    "columns": 320,
+    "rows": 102,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "f171735ab0be1ee88e3096e1236e2fc16bb06a631e0405b424f10e6d042497cd",
+    "newSHA256": "f171735ab0be1ee88e3096e1236e2fc16bb06a631e0405b424f10e6d042497cd",
+    "byteIdentical": true
+  },
+  {
+    "view": "exterior",
+    "original": "04-exterior-monument.png",
+    "columns": 320,
+    "rows": 102,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "e5900be08d352eed37eae94693bc8248d6c0b04c879bcc05716c298091070e14",
+    "newSHA256": "e5900be08d352eed37eae94693bc8248d6c0b04c879bcc05716c298091070e14",
+    "byteIdentical": true
+  },
+  {
+    "view": "industrial",
+    "original": "05-industrial-flythrough.png",
+    "columns": 320,
+    "rows": 102,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "47c6f6689bbd5e5f47825bc17505cab0200ce01b7ddd4febba443486476e4a49",
+    "newSHA256": "47c6f6689bbd5e5f47825bc17505cab0200ce01b7ddd4febba443486476e4a49",
+    "byteIdentical": true
+  },
+  {
+    "view": "wallpaper",
+    "original": "06-desktop-loop.png",
+    "columns": 320,
+    "rows": 102,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "48cecf063829f68a6224f7321ef495c774edc802e589bc0883389e4bdc1b3026",
+    "newSHA256": "48cecf063829f68a6224f7321ef495c774edc802e589bc0883389e4bdc1b3026",
+    "byteIdentical": true
+  },
+  {
+    "view": "studio",
+    "original": "07-studio.png",
+    "columns": 240,
+    "rows": 77,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "d30028b8ee8bf4db4c9a98801c1ec2919107c96dff53547b350de762ce9c5f3e",
+    "newSHA256": "d30028b8ee8bf4db4c9a98801c1ec2919107c96dff53547b350de762ce9c5f3e",
+    "byteIdentical": true
+  },
+  {
+    "view": "mirror",
+    "original": "08-mirror.png",
+    "columns": 240,
+    "rows": 77,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "a1e58666be3c11e2ecd487caff2902c2c08f7678b1a09381b8ad8516add8179d",
+    "newSHA256": "a1e58666be3c11e2ecd487caff2902c2c08f7678b1a09381b8ad8516add8179d",
+    "byteIdentical": true
+  },
+  {
+    "view": "resonance",
+    "original": "09-resonance.png",
+    "columns": 240,
+    "rows": 77,
+    "unequalLetters": 0,
+    "unequalColors": 0,
+    "originalSHA256": "c15490770144a24753000c6f27140892de4a1dee9ebbbe89fde9bbe307451102",
+    "newSHA256": "c15490770144a24753000c6f27140892de4a1dee9ebbbe89fde9bbe307451102",
+    "byteIdentical": true
+  }
+]

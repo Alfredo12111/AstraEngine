@@ -1,0 +1,26 @@
+{
+  "format": "astra.scene",
+  "version": 1,
+  "base": "orbital-megastructure",
+  "name": "Meridian / Orbital Megastructure",
+  "preset": "inside-ring",
+  "generator": {
+    "sectors": 48,
+    "rings": 4,
+    "lattice": 2,
+    "detail": 2,
+    "seed": 49152,
+    "scale": 1,
+    "speed": 1,
+    "lights": 1
+  },
+  "render": {
+    "palette": "silver",
+    "mapper": "shape",
+    "exposure": 1.35,
+    "contrast": 1.53,
+    "edges": 0.34,
+    "bloom": 0.078,
+    "stability": 0.78
+  }
+}

@@ -1,0 +1,386 @@
+{
+  "geometry": {
+    "instances": 24731,
+    "uniqueTriangles": 1441937,
+    "paths": 30,
+    "sampledClearanceLowerBoundsMetres": {
+      "winter": 1.76,
+      "wallpaper": 1.76,
+      "aperture": 1.76,
+      "trellis": 1.76,
+      "trunnion": 1.76,
+      "receiver": 1.76,
+      "motherland": 1.76,
+      "portrait": 1.76,
+      "duga": 1.76,
+      "cages": 1.76,
+      "bents": 1.65,
+      "footings": 1.76,
+      "passing": 1.76,
+      "formation": 1.76,
+      "turboprop": 1.76,
+      "laboratory": 1.3,
+      "reserve": 1.76,
+      "perimeter": 1.72,
+      "closure": 1.76,
+      "checkpoint": 1.23,
+      "motorpool": 1.46,
+      "road": 0.69,
+      "boiler": 1.76,
+      "overlook": 1.76,
+      "patrol": 1.76,
+      "rounds": 0.81,
+      "drift": 1.76,
+      "barrow": 1.76,
+      "approach": 1.17,
+      "assembly": 1.76
+    }
+  },
+  "render": {
+    "cpuVsGpu": {
+      "winter": {
+        "cells": 7644,
+        "differentPrimary": 30,
+        "relativeHDRL1": 0.00128075,
+        "equalGlyphFraction": 0.98404
+      },
+      "trellis": {
+        "cells": 7644,
+        "differentPrimary": 6,
+        "relativeHDRL1": 0.000528464,
+        "equalGlyphFraction": 0.992282
+      },
+      "receiver": {
+        "cells": 7644,
+        "differentPrimary": 1,
+        "relativeHDRL1": 1.72328e-05,
+        "equalGlyphFraction": 0.999346
+      },
+      "motherland": {
+        "cells": 7644,
+        "differentPrimary": 18,
+        "relativeHDRL1": 0.00171972,
+        "equalGlyphFraction": 0.980769
+      },
+      "portrait": {
+        "cells": 7644,
+        "differentPrimary": 3,
+        "relativeHDRL1": 0.000787423,
+        "equalGlyphFraction": 0.993197
+      },
+      "reserve": {
+        "cells": 7644,
+        "differentPrimary": 40,
+        "relativeHDRL1": 0.00119451,
+        "equalGlyphFraction": 0.980377
+      },
+      "duga": {
+        "cells": 7644,
+        "differentPrimary": 54,
+        "relativeHDRL1": 0.00420907,
+        "equalGlyphFraction": 0.946102
+      },
+      "formation": {
+        "cells": 7644,
+        "differentPrimary": 0,
+        "relativeHDRL1": 4.94503e-05,
+        "equalGlyphFraction": 0.999215
+      },
+      "turboprop": {
+        "cells": 7644,
+        "differentPrimary": 0,
+        "relativeHDRL1": 0.000947896,
+        "equalGlyphFraction": 0.989273
+      },
+      "patrol": {
+        "cells": 7644,
+        "differentPrimary": 3,
+        "relativeHDRL1": 0.000455138,
+        "equalGlyphFraction": 0.993066
+      },
+      "overlook": {
+        "cells": 7644,
+        "differentPrimary": 7,
+        "relativeHDRL1": 0.00130296,
+        "equalGlyphFraction": 0.978807
+      },
+      "motorpool": {
+        "cells": 7644,
+        "differentPrimary": 10,
+        "relativeHDRL1": 0.000385325,
+        "equalGlyphFraction": 0.997645
+      },
+      "laboratory": {
+        "cells": 7644,
+        "differentPrimary": 5,
+        "relativeHDRL1": 7.75519e-05,
+        "equalGlyphFraction": 0.999477
+      },
+      "trunnion": {
+        "cells": 7644,
+        "differentPrimary": 11,
+        "relativeHDRL1": 0.000423865,
+        "equalGlyphFraction": 0.995029
+      }
+    },
+    "temporal": [
+      {
+        "mode": "Independent",
+        "seconds": 6.0,
+        "changedGlyphFraction": 0.0807605,
+        "skyChangedGlyphFraction": 0.100691,
+        "meanCoverage": 0.206316,
+        "coverageDelta": 0.00344948
+      },
+      {
+        "mode": "Stabilized",
+        "seconds": 6.0,
+        "changedGlyphFraction": 0.0198804,
+        "skyChangedGlyphFraction": 0.0180664,
+        "meanCoverage": 0.207266,
+        "coverageDelta": 0.00268634
+      },
+      {
+        "mode": "Stabilized",
+        "seconds": 35.4,
+        "changedGlyphFraction": 0.028374,
+        "skyChangedGlyphFraction": 0.0461077,
+        "meanCoverage": 0.208301,
+        "coverageDelta": 0.00317499
+      }
+    ],
+    "independentCuts": [
+      "1920x1080",
+      "2560x1440",
+      "3440x1440",
+      "3840x2160"
+    ],
+    "materialEditUndoCells": 46080
+  },
+  "exactReplays": [
+    {
+      "path": "gallery/rt64/01-winter-watch.png",
+      "columns": 1024,
+      "rows": 320,
+      "redCells": 19,
+      "distinctCharacters": 89,
+      "sha256": "c2acba2dd81444b2b5abbd1f0b609f23b44fbf5179b0e9d4bc0193e3d6fcf87a"
+    },
+    {
+      "path": "gallery/rt64/02-access-road.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 9,
+      "distinctCharacters": 91,
+      "sha256": "83ffa28a58c59baa7dcc2fca01dc2e9a4f0df15eb3ca45433877dd9425060133"
+    },
+    {
+      "path": "gallery/rt64/03-gatehouse.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 7,
+      "distinctCharacters": 90,
+      "sha256": "e9ef7ceefe255044cdd15fe61233cbd13c0c7a3c4a2841f3eacc8493a658bb87"
+    },
+    {
+      "path": "gallery/rt64/04-field-van.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 90,
+      "sha256": "76166502cdc3f0403236ab626e83a4781369e54a7633a6f2b0856a7c4565bdb5"
+    },
+    {
+      "path": "gallery/rt64/05-night-shift.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "57432b2f8bc277d42de4bbb0c92d0ac3c5af72a41bbe4e44ce734213ed156302"
+    },
+    {
+      "path": "gallery/rt64/06-reflector.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 19,
+      "distinctCharacters": 89,
+      "sha256": "16bf2e270921c5589f4d808853b2c3a4ed9cf14788b8c3afc66aab41719d62d7"
+    },
+    {
+      "path": "gallery/rt64/07-secondary.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "5082774580555970791043bd2ba7d7bc2615dee7314b9f6833db759bdd1b5028"
+    },
+    {
+      "path": "gallery/rt64/08-elevation-drive.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "8c9f84e9fd56d2a113aca2203eaa24be6c352e661348a18fe3e76413a8fc85c9"
+    },
+    {
+      "path": "gallery/rt64/09-the-other-side.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 11,
+      "distinctCharacters": 89,
+      "sha256": "ce9d00ef9ad6e0726a0d32ea1f5f3d645588f541328f1d2c8adc174ebed49753"
+    },
+    {
+      "path": "gallery/rt64/10-the-call.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 3,
+      "distinctCharacters": 90,
+      "sha256": "5603f5cc64099898ad070340f257550804528efcf8e556d594a89a2ce7187440"
+    },
+    {
+      "path": "gallery/rt64/11-stone-and-wind.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "25de45cd6527daa20cdfe32467e49c6aeca8007105e672396d31279253e0116f"
+    },
+    {
+      "path": "gallery/rt64/12-the-reserve.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "50e090fd8648bedccdcede77d2925d276a6e07a574c77488915a8beb4a254879"
+    },
+    {
+      "path": "gallery/rt64/13-sealed.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "c2117ab97ef3e7d42abc9863b6a4aa812d1baf5ee8d3ae3fab3cc2fd885931ca"
+    },
+    {
+      "path": "gallery/rt64/14-curtain.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 3,
+      "distinctCharacters": 89,
+      "sha256": "f47e481dd0cd01b308bbfc84faa51ab9928e85bc335c0452de1933ef3366317b"
+    },
+    {
+      "path": "gallery/rt64/15-footings.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 90,
+      "sha256": "2ec4df6e2abd3eb089e15d9cdc042abb704ac435756f9ec27434967867fcee0c"
+    },
+    {
+      "path": "gallery/rt64/16-wire-baskets.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 1,
+      "distinctCharacters": 89,
+      "sha256": "a6c9eea0b74df1deb0d691eb024da769bcef7ea23c992aedd90cd94e31efe9c0"
+    },
+    {
+      "path": "gallery/rt64/17-high-passage.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 16,
+      "distinctCharacters": 89,
+      "sha256": "a75c954a86aa72400c6f2f1b5c558e53addb850113c7bfb5072d03a6bcc8c872"
+    },
+    {
+      "path": "gallery/rt64/18-over-the-clouds.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 7,
+      "distinctCharacters": 89,
+      "sha256": "9c4d189db807695442805a30d3cb0ff53f14a1ff44f7a153357a75b1b2fe39ca"
+    },
+    {
+      "path": "gallery/rt64/19-last-light.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 11,
+      "distinctCharacters": 89,
+      "sha256": "eeaebdd201e2d31e5e59a597f8d6e39a508fd65b113637f2529bb01ae34125fb"
+    },
+    {
+      "path": "gallery/rt64/20-contact-print.png",
+      "columns": 320,
+      "rows": 96,
+      "redCells": 3,
+      "distinctCharacters": 89,
+      "sha256": "ddb7eba671b82a23780b03819d3f3eedaa6b330da149dfe6befba14e343add0e"
+    },
+    {
+      "path": "gallery/rt64/21-contra-rotation.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 0,
+      "distinctCharacters": 88,
+      "sha256": "a9503fa294697a6d7d664c88f275a912b8555a262d831d84e90f781e7bfe1df1"
+    },
+    {
+      "path": "gallery/rt64/22-the-windbreak.png",
+      "columns": 640,
+      "rows": 200,
+      "redCells": 3,
+      "distinctCharacters": 89,
+      "sha256": "1666cd70f20a080823394246b75dfc4491c8a8b7859bfdeeed0494ec20b38488"
+    },
+    {
+      "path": "gallery/rt64/23-the-last-watch.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 0,
+      "distinctCharacters": 89,
+      "sha256": "97635d20e684f68b0b2a110152e6767cb898a15d08e776c420369bf9dc4e0283"
+    },
+    {
+      "path": "gallery/rt64/24-beyond-the-basin.png",
+      "columns": 768,
+      "rows": 240,
+      "redCells": 14,
+      "distinctCharacters": 89,
+      "sha256": "84fab7e11eeac3b3f3d9c6b36c5db42634e382472aa96e80e2f4704e744f8757"
+    },
+    {
+      "path": "wallpaper/rt64/rt64-1080p.png",
+      "columns": 384,
+      "rows": 120,
+      "redCells": 6,
+      "distinctCharacters": 89,
+      "sha256": "73704ca7f671770158ae7b88741ffea0a3d68c573a7b18be714588b248f17af1"
+    },
+    {
+      "path": "wallpaper/rt64/rt64-1440p.png",
+      "columns": 512,
+      "rows": 160,
+      "redCells": 9,
+      "distinctCharacters": 89,
+      "sha256": "79ec09d7067a4e929a3c2abaafbf2cb6d89275f122273bb79080f43c792c911f"
+    },
+    {
+      "path": "wallpaper/rt64/rt64-2160p.png",
+      "columns": 640,
+      "rows": 216,
+      "redCells": 11,
+      "distinctCharacters": 89,
+      "sha256": "8ae50ca020c07aa57e23c48f2d6d4b62ab244de9633de8774db18260d1d0e985"
+    },
+    {
+      "path": "wallpaper/rt64/rt64-ultrawide.png",
+      "columns": 688,
+      "rows": 160,
+      "redCells": 9,
+      "distinctCharacters": 89,
+      "sha256": "e3945fe6b1179c93f362b1c31c3c927b3910d8c0ae69b8221a90f99b81de1b87"
+    }
+  ]
+}

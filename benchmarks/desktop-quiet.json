@@ -1,0 +1,38 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 16,
+  "columns": 384,
+  "elapsedMs": 4183.9247,
+  "firstPresentationMs": 244.8842,
+  "format": "astra.presentation",
+  "frames": 65,
+  "height": 2160,
+  "hidden": true,
+  "intervalMs": {
+    "max": 64.8033,
+    "mean": 62.50038070175439,
+    "median": 62.5378,
+    "p95": 63.46898
+  },
+  "lastTier": 0,
+  "presentFPS": 15.999902540944522,
+  "presentMs": {
+    "max": 0.6385,
+    "mean": 0.28648947368421046,
+    "median": 0.2531,
+    "p95": 0.49976
+  },
+  "quality": "performance",
+  "renderMs": {
+    "max": 2.9449,
+    "mean": 1.3468192982456142,
+    "median": 1.218,
+    "p95": 1.8842399999999986
+  },
+  "rows": 120,
+  "samples": 57,
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 3840
+}

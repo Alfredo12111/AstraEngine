@@ -1,0 +1,250 @@
+#version 460
+#extension GL_GOOGLE_include_directive : require
+#include "shared.glsl"
+bool visible(vec3 pos,vec3 d,float maxT);
+#include "../engine/environment/atmosphere.inl"
+
+struct Surface {
+    vec3 pos,n,faceN,base,emit;
+    float metal,rough,transmission,ior;
+    uint material,object;
+};
+struct Ray {vec3 o,d;};
+struct Brdf {vec3 value;float pdf;};
+Ray sensor(vec2 uv){
+    vec2 ndc=uv/vec2(p.grid.xy)*2-1;
+    vec3 delta=p.camera.right.xyz*(ndc.x*p.camera.right.w)-p.camera.up.xyz*(ndc.y*p.camera.up.w);
+    if(p.camera.eye.w>0)return Ray(p.camera.eye.xyz+delta,p.camera.forward.xyz);
+    return Ray(p.camera.eye.xyz,normalize(p.camera.forward.xyz+delta));
+}
+float bias(vec3 hit){return max(.00018,peak(abs(hit))*7.5e-7);}
+vec3 offsetPoint(Surface s,vec3 dir){
+    return s.pos+s.faceN*(bias(s.pos)*(dot(dir,s.faceN)<0?-1:1));
+}
+bool visible(vec3 pos,vec3 d,float maxT){
+    if(maxT<=.0001)return true;
+    rayQueryEXT r;
+    rayQueryInitializeEXT(r,world,gl_RayFlagsTerminateOnFirstHitEXT|gl_RayFlagsOpaqueEXT,255u,pos,.0001,d,maxT);
+    while(rayQueryProceedEXT(r)){}
+    return rayQueryGetIntersectionTypeEXT(r,true)==gl_RayQueryCommittedIntersectionNoneEXT;
+}
+bool closest(Ray ray,out Surface s,out float t){
+    rayQueryEXT r;
+    rayQueryInitializeEXT(r,world,gl_RayFlagsOpaqueEXT,255u,ray.o,.0001,ray.d,FAR);
+    while(rayQueryProceedEXT(r)){}
+    if(rayQueryGetIntersectionTypeEXT(r,true)==gl_RayQueryCommittedIntersectionNoneEXT)return false;
+    uint id=rayQueryGetIntersectionInstanceCustomIndexEXT(r,true);
+    uvec4 meta=objects[id].meta;
+    uvec4 tri=triangles[meta.x+rayQueryGetIntersectionPrimitiveIndexEXT(r,true)];
+    vec2 bc=rayQueryGetIntersectionBarycentricsEXT(r,true);
+    t=rayQueryGetIntersectionTEXT(r,true);
+    Vertex a=vertices[tri.x],b=vertices[tri.y],c=vertices[tri.z];
+    vec3 n=a.n.xyz*(1-bc.x-bc.y)+b.n.xyz*bc.x+c.n.xyz*bc.y;
+    mat3 invT=mat3(objects[id].inv[0].xyz,objects[id].inv[1].xyz,objects[id].inv[2].xyz);
+    s.n=safeUnit(invT*n,vec3(0,1,0));
+    s.faceN=safeUnit(invT*cross(b.pos.xyz-a.pos.xyz,c.pos.xyz-a.pos.xyz),s.n);
+    if(dot(s.faceN,ray.d)>0)s.faceN=-s.faceN;
+    if(dot(s.n,s.faceN)<0)s.n=-s.n;
+    if(dot(s.n,ray.d)>0)s.n=s.faceN;
+    s.material=meta.y==NONE?tri.w:meta.y;s.object=id;
+    MaterialData material=materials[s.material];
+    float tint=objects[id].tint.x;
+    s.base=min(vec3(1),material.albedo.xyz*(tint*(1+material.more.x*(randomFloat(id+p.seeds.x)-.5))));
+    s.emit=material.emission.xyz*tint;s.metal=material.emission.w;s.rough=material.albedo.w;
+    s.transmission=material.more.y;s.ior=material.more.z;
+    s.pos=ray.o+ray.d*t;
+    if(p.air.clock.w>0.)s.base=iceFinish(s.base,s.n,pointOf(objects[id].inv,s.pos),s.pos/p.air.light.w,id,uint(material.more.w));
+    return true;
+}
+float stars(vec3 dir){
+    if(p.env.w<=0)return 0;
+    vec3 a=abs(dir);
+    int k=a.x>a.y?(a.x>a.z?0:2):(a.y>a.z?1:2);
+    float x=dir[(k+1)%3]/a[k]*90+90,y=dir[(k+2)%3]/a[k]*90+90;
+    uint h=uint(x)*419u+uint(y)*7381u+uint(k)*841097u+(dir[k]<0?127u:0u);
+    if(randomFloat(h)>.11*p.env.w)return 0;
+    float d=sq(fract(x)-.5)+sq(fract(y)-.5),level=randomFloat(h^0x7319u);
+    return max(0.,1-d*13)*(.03+.46*sq(sq(level)));
+}
+float balance(float a,float b){
+    float scale=max(max(a,b),1.e-6);
+    a/=scale;b/=scale;return a*a/max(a*a+b*b,1.e-20);
+}
+Brdf evaluate(Surface s,vec3 v,vec3 l){
+    float nl=sat(dot(s.n,l)),nv=sat(dot(s.n,v));
+    if(nl<.000001||nv<.000001)return Brdf(vec3(0),0.);
+    vec3 h=safeUnit(v+l,s.n);float nh=sat(dot(s.n,h)),vh=sat(dot(v,h));
+    float a2=sq(max(.002,s.rough*s.rough));
+    float D=a2/(PI*max(sq(nh*nh*(a2-1)+1),1.e-14));
+    float vis=.5/max(1.e-7,nl*sqrt(nv*nv*(1-a2)+a2)+nv*sqrt(nl*nl*(1-a2)+a2));
+    vec3 f0=mix(vec3(.04),s.base,s.metal);
+    float d=1-vh;vec3 F=f0+(1-f0)*(sq(sq(d))*d);
+    return Brdf((1-F)*s.base*((1-s.metal)/PI)+F*(D*vis),mix(nl/PI,D*nh/max(4*vh,1.e-7),.2+.7*s.metal));
+}
+// The nodes follow the physical lights in the same storage buffer.
+float potential(uint node,vec3 pos){
+    LightData n=lights[p.counts.y+node];
+    vec3 r=max(abs(n.position.xyz-pos)-n.direction.xyz,vec3(0));
+    vec4 axes=vec4(pos.x+pos.y+pos.z,pos.x-pos.y-pos.z,pos.y-pos.x-pos.z,pos.z-pos.x-pos.y);
+    vec4 gap=max(n.power-axes,axes-n.probability);
+    float d2=max(dot(r,r),sq(max(0.,max(peak(gap.xyz),gap.w)))/3.);
+    return n.position.w/max(1.e-6,d2+.00002*dot(n.direction.xyz,n.direction.xyz));
+}
+uint selectLight(vec3 pos,float u,uint target,out float mass){
+    uint index=0u;mass=1.;
+    for(uint level=0u;level<17u;++level){
+        uvec4 node=lights[p.counts.y+index].data;
+        if(node.w!=NONE){mass=max(mass,1.e-30);return node.w;}
+        float l=potential(node.y,pos),r=potential(node.z,pos);
+        float q=clamp(l/max(l+r,1.e-30),.001,.999);
+        if(target==NONE?u<q:target<node.x){index=node.y;mass*=q;u/=q;}
+        else{index=node.z;mass*=1.-q;u=(u-q)/(1.-q);}
+    }
+    return p.counts.x; // the host rejects more than 16384 lights
+}
+vec3 directLight(Surface s,vec3 v,uint i,float prob,inout uint key,inout uint rayCount,bool misEnabled){
+    LightData lamp=lights[i];
+    uint type=lamp.data.x;bool sun=type==0u,disk=type==3u;
+    vec3 axis=lamp.direction.xyz;
+    vec3 d=sun?-axis:lamp.position.xyz-s.pos;
+    vec3 energy=lamp.power.xyz;float radius=lamp.position.w;
+    if((sun||disk)&&radius>0){
+        float phi=TAU*nextF(key);
+        float r=sqrt(nextF(key))*radius;vec3 x=tangent(axis);
+        d+=(x*cos(phi)+cross(axis,x)*sin(phi))*r;
+    }
+    float dist=max(length(d),.00001);
+    vec3 l=d/dist;float cosine=dot(s.n,l);
+    if(cosine<=0||dot(s.faceN,l)<=0)return vec3(0);
+    float pdf=1.;
+    if(sun)energy*=p.lightScale.x;
+    else{
+        float c=-dot(l,axis);
+        if(disk&&c<=.00001)return vec3(0);
+        pdf=dist*dist/max(.000001,disk?c*PI*sq(radius):1.);
+        energy/=max(pdf,.00001);
+        if(type==2u)energy*=smoothstep(lamp.power.w,lamp.direction.w,c);
+        if(peak(energy)<=0)return vec3(0);
+    }
+    if(option(1u)){
+        ++rayCount;
+        float maxT=sun?FAR:dist-max(.00025,3*bias(s.pos));
+        if(!visible(offsetPoint(s,l),l,maxT))return vec3(0);
+    }
+    Brdf br=evaluate(s,v,l);
+    float mis=misEnabled&&disk&&lamp.data.y!=NONE?balance(pdf*prob*p.control.z,br.pdf):1;
+    return br.value*energy*(cosine*mis/prob);
+}
+vec3 integrate(Ray ray,inout uint key,inout Probe outp,float centerD,out bool primary,out uint traced,out float depthHit){
+    depthHit=FAR;
+    vec3 sum=vec3(0),weight=vec3(1);
+    float prevPdf=0.;
+    bool path=p.control.x==2u;
+    uint depth=p.control.x==0u?1u:p.control.y;
+    traced=0u;primary=false;bool lens=false;
+    for(uint b=0;b<depth;++b){
+        Surface s;float dist;++traced;if(b>0)outp.moments.w+=1;
+        if(!closest(ray,s,dist)){
+            if(b==0u)return vec3(stars(ray.d));
+            float day=p.air.clock.w>0.?p.air.weather.x:1.;
+            sum+=weight*p.env.xyz*(p.lightScale.y*day*(.57+.43*ray.d.y));break;
+        }
+        vec3 v=-ray.d;
+        if(b==0u){
+            primary=true;depthHit=dist;
+            lens=uint(materials[s.material].more.w)==10u;
+            if(centerD<outp.moments.z){
+                outp.moments.z=centerD;outp.normal=vec4(s.n,dot(s.pos-p.camera.eye.xyz,p.camera.forward.xyz));
+                outp.albedo=vec4(s.base,s.rough);outp.emission=vec4(s.emit,s.metal);
+                vec3 local=pointOf(objects[s.object].inv,s.pos);
+                outp.motion=vec4(projectPrev(pointOf(objects[s.object].prev,local)),1.);
+                outp.tag.xy=uvec2(s.object+1,s.material+1);
+            }
+        }
+        vec3 emitted=b>0u&&p.air.clock.w>0.?vec3(luma(s.emit)):s.emit;
+        if(path&&b>0&&prevPdf>0&&peak(emitted)>0&&p.control.z>0u){
+            uint emitter=objects[s.object].meta.w;
+            if(emitter!=NONE&&lights[emitter].data.x==3u){
+                LightData lamp=lights[emitter];float probability;
+                selectLight(ray.o,0.,emitter,probability);
+                float c=dot(v,lamp.direction.xyz);
+                emitted*=c<=0?0:balance(prevPdf,probability*p.control.z*dist*dist/(c*PI*sq(lamp.position.w)));
+            }
+        }
+        sum+=weight*emitted;
+        for(uint i=0;i<p.counts.x;++i)sum+=weight*directLight(s,v,i,1.,key,traced,path&&b+1<depth);
+        if(p.counts.y>p.counts.x)for(uint i=0;i<p.control.z;++i){
+            float mass;uint light=selectLight(s.pos,nextF(key),NONE,mass);
+            sum+=weight*directLight(s,v,light,mass,key,traced,path&&b+1<depth)/float(p.control.z);
+        }
+        if(!path){
+            float ao=1.;
+            if(p.lightScale.z>0&&b==0u){
+                vec3 l=hemi(key,s.n);++traced;
+                if(!visible(offsetPoint(s,l),l,p.lightScale.z))ao=.23;
+            }
+            if(p.air.clock.w>0.)ao*=p.air.weather.x*diffuseReturn(p.air,s.n,s.pos);
+            sum+=weight*s.base*p.env.xyz*(p.lightScale.y*ao*(1-.6*s.metal)*(.8+.2*s.n.y));
+        }
+        if(b+1==depth)break;
+        if(!path&&(s.rough>.64||s.metal<.12))break;
+        vec3 dir;
+        bool spec=true;
+        if(path)spec=nextF(key)<.2+.7*s.metal;
+        if(spec){
+            float a=max(.002,s.rough*s.rough);
+            float u=nextF(key);
+            float phi=TAU*nextF(key);
+            float cosT=sqrt((1-u)/max(.0000001,1+(a*a-1)*u));
+            vec3 x=tangent(s.n);
+            vec3 micro=s.n*cosT+(x*cos(phi)+cross(s.n,x)*sin(phi))*sqrt(max(0.,1-cosT*cosT));
+            dir=reflect(ray.d,micro);
+        }else dir=hemi(key,s.n);
+        if(dot(dir,s.faceN)<=0||dot(dir,s.n)<=0)break;
+        if(path){
+            Brdf br=evaluate(s,v,dir);
+            if(br.pdf<1.e-8)break;
+            prevPdf=br.pdf;weight*=br.value*(dot(dir,s.n)/br.pdf);
+            if(b>=2){
+                float chance=clamp(peak(weight),.08,.94);if(nextF(key)>=chance)break;weight/=chance;
+            }
+        }else{
+            vec3 f0=mix(vec3(.04),s.base,s.metal);
+            float k=1-sat(dot(s.n,v));weight*=(f0+(1-f0)*(sq(sq(k))*k))*(.73*(1-s.rough));
+        }
+        ray=Ray(offsetPoint(s,dir),dir);
+    }
+    if(p.air.clock.w>0.&&!lens)sum=vec3(luma(sum));
+    return any(isnan(sum))||any(isinf(sum))?vec3(0):max(sum,vec3(0));
+}
+void main(){
+    uint id=work.first+gl_GlobalInvocationID.x;if(id>=work.end)return;
+    uint cell=id/p.grid.z,k=id%p.grid.z;
+    Probe f;
+    if(work.startPath==0u){
+        f.radiance=f.normal=f.albedo=f.emission=vec4(0);f.motion=vec4(0,0,0,1);f.tag=uvec4(0);
+        f.moments=vec4(0,0,1.e8,0);
+    }else{f=probes[id];if(f.moments.w<0)return;}
+    uint base=hash32(cell*131u+k*4327u+p.seeds.y+p.seeds.z*0x568fu);
+    for(uint j=work.startPath;j<work.endPath;++j){
+        uint key=hash32(base+j*1103u);
+        vec2 offset=vec2(.5);
+        if(p.grid.w>1u)offset=fract(vec2(randomFloat(base+81u),randomFloat(base+117u))+float(j)*vec2(.75487767,.5698403));
+        vec2 uv=sampleUV(k,offset);
+        bool hit;uint traces;
+        Ray ray=sensor(pixel(cell)+uv);float depth;
+        vec3 c=integrate(ray,key,f,dot(uv-.5,uv-.5),hit,traces,depth);
+        if(p.air.clock.w>0.)c=atmosphere(p.air,ray.o,ray.d,depth,c,p.camera.up.w/float(p.grid.y),
+            p.lightScale.y,option(1u)?sat(p.air.terrain.w*p.lightScale.x):0.,traces);
+        f.radiance+=vec4(c,hit?1:0);
+        f.tag.z+=traces;f.tag.w++;
+        if(p.lightScale.w>0){
+            float value=luma(c),delta=value-f.moments.x;
+            f.moments.x+=delta/f.tag.w;f.moments.y+=delta*(value-f.moments.x);
+            if(f.tag.w>=8u&&f.moments.y<sq(p.lightScale.w*(.02+f.moments.x))*f.tag.w*(f.tag.w-1u)){
+                f.moments.w=-1-f.moments.w;break;
+            }
+        }
+    }
+    probes[id]=f;
+}

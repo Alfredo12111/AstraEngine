@@ -1,0 +1,13 @@
+{
+  "format": "astra.settings",
+  "version": 1,
+  "scene": "rt64",
+  "preset": "winter",
+  "render": {
+    "quality": "fine",
+    "spp": 4,
+    "adaptive": true,
+    "targetMs": 27,
+    "minSamples": 2
+  }
+}

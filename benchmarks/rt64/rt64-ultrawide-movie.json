@@ -1,0 +1,27 @@
+{
+  "file": "rt64-ultrawide.mp4",
+  "bytes": 516948409,
+  "width": 3440,
+  "height": 1440,
+  "codec": "h264",
+  "pixelFormat": "yuv420p",
+  "frames": 2880,
+  "fps": 24,
+  "seconds": 120,
+  "audio": false,
+  "exactLoopCellsCompared": 110080,
+  "firstFrameRGB": {
+    "ssim": 0.999457,
+    "psnrDb": 45.783601
+  },
+  "stepMeanAbsoluteLumaDifference215x90": {
+    "first": 0.509250645994832,
+    "median": 0.46583979328165376,
+    "p95": 0.5491472868217054,
+    "maximum": 0.6934366925064599,
+    "last": 0.4911111111111111,
+    "wrap": 0.6780361757105943
+  },
+  "encodingSeconds": 175.8,
+  "rendererAndReadbackSeconds": 7.6
+}
