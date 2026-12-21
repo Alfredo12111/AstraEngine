@@ -114,6 +114,9 @@ public partial class App : Application
                 var args = await Read<string[]>(server, timeout.Token);
                 if (args.All(a => a != null))
                 {
+                    // The inbound timeout covers the message only. A cold launch or
+                    // a graceful stop can take longer than five seconds.
+                    timeout.CancelAfter(Timeout.InfiniteTimeSpan);
                     Reply response;
                     try { response = new Reply(0, await window.Command(args)); }
                     catch (Exception error) { response = new Reply(1, error.Message); }

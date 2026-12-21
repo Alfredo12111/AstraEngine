@@ -34,7 +34,24 @@ with tempfile.TemporaryDirectory(prefix='Astra cli ') as folder:
               'render':{'width':300,'height':168,'glyphWidth':6,'glyphHeight':12,
                         'backend':'cpu','quality':'performance','seed':54}}
     write(config, settings)
-    run('render','--config',config,'--metadata','--output',a,'--save-scene',project)
+    # Saved projects use relative asset paths. Windows runners may install the
+    # engine on D: and use C: for TEMP. Stage a portable fixture, then save into
+    # a *different* directory to exercise the serializer's path rebasing.
+    fixture = tmp/'starter'
+    (fixture/'scenes').mkdir(parents=True)
+    (fixture/'assets/models').mkdir(parents=True)
+    model = fixture/'assets/models/crystal.gltf'
+    entry = fixture/'scenes/resonance.json'
+    shutil.copyfile(DATA/'assets/models/crystal.gltf',model)
+    shutil.copyfile(DATA/'scenes/resonance.json',entry)
+    if DATA.drive.lower() != tmp.drive.lower():
+        cross = tmp/'other-drive.json'
+        clash = run('render','--config',config,'--output',tmp/'cross.png','--save-scene',cross,fail=True)
+        assert b'same volume' in clash.stderr and not cross.exists(), clash.stderr
+    run('render','--config',config,'--scene',entry,'--metadata','--output',a,'--save-scene',project)
+    saved = json.loads(project.read_bytes())
+    files = [Path(item['file']) for item in saved['assets'] if 'file' in item]
+    assert len(files)==1 and not files[0].is_absolute() and (project.parent/files[0]).samefile(model)
     report=json.loads(a.with_suffix('.grid.json').read_bytes())
     assert report['columns']==50 and report['rows']==14
     run('render','--backend','cpu','--scene',project,'--output',b)

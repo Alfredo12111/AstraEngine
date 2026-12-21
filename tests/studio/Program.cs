@@ -156,7 +156,51 @@ internal static partial class Program
             await Reject(() => packages.Import(broken, default));
         }
         Require(!File.Exists(Path.Combine(store.Paths.Home, "escaped.obj")), "Extracted beyond staging");
-        Say("Package install, duplicate, removal, tamper and invalid path checks passed");
+        string unpacked = Path.Combine(store.Paths.Home, "New package");
+        ZipFile.ExtractToDirectory(example, unpacked);
+        string manifest = Path.Combine(unpacked, "manifest.json");
+        string json = File.ReadAllText(manifest);
+        string project = Path.Combine(unpacked, "scene.json");
+        string sceneJson = File.ReadAllText(project);
+        string mesh = Path.Combine(unpacked, "assets", "crystal.gltf");
+        void EditHeader(string key, int value)
+        {
+            var doc = System.Text.Json.Nodes.JsonNode.Parse(json)!.AsObject();
+            doc[key] = value;
+            File.WriteAllText(manifest, doc.ToJsonString());
+        }
+        foreach (var key in new[] { "engine", "version", "unknown" })
+        {
+            EditHeader(key, 999);
+            await Reject(() => packages.Import(manifest, default));
+        }
+        File.WriteAllText(manifest, json);
+        foreach (string invalid in new[] { "{}", "null", """{"format":"astra.scene","version":1,"assets":{}}""",
+            """{"format":"astra.scene","version":1,"assets":[{"file":42}]}""" })
+        {
+            File.WriteAllText(project, invalid);
+            await Reject(() => packages.Import(manifest, default));
+        }
+        File.WriteAllText(project, sceneJson);
+        string source = File.ReadAllText(mesh);
+        File.Delete(mesh);
+        await Reject(() => packages.Import(manifest, default));
+        File.WriteAllText(mesh, """{"buffers":[{"uri":"absent.bin"}]}""");
+        await Reject(() => packages.Import(manifest, default));
+        File.WriteAllText(mesh, source);
+        using (var cancel = new CancellationTokenSource())
+        {
+            cancel.Cancel();
+            try { await packages.Import(manifest, cancel.Token); throw new Exception("Cancelled package installed"); }
+            catch (OperationCanceledException) { }
+        }
+        Require(!Directory.EnumerateDirectories(store.Paths.Home, "staging-*").Any() &&
+            catalog.Discover().Count == 2 && renderer.Current == null, "A failed import left state behind");
+        var fromFolder = await packages.Import(manifest, default);
+        Require(fromFolder.Id == good.Id && catalog.Discover().Count == 3, "Folder install after rejection");
+        packages.Remove(fromFolder);
+        Require(File.Exists(mesh) && catalog.Discover().Count == 2, "Removed original project");
+        Say("Archive and folder install, version checks, missing models, cancellation and import recovery passed");
     }
     private static RenderPlan Hidden(Scene scene)
     {

@@ -2,7 +2,7 @@
 
 **A desktop library for live, three-dimensional ASCII art.** Explore a rotating orbital habitat or cross the snow toward a Soviet radio observatory. Choose a camera, move through the scene or let it play behind your Windows desktop icons.
 
-[**Download Astra for Windows x64**](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Windows-x64.zip) · [Release notes and checksums](https://github.com/Alfredo12111/AstraEngine/releases/tag/v2.0.0) · [Download the still gallery](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Gallery.zip)
+[**Download Astra for Windows x64**](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Windows-x64.zip) · [Release notes and checksums](https://github.com/Alfredo12111/AstraEngine/releases/tag/v2.0.0) · [Download the still gallery](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Gallery.zip) · [Camera and export guide](docs/TOUR.md)
 
 ![Astra’s library showing the mechanical decks and spindle inside Meridian](docs/images/library.png)
 

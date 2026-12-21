@@ -62,6 +62,14 @@ You can replace `.\launch.ps1` with `.\ascii-render.exe` for native subcommands.
 
 The renderer selects a compatible Vulkan ray-query device or falls back to its multithreaded CPU tracer. The latter works headlessly. For a lighter native preview try `.\launch.ps1 desktop --config presets/performance.json` or `.\launch.ps1 quiet`. Windows desktop viewing requires working graphics drivers. Windows can encode standard H.264 through Media Foundation. The other codecs need FFmpeg. The application works offline.
 
+## Exporting video from the app
+
+Open **Export**, choose a movie format and select **Render preview** to inspect the first frame. Set the duration and frame rate before saving the movie. [Encoding and loop options](DESKTOP.md#export-and-capture)
+
+![RT-64 video settings with a freshly rendered preview](images/video.png)
+
 ## More to explore
 
 Open the editable [Resonance project](../scenes/resonance.json) to inspect a glTF model, hierarchical motion and a camera path. The Studio and Mirror fixtures isolate lighting and reflection. The [scene guide](SCENES.md) covers the native format and [scene packages](PACKAGES.md) explains how to install one in the library.
+
+![The imported Resonance scene in the library](images/imported.png)

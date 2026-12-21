@@ -73,7 +73,7 @@ def shared_files():
             'wallpaper/meridian-*.grid.json', 'gallery/rt64/*.png', 'gallery/rt64/*.txt',
             'gallery/rt64/*.grid.json', 'wallpaper/rt64/*.png', 'wallpaper/rt64/*.txt',
             'wallpaper/rt64/*.ans', 'wallpaper/rt64/*.grid.json', 'benchmarks/rt64/*.json',
-            'benchmarks/rt64/frames/index.json','benchmarks/rt64/frames/*.png',
+            'benchmarks/studio/*.json', 'benchmarks/rt64/frames/index.json','benchmarks/rt64/frames/*.png',
             'benchmarks/rt64/frames/*.grid.json','benchmarks/rt64/frames/*.txt')
     if sum(PurePosixPath(key).parent == PurePosixPath('gallery') and key.endswith('.png') for key in docs) != 9:
         raise ValueError('Generate all nine reference frames with tools/art.py --gallery first.')

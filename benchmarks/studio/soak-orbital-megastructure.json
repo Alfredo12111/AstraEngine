@@ -1,0 +1,352 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 18,
+  "checkpoints": [
+    {
+      "activeInstances": 2381,
+      "elapsedMs": 236.1342,
+      "frame": 1,
+      "peakWorkingBytes": 267112448,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 6e-06,
+      "tier": 0,
+      "workingBytes": 267112448
+    },
+    {
+      "activeInstances": 2373,
+      "elapsedMs": 30018.2368,
+      "frame": 538,
+      "peakWorkingBytes": 274337792,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 29.89842580000001,
+      "tier": 0,
+      "workingBytes": 274321408
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 60017.2273,
+      "frame": 1078,
+      "peakWorkingBytes": 274337792,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 59.89844480000005,
+      "tier": 0,
+      "workingBytes": 274264064
+    },
+    {
+      "activeInstances": 2380,
+      "elapsedMs": 90017.8343,
+      "frame": 1618,
+      "peakWorkingBytes": 274337792,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 89.89833959999996,
+      "tier": 0,
+      "workingBytes": 274333696
+    },
+    {
+      "activeInstances": 2372,
+      "elapsedMs": 120017.8546,
+      "frame": 2158,
+      "peakWorkingBytes": 274378752,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 119.89810649999991,
+      "tier": 0,
+      "workingBytes": 274378752
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 150020.3262,
+      "frame": 2697,
+      "peakWorkingBytes": 274526208,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 149.90253090000004,
+      "tier": 0,
+      "workingBytes": 274526208
+    },
+    {
+      "activeInstances": 2380,
+      "elapsedMs": 180021.2102,
+      "frame": 3237,
+      "peakWorkingBytes": 274620416,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 179.9023360000001,
+      "tier": 0,
+      "workingBytes": 274620416
+    },
+    {
+      "activeInstances": 2374,
+      "elapsedMs": 210021.9821,
+      "frame": 3777,
+      "peakWorkingBytes": 274726912,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 209.9025994,
+      "tier": 0,
+      "workingBytes": 274726912
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 240025.6967,
+      "frame": 4317,
+      "peakWorkingBytes": 274739200,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 239.9023946000001,
+      "tier": 0,
+      "workingBytes": 274739200
+    },
+    {
+      "activeInstances": 2379,
+      "elapsedMs": 270033.9398,
+      "frame": 4857,
+      "peakWorkingBytes": 274751488,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 269.90264860000053,
+      "tier": 0,
+      "workingBytes": 274751488
+    },
+    {
+      "activeInstances": 2376,
+      "elapsedMs": 300026.9482,
+      "frame": 5397,
+      "peakWorkingBytes": 275066880,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 299.9023215000004,
+      "tier": 0,
+      "workingBytes": 275066880
+    },
+    {
+      "activeInstances": 2377,
+      "elapsedMs": 330028.7224,
+      "frame": 5937,
+      "peakWorkingBytes": 275120128,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 329.90260240000026,
+      "tier": 0,
+      "workingBytes": 275120128
+    },
+    {
+      "activeInstances": 2377,
+      "elapsedMs": 360045.741,
+      "frame": 6476,
+      "peakWorkingBytes": 275161088,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 359.9117130000008,
+      "tier": 0,
+      "workingBytes": 275161088
+    },
+    {
+      "activeInstances": 2376,
+      "elapsedMs": 390046.5185,
+      "frame": 7016,
+      "peakWorkingBytes": 275165184,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 389.91151330000093,
+      "tier": 0,
+      "workingBytes": 275165184
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 420046.153,
+      "frame": 7556,
+      "peakWorkingBytes": 275165184,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 419.911510600001,
+      "tier": 0,
+      "workingBytes": 275140608
+    },
+    {
+      "activeInstances": 2376,
+      "elapsedMs": 450034.858,
+      "frame": 8096,
+      "peakWorkingBytes": 275165184,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 449.911921000001,
+      "tier": 0,
+      "workingBytes": 275140608
+    },
+    {
+      "activeInstances": 2377,
+      "elapsedMs": 480045.9939,
+      "frame": 8636,
+      "peakWorkingBytes": 275288064,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 479.9116509000012,
+      "tier": 0,
+      "workingBytes": 275288064
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 510045.7578,
+      "frame": 9176,
+      "peakWorkingBytes": 275296256,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 509.91138740000133,
+      "tier": 0,
+      "workingBytes": 275296256
+    },
+    {
+      "activeInstances": 2374,
+      "elapsedMs": 540046.4769,
+      "frame": 9716,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 539.911433200002,
+      "tier": 0,
+      "workingBytes": 262017024
+    },
+    {
+      "activeInstances": 2377,
+      "elapsedMs": 570033.4672,
+      "frame": 10256,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 569.9115897000014,
+      "tier": 0,
+      "workingBytes": 262021120
+    },
+    {
+      "activeInstances": 2381,
+      "elapsedMs": 600045.8354,
+      "frame": 10796,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 599.9114847000014,
+      "tier": 0,
+      "workingBytes": 262078464
+    },
+    {
+      "activeInstances": 2373,
+      "elapsedMs": 630035.3234,
+      "frame": 11336,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 629.9116878000008,
+      "tier": 0,
+      "workingBytes": 262103040
+    },
+    {
+      "activeInstances": 2377,
+      "elapsedMs": 660033.8973,
+      "frame": 11876,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 659.9114614999997,
+      "tier": 0,
+      "workingBytes": 262103040
+    },
+    {
+      "activeInstances": 2380,
+      "elapsedMs": 690034.0754,
+      "frame": 12416,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 689.9115887999986,
+      "tier": 0,
+      "workingBytes": 262291456
+    },
+    {
+      "activeInstances": 2372,
+      "elapsedMs": 720028.8445,
+      "frame": 12955,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 719.8951590999983,
+      "tier": 0,
+      "workingBytes": 262299648
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 750029.1259,
+      "frame": 13495,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 749.8954802999979,
+      "tier": 0,
+      "workingBytes": 262311936
+    },
+    {
+      "activeInstances": 2380,
+      "elapsedMs": 780029.8994,
+      "frame": 14035,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 779.895661799998,
+      "tier": 0,
+      "workingBytes": 262328320
+    },
+    {
+      "activeInstances": 2373,
+      "elapsedMs": 810029.5246,
+      "frame": 14575,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 809.8956343999993,
+      "tier": 0,
+      "workingBytes": 262344704
+    },
+    {
+      "activeInstances": 2378,
+      "elapsedMs": 840017.2976,
+      "frame": 15115,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 839.8955256999983,
+      "tier": 0,
+      "workingBytes": 262361088
+    },
+    {
+      "activeInstances": 2379,
+      "elapsedMs": 870018.1411,
+      "frame": 15655,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 869.8951637999983,
+      "tier": 0,
+      "workingBytes": 262369280
+    },
+    {
+      "activeInstances": 2375,
+      "elapsedMs": 900034.0388,
+      "frame": 16194,
+      "peakWorkingBytes": 275300352,
+      "rendererBytes": 45246896,
+      "simulationSeconds": 899.9044838999994,
+      "tier": 0,
+      "workingBytes": 262369280
+    }
+  ],
+  "columns": 228,
+  "elapsedMs": 900308.4334,
+  "firstPresentationMs": 236.1342,
+  "format": "astra.presentation",
+  "frames": 16198,
+  "height": 900,
+  "hidden": true,
+  "intervalMs": {
+    "max": 135.0277,
+    "mean": 55.5695121865352,
+    "median": 56.3254,
+    "p95": 66.986205
+  },
+  "lastTier": 0,
+  "presentFPS": 17.995479187278264,
+  "presentMs": {
+    "max": 92.1515,
+    "mean": 0.3895976158122307,
+    "median": 0.2904,
+    "p95": 0.8909049999999992
+  },
+  "preset": "inside-ring",
+  "quality": "quality",
+  "renderMs": {
+    "max": 36.9984,
+    "mean": 5.08894340333538,
+    "median": 2.84685,
+    "p95": 14.55647
+  },
+  "rows": 75,
+  "samples": 16190,
+  "scene": "Meridian / Orbital Megastructure",
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 1600
+}

@@ -52,6 +52,7 @@ internal sealed class Packages(Store store, Catalog catalog, Renderer renderer)
         Check.That(Check.Id(doc!.Id), "Invalid package ID.");
         Check.Text(doc.Title, 64); Check.Text(doc.Subtitle, 96); Check.Text(doc.Description, 480);
         Check.Text(doc.Author, 96); Check.Text(doc.Revision, 32);
+        if (doc.License != "") Check.Text(doc.License, 160);
         Check.Range(doc.Seconds, 1, 3600);
         if (doc.Entry != "") Check.That(Check.Key(doc.Entry), "Invalid entry camera.");
         if (doc.Wallpaper != "") Check.That(Check.Key(doc.Wallpaper), "Invalid wallpaper camera.");
@@ -78,7 +79,12 @@ internal sealed class Packages(Store store, Catalog catalog, Renderer renderer)
             Check.That(Regex.IsMatch(part, @"\A[a-zA-Z0-9_-][a-zA-Z0-9_.-]{0,71}\z") &&
                 !part.EndsWith('.') && !Check.Reserved(part), "Use simple relative file names in a scene package.");
             path = Path.Combine(path, part);
-            if (existing) NoLink(path);
+            if (existing)
+            {
+                if (!File.Exists(path) && !Directory.Exists(path))
+                    throw new InvalidDataException($"The package is missing {name}.");
+                NoLink(path);
+            }
         }
         return path;
     }
@@ -166,23 +172,33 @@ internal sealed class Packages(Store store, Catalog catalog, Renderer renderer)
     private static void VerifyProject(string directory)
     {
         var scene = Store.Read<JsonElement>(Local(directory, "scene.json", true), MaxScene);
-        Check.That(scene.GetProperty("format").GetString() == "astra.scene" && scene.GetProperty("version").GetInt32() == 1,
+        Check.That(scene.ValueKind == JsonValueKind.Object &&
+            scene.TryGetProperty("format", out var format) && format.ValueKind == JsonValueKind.String &&
+            format.GetString() == "astra.scene" && scene.TryGetProperty("version", out var version) &&
+            version.ValueKind == JsonValueKind.Number && version.TryGetInt32(out int number) && number == 1,
             "A package must contain a version 1 Astra scene.");
         if (!scene.TryGetProperty("assets", out var assets)) return;
-        Check.That(assets.GetArrayLength() <= 256, "Too many authored assets.");
+        Check.That(assets.ValueKind == JsonValueKind.Array && assets.GetArrayLength() <= 256,
+            "Use an array of up to 256 assets in scene.json.");
         foreach (var asset in assets.EnumerateArray())
         {
+            Check.That(asset.ValueKind == JsonValueKind.Object, "An asset in scene.json is incomplete.");
             if (!asset.TryGetProperty("file", out var property)) continue;
+            Check.That(property.ValueKind == JsonValueKind.String, "An asset file name must be a string.");
             string name = property.GetString() ?? "";
             Check.That(Allowed(name) && name.StartsWith("assets/", StringComparison.Ordinal), "Models must be under assets/.");
             string model = Local(directory, name, true);
             Check.That(File.Exists(model), "A model referenced by this scene is missing.");
             if (!name.EndsWith(".gltf", StringComparison.OrdinalIgnoreCase)) continue;
             var gltf = Store.Read<JsonElement>(model, 16 * 1024 * 1024);
+            Check.That(gltf.ValueKind == JsonValueKind.Object, $"Invalid model in {name}.");
             if (!gltf.TryGetProperty("buffers", out var buffers)) continue;
+            Check.That(buffers.ValueKind == JsonValueKind.Array, $"Invalid buffers in {name}.");
             foreach (var buffer in buffers.EnumerateArray())
             {
+                Check.That(buffer.ValueKind == JsonValueKind.Object, $"Missing buffer details in {name}.");
                 if (!buffer.TryGetProperty("uri", out var uri)) continue;
+                Check.That(uri.ValueKind == JsonValueKind.String, $"Invalid buffer path in {name}.");
                 string value = uri.GetString() ?? "";
                 if (value.StartsWith("data:", StringComparison.Ordinal)) continue;
                 Check.That(value.EndsWith(".bin", StringComparison.OrdinalIgnoreCase) &&

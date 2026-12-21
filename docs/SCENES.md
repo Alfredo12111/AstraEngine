@@ -12,7 +12,11 @@ Outdoor materials can use a procedural `finish`. The values in order from 0 thro
 
 ## Add a scene to the library
 
-A card is data. Both viewers and `ascii-render library` use [the same index](../assets/library/index.json). This example uses the bundled Resonance project. Run it in a working copy if you want to keep the shipped catalogue intact.
+For your own projects use [a scene package](PACKAGES.md). The app checks the model, installs an independent copy and renders its previews. Drag the bundled Resonance archive into Astra to try it.
+
+### Bundling a built-in project from source
+
+Both native frontends, the Windows library and `ascii-render library` share the [built-in index](../assets/library/index.json). The native chooser needs a grid. The desktop app also needs a scene descriptor and a plate per camera. Work in a separate source checkout. These steps use the bundled Resonance project.
 
 First, render a preview with the same camera the project opens on. The file type selects the grid writer. This command makes a 512×160 character frame.
 
@@ -37,7 +41,7 @@ Append this object to the `scenes` array in `assets/library/index.json`.
 
 The ID resolves to `scenes/resonance.json`. Use a unique lower-case ID with letters, numbers, hyphens or underscores. Point `entry` to the initial view and give the project the same `preset`, or put that path first. The library's Wallpaper button uses `wallpaper`. Keep `seconds` in step with its period. The thumbnail is a local grid filename in the index directory. Use the bundled font and keep its rendered extent at or below 4096×2304.
 
-In a source checkout, run the build again to copy the changed assets into its runtime folder. In an extracted package, restart the viewer. Check `.\launch.ps1 library` and `.\launch.ps1 views --scene resonance`, then preview the new card with **B**. The package verifier exercises this process in a temporary folder with a fresh scene ID. It also checks both installed cameras on every card.
+From the source checkout, run `python tools/preview_library.py --scene resonance --backend auto` with a matching native release build. It generates all the camera previews and the opening motion sample. The optional `highlights` list on a card controls which camera IDs appear under the picture. For new JSON projects, build the native target once to copy the project and models before running the preview tool. Rebuild it afterwards to copy the completed previews. Restart the app. Check `.\launch.ps1 library` and `.\launch.ps1 views --scene resonance`, then preview the new card with **B**. The package verifier exercises this process in a temporary folder with a fresh scene ID. It also checks both installed cameras on every card.
 
 ## Project layout
 
@@ -101,7 +105,7 @@ Try [the included example](../scenes/dial.json) with `ascii-render desktop --sce
 - Group `animation` supports `axis`, `degreesPerSecond`, `swingDegrees`, `travel`, `offset` and `cyclesPerMinute`. Use integer `loopTurns` and `loopSwingDegrees` for a periodic version. Alternately use `seconds` with `keyframes` containing strictly increasing `phase` values in [0,1), translation, rotation and scale. The final key wraps to the first.
 - Each `lights` entry has a `type` of `sun`, `point`, `spot` or `disk`, plus RGB `power` and the appropriate `position`, `direction`, `radius` and optional `parent`. JSON direction points **along** emitted light. The CLI `--sun` instead specifies a vector toward the source. Spot cone `inner` and `outer` are cosines, with inner greater than outer. Disks need positive radius. `emitter` identifies a corresponding mesh instance for explicit light sampling.
 - A `bookmarks` entry stores a single camera. A `paths` entry adds `id`, `title`, `seconds`, `closed` and an array of `keys`. Each camera uses `eye`, `target`, optional `up`, vertical `fov` and optional `ortho` view height. Keep the viewing and up directions independent. Keep paths clear of moving geometry. The inspector checks a finite set of moving poses and intervening path segments. Free flight deliberately permits inspection inside assemblies.
-- The editor writes ID-keyed `edits` maps for materials, lights, groups and objects. A saved scene keeps procedural parameters and external model references. Use separate names for edits to avoid losing earlier project versions. If an edit no longer resolves after a topology change, repair that ID or remove the stale entry. Saving an imported project on the same volume allows relative file paths.
+- The editor writes ID-keyed `edits` maps for materials, lights, groups and objects. A saved scene keeps procedural parameters and external model references. Use separate names for edits to avoid losing earlier project versions. If an edit no longer resolves after a topology change, repair that ID or remove the stale entry. Save scene JSON on the same drive as its external models so their paths stay relative. To move across drives, copy the project folder with its assets. Rendered images and movies can be exported to any writable drive.
 
 The parser bounds collection sizes, including 1,024 assets, 16,384 groups, 65,000 instances, 4,096 lights, 128 paths and 256 bookmarks. Further geometry and memory limits apply during compilation. See `engine/scene/project.cpp` and `engine/scene/json_tools.hpp` for the exact reader and writer.
 

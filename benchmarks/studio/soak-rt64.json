@@ -1,0 +1,352 @@
+{
+  "backend": "NVIDIA GeForce RTX 5060 Ti / Vulkan ray query",
+  "cap": 18,
+  "checkpoints": [
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 259.0962,
+      "frame": 1,
+      "peakWorkingBytes": 457232384,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 4.9e-06,
+      "tier": 0,
+      "workingBytes": 457232384
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 30045.1141,
+      "frame": 538,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 29.89802829999997,
+      "tier": 0,
+      "workingBytes": 424419328
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 60045.5909,
+      "frame": 1078,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 59.89805809999993,
+      "tier": 0,
+      "workingBytes": 378634240
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 90044.759,
+      "frame": 1618,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 89.89801029999981,
+      "tier": 0,
+      "workingBytes": 350691328
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 120043.2725,
+      "frame": 2158,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 119.89825559999987,
+      "tier": 0,
+      "workingBytes": 350736384
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 150043.4432,
+      "frame": 2697,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 149.8847666999999,
+      "tier": 0,
+      "workingBytes": 350720000
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 180043.1916,
+      "frame": 3237,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 179.88449030000015,
+      "tier": 0,
+      "workingBytes": 350744576
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 210043.7534,
+      "frame": 3777,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 209.88472300000006,
+      "tier": 0,
+      "workingBytes": 350781440
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 240034.1503,
+      "frame": 4316,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 239.87523939999997,
+      "tier": 0,
+      "workingBytes": 350785536
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 270035.0128,
+      "frame": 4856,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 269.8755169000006,
+      "tier": 0,
+      "workingBytes": 350789632
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 300034.8276,
+      "frame": 5396,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 299.87551690000095,
+      "tier": 0,
+      "workingBytes": 351227904
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 330034.5895,
+      "frame": 5936,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 329.87530910000135,
+      "tier": 0,
+      "workingBytes": 351383552
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 360033.762,
+      "frame": 6476,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 359.8751500000009,
+      "tier": 0,
+      "workingBytes": 351424512
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 390019.2377,
+      "frame": 7015,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 389.8605283000005,
+      "tier": 0,
+      "workingBytes": 351436800
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 420021.6043,
+      "frame": 7555,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 419.8602514000001,
+      "tier": 0,
+      "workingBytes": 351399936
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 450025.0975,
+      "frame": 8095,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 449.86102900000054,
+      "tier": 0,
+      "workingBytes": 351420416
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 480020.8344,
+      "frame": 8635,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 479.86031720000085,
+      "tier": 0,
+      "workingBytes": 351567872
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 510020.2003,
+      "frame": 9175,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 509.86042170000064,
+      "tier": 0,
+      "workingBytes": 351576064
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 540029.3302,
+      "frame": 9714,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 539.869787000002,
+      "tier": 0,
+      "workingBytes": 350420992
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 570028.7769,
+      "frame": 10254,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 569.8694099000003,
+      "tier": 0,
+      "workingBytes": 350437376
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 600029.3536,
+      "frame": 10794,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 599.8694484000005,
+      "tier": 0,
+      "workingBytes": 350482432
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 630068.0067,
+      "frame": 11333,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 629.8784966000012,
+      "tier": 0,
+      "workingBytes": 350519296
+    },
+    {
+      "activeInstances": 24294,
+      "elapsedMs": 660045.0237,
+      "frame": 11869,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 659.8612277000015,
+      "tier": 0,
+      "workingBytes": 187392000
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 690045.755,
+      "frame": 12409,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 689.8614781000007,
+      "tier": 0,
+      "workingBytes": 177401856
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 720012.0975,
+      "frame": 12947,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 719.8150354999993,
+      "tier": 0,
+      "workingBytes": 152776704
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 750011.9822,
+      "frame": 13487,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 749.815128,
+      "tier": 0,
+      "workingBytes": 152784896
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 780012.6963,
+      "frame": 14027,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 779.8150982000005,
+      "tier": 0,
+      "workingBytes": 152829952
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 810032.016,
+      "frame": 14566,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 809.824222200001,
+      "tier": 0,
+      "workingBytes": 105807872
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 840029.1951,
+      "frame": 15106,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 839.8238889000005,
+      "tier": 0,
+      "workingBytes": 105803776
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 870028.377,
+      "frame": 15646,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 869.8239313000008,
+      "tier": 0,
+      "workingBytes": 105820160
+    },
+    {
+      "activeInstances": 24267,
+      "elapsedMs": 900016.5928,
+      "frame": 16185,
+      "peakWorkingBytes": 461443072,
+      "rendererBytes": 216143024,
+      "simulationSeconds": 899.811218000001,
+      "tier": 0,
+      "workingBytes": 106242048
+    }
+  ],
+  "columns": 320,
+  "elapsedMs": 900286.2587,
+  "firstPresentationMs": 259.0961,
+  "format": "astra.presentation",
+  "frames": 16189,
+  "height": 900,
+  "hidden": true,
+  "intervalMs": {
+    "max": 169.4392,
+    "mean": 55.59768532847152,
+    "median": 57.763,
+    "p95": 66.7156
+  },
+  "lastTier": 0,
+  "presentFPS": 17.98636029705181,
+  "presentMs": {
+    "max": 54.8612,
+    "mean": 0.39516501452320585,
+    "median": 0.2995,
+    "p95": 0.9263
+  },
+  "preset": "winter",
+  "quality": "fine",
+  "renderMs": {
+    "max": 95.2828,
+    "mean": 10.681921729188494,
+    "median": 8.7596,
+    "p95": 20.1609
+  },
+  "rows": 100,
+  "samples": 16181,
+  "scene": "RT-64 / Soviet Brutalist Observatory",
+  "swapchain": "Vulkan",
+  "version": 1,
+  "warmup": 8,
+  "width": 1600
+}

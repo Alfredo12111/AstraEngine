@@ -24,6 +24,21 @@ function Get-AstraState {
     if ($null -eq $state -or $state.app -ne $main.Id) { throw 'Incorrect instance' }
     return $state
 }
+function Open-AstraFixture {
+    $instance=Start-Process -FilePath $exe -ArgumentList '--minimized' -WindowStyle Hidden -PassThru
+    if (!$instance.WaitForInputIdle(20000)) {
+        if (!$instance.HasExited) {$instance.Kill()}
+        throw 'Could not reach message loop'
+    }
+    return $instance
+}
+function Close-AstraFixture {
+    $null=Invoke-AstraCommand '--quit'
+    if (!$main.WaitForExit(12000) -or $main.ExitCode -ne 0) { throw "Main exit $($main.ExitCode)" }
+}
+function Assert-AstraChildClosed([int]$Renderer) {
+    if (Get-Process -Id $Renderer -ErrorAction SilentlyContinue) { throw "Renderer $Renderer is still running" }
+}
 function Wait-AstraPhase([string]$Phase) {
     $watch=[System.Diagnostics.Stopwatch]::StartNew()
     do {
@@ -39,8 +54,7 @@ try {
     if ($list.Count -ne 2 -or $list[0].cameras.Count -ne 6 -or $list[1].cameras.Count -ne 30) { throw 'Wrong scenes returned' }
     Write-Output "Listed $($list[0].title) and $($list[1].title)"
     $timer=[System.Diagnostics.Stopwatch]::StartNew()
-    $main=Start-Process -FilePath $exe -ArgumentList '--minimized' -WindowStyle Hidden -PassThru
-    if (!$main.WaitForInputIdle(20000)) { throw 'Could not reach message loop' }
+    $main=Open-AstraFixture
     $initial=Get-AstraState
     Write-Output "Responded within $($timer.ElapsedMilliseconds) ms including second process / $($initial | ConvertTo-Json -Compress)"
     if (!$initial.minimized -or $initial.renderer -or $initial.scene -ne 'orbital-megastructure') { throw 'Unexpected state on launch' }
@@ -64,12 +78,40 @@ try {
         $state=Wait-AstraPhase 'Paused'
         $null=Invoke-AstraCommand '--resume'
         $state=Wait-AstraPhase 'Wallpaper'
+        $null=Invoke-AstraCommand '--restart'
+        $restarted=Wait-AstraPhase 'Wallpaper'
+        if ($restarted.active -ne 'rt64' -or $restarted.renderer -eq $state.renderer) {throw 'Restart did not replace RT-64'}
+        Assert-AstraChildClosed $state.renderer
+        $null=Invoke-AstraCommand '--scene orbital-megastructure --camera exterior --wallpaper --minimized'
+        $changed=Wait-AstraPhase 'Wallpaper'
+        if ($changed.active -ne 'orbital-megastructure' -or $changed.camera -ne 'exterior') { throw 'Switch did not select Meridian exterior' }
+        Assert-AstraChildClosed $restarted.renderer
+        Close-AstraFixture
+        Assert-AstraChildClosed $changed.renderer
+        $path=Join-Path $run 'preferences.json'
+        $saved=Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+        if ($saved.restoreWallpaper -or $saved.lastWallpaper -ne $changed.active) { throw 'Unexpected default wallpaper behavior' }
+        $main=Open-AstraFixture
+        $after=Get-AstraState
+        if ($after.renderer -or $after.scene -ne $changed.active) { throw 'Wallpaper was restored without opt-in or recent scene was lost' }
+        Close-AstraFixture
+        $saved.restoreWallpaper=$true
+        [System.IO.File]::WriteAllText($path, ($saved | ConvertTo-Json -Depth 8))
+        $main=Open-AstraFixture
+        $restored=Wait-AstraPhase 'Wallpaper'
+        if ($restored.active -ne $changed.active -or $restored.camera -ne $changed.camera) {throw 'Previous wallpaper was not restored' }
         $null=Invoke-AstraCommand '--stop'
         if ((Get-AstraState).renderer) { throw 'Leaked renderer' }
-        if (Get-Process -Id $state.renderer -ErrorAction SilentlyContinue) { throw 'Leaked child' }
+        Assert-AstraChildClosed $restored.renderer
+        Close-AstraFixture
+        $stopped=Get-Content -Raw -LiteralPath $path | ConvertFrom-Json
+        if (!$stopped.restoreWallpaper -or $stopped.lastWallpaper) {throw 'Explicit stop should clear only the saved scene'}
+        $main=Open-AstraFixture
+        $after=Get-AstraState
+        if ($after.renderer -or $after.phase -ne 'Ready') {throw 'Stopped wallpaper returned on startup'}
+        Write-Output 'Restart, switch, opt-in restore, camera persistence and explicit stop passed.'
     }
-    $null=Invoke-AstraCommand '--quit'
-    if (!$main.WaitForExit(12000) -or $main.ExitCode -ne 0) { throw "Main exit $($main.ExitCode)" }
+    Close-AstraFixture
     $null=Invoke-AstraCommand '--status' 2
     Write-Output 'Single-instance tests passed.'
 } finally {
