@@ -1,6 +1,6 @@
-# How a frame becomes text
+# Astra Engine architecture
 
-Astra separates scene construction, visibility, lighting, character decisions and presentation. It can trace a 3D scene without a display, and a saved character grid can be drawn without a ray tracer. There is no camera plate, background image, screenshot conversion or visible radiance buffer.
+Astra's C++20 core builds the scene, evaluates motion, traces light and selects characters. Its two rendering backends share a scene model and a frame format. The Vulkan backend executes compute shaders with hardware ray queries. The CPU backend builds and traverses its own acceleration structures. Either can produce a complete frame without a display.
 
 ```text
 project + seed + models       camera path + simulation time
@@ -25,22 +25,35 @@ project + seed + models       camera path + simulation time
                         desktop       PNG / video
 ```
 
-## Desktop library
+## Inside the Ring
 
-The WPF app in `apps/studio` owns navigation, saved preferences and the current render session. It does not construct the scene or choose its glyphs.
+The [opening frame](frames/meridian.png) on the project page looks down the spindle of Meridian. The [honeycomb wall](../scenes/orbital-megastructure/cage.cpp) has open cells with modelled rims. Behind it, [eight rotors](../scenes/orbital-megastructure/spindle.cpp) turn in alternating directions at 504-metre intervals. Fly sideways and the near wall slides across the distant machinery.
 
-| Layer | Responsibility |
+| Stage | What happened in this frame |
 | --- | --- |
-| `Data` | Discover built-in and installed manifests, verify packages, load camera metadata and save profiles independently. |
-| `UI` | Present the library, camera contact sheet, preview player, inspection zoom, contextual settings, export and transport controls. |
-| `Runtime` | Turn settings into native arguments, start and supervise a single renderer, pass commands and report state. |
-| Native frontends | Use the same scene, tracer and text output for the viewer, console, live desktop, stills and movies. |
+| [Generate the habitat](../scenes/orbital-megastructure/factory.cpp) | The generator placed 2,726 instances. [Pose evaluation](../engine/scene/world.cpp) selected geometry representing 1,374,448 triangles at this viewpoint. |
+| [Trace paths](../shaders/trace.comp) | The camera sampled a 3 × 4 pattern inside each of 432 × 96 cells. At 32 paths per sample, that launched 15,925,248 primary rays. |
+| [Evaluate lighting](../engine/render/lighting.cpp) | The Vulkan run counted another 25,187,455 secondary rays and 43,226,381 visibility rays, bringing the total to **84,339,084**. |
+| [Choose characters](../shaders/map.comp) | The mapper compared the light pattern in each cell with [measured font masks](../engine/ascii/grid.cpp). This particular shot used 26 distinct characters, including spaces. |
+| [Pack the grid](../engine/ascii/grid.hpp) | Each cell occupies four bytes in memory. One holds the ASCII code and three hold the foreground RGB value. The entire cell array takes **162 KiB**. |
 
-The application previews a scene without a GPU launch. `tools/preview_library.py` asks the native renderer for the glyph masks and packed character streams. The loader checks dimensions, character codes and frame lengths. Only the selected clip advances. An on-demand preview starts the real still renderer with the relevant profile and removes its temporary PNG once loaded. A request revision prevents old work from replacing the image after navigation.
+These counts describe one offline path-traced still on a GeForce RTX 5060 Ti. The live viewer can spend fewer rays per cell and [reuse samples across frames](../shaders/history.comp). The [benchmarks](../benchmarks/README.md) measure live presentation and uncapped throughput separately.
 
-A single Windows library instance accepts commands on a per-user pipe. The renderer runs as a supervised child with a separate connection for live controls and status. Closing or switching waits for that process to exit. A Windows job with kill-on-close bounds the lifetime of child processes if the parent exits unexpectedly. The standalone native tools can also run independently of the shell.
+### Replay the frame
 
-The Explorer host in `apps/desktop/wallpaper.cpp` selects a monitor and attaches behind the icon view. A power and foreground policy controls pacing. It leaves the original Windows background configured. [Desktop behavior](DESKTOP.md#wallpaper) and [test boundaries](TESTING.md) describe the limitations. Standard Windows MP4 exports have a second encoder path through Media Foundation in `engine/platform/win_video.cpp`. Both encoders receive rasterized glyphs.
+The [text file](frames/meridian.txt) preserves the characters and spacing. The [replay file](frames/meridian.grid.json) adds the ink colors, dimensions and font settings. From the repository root after a [Windows release build](BUILD.md), reconstruct the PNG using just the saved grid and the bundled font.
+
+```powershell
+.\.build\release\ascii-render.exe replay --input docs/frames/meridian.grid.json --output replay.png
+```
+
+Substitute [rt64.grid.json](frames/rt64.grid.json) or [selenite.grid.json](frames/selenite.grid.json) to replay the other two images. To generate the Meridian shot from geometry with Vulkan, run the following command. The metadata option saves the text and grid beside the PNG. Driver and hardware differences can affect a fresh trace.
+
+```powershell
+.\.build\release\ascii-render.exe render --config presets/ultra.json --backend vulkan `
+    --width 2160 --height 864 --glyph-width 5 --glyph-height 9 `
+    --exposure 1.73 --contrast 1.34 --metadata --output meridian.png
+```
 
 ## Code map
 
@@ -49,10 +62,11 @@ The Explorer host in `apps/desktop/wallpaper.cpp` selects a monitor and attaches
 | `engine/math`, `engine/core` | Vectors, affine transforms, views, paths, jobs, timing, adaptive quality, memory checks |
 | `engine/geometry`, `engine/assets` | Indexed mesh builders and static model decoding |
 | `engine/scene`, `engine/animation` | Projects, IDs, hierarchy, pose, LOD, path and clearance calculations |
-| `engine/environment` | Air state, shared CPU and GLSL transport routines, snow and botanical meshes |
+| `engine/environment` | Air, mist, waves, hydrology, snow and botanical meshes shared by the scenes |
 | `scenes/rt64` | Observatory, sculpture, terrain, works, vegetation, radar, aircraft, surface ruins and cameras |
 | `scenes/orbital-megastructure` | Meridian's modular factory, drum, spindle, decks, trusses, service railway and cameras |
-| `engine/render` | Renderer submission contract, materials, BRDF and hierarchical light selection |
+| `scenes/crystal-cavern` | Selenite's basin, mineral growth, flooded passages, waterfalls and camera routes |
+| `engine/render` | Renderer submission contract, materials, reflection, refraction and hierarchical light selection |
 | `engine/render/cpu`, `engine/render/vulkan` | CPU reference, hardware ray query backend, memory, acceleration and presentation |
 | `engine/ascii`, `shaders` | Font masks, calibration, sample integration, history and glyph selection on host or GPU |
 | `engine/platform` | Frame limiter, output publication, encoder process and pipes |
@@ -161,6 +175,23 @@ Density uses the calibrated lookup. Edge matching scores directional strokes. Sh
 Previous transforms and the previous view reproject the current surface. Reuse requires matching IDs, a normal dot product of at least 0.91, a depth disagreement within `0.018 × previous depth + 0.002` and a coverage difference no greater than 0.28. Luminance disagreement reduces weight. Cuts, large lens changes, grid changes, material edits and scene replacement clear or invalidate history. Movies with zero circular history fade reuse near the seam. RT-64 pre-rolls and verifies a bounded set of character grids at the same sample times on both sides of a cycle. See [loop construction](WALLPAPER.md#why-the-loops-close).
 
 A 32-bit cell uses its low byte for codes 32 through 126 and the remaining bytes for foreground R, G and B. Terminal output batches changed rows and minimizes color changes. The fallback OpenGL display uses a nearest-sampled alpha atlas and one batched draw of glyph quads. PNG and movie frames start with the same atlas and grid, with no conventional scene layer. The inspector draws its own UI in a different window.
+
+## Desktop library
+
+The WPF app in `apps/studio` owns navigation, saved preferences and the current render session. The native engine owns the 3D scene and every glyph in the rendered view.
+
+| Layer | Responsibility |
+| --- | --- |
+| `Data` | Discover built-in and installed manifests, verify packages, load camera metadata and save profiles independently. |
+| `UI` | Present the library, camera contact sheet, preview player, inspection zoom, contextual settings, export and transport controls. |
+| `Runtime` | Turn settings into native arguments, start and supervise a single renderer, pass commands and report state. |
+| Native frontends | Use the same scene, tracer and text output for the viewer, console, live desktop, stills and movies. |
+
+The application previews a scene without a GPU launch. `tools/preview_library.py` asks the native renderer for the glyph masks and packed character streams. The loader checks dimensions, character codes and frame lengths. Only the selected clip advances. An on-demand preview starts the real still renderer with the relevant profile and removes its temporary PNG once loaded. A request revision prevents old work from replacing the image after navigation.
+
+A single Windows library instance accepts commands on a per-user pipe. The renderer runs as a supervised child with a separate connection for live controls and status. Closing or switching waits for that process to exit. A Windows job with kill-on-close bounds the lifetime of child processes if the parent exits unexpectedly. The standalone native tools can also run independently of the shell.
+
+The Explorer host in `apps/desktop/wallpaper.cpp` selects a monitor and attaches behind the icon view. A power and foreground policy controls pacing. It leaves the original Windows background configured. [Desktop behavior](DESKTOP.md#wallpaper) and [test boundaries](TESTING.md) describe the limitations. Standard Windows MP4 exports have a second encoder path through Media Foundation in `engine/platform/win_video.cpp`. Both encoders receive rasterized glyphs.
 
 ## Performance controls and extension points
 

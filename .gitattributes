@@ -9,6 +9,8 @@
 *.acells binary
 *.grid.json binary
 benchmarks/rt64/frames/*.txt text eol=lf -diff
+# Every space in a saved character grid occupies a column, including the last.
+docs/frames/*.txt text eol=lf whitespace=-blank-at-eol
 *.mp4 binary
 *.ans binary
 gallery/*.txt text eol=lf

@@ -1,35 +1,51 @@
-# Astra
+# Astra Engine
 
-**A desktop library for live, three-dimensional ASCII art.** Fly through a crystal cavern, explore a rotating orbital habitat or cross the snow toward a Soviet radio observatory. Choose a camera, move through the scene or let it play behind your Windows desktop icons.
+**Astra is a custom real-time 3D rendering engine built in C++20.** It traces light through moving worlds and draws every frame using a palette of 95 printable ASCII characters.
 
-**Selenite is included in the 2.1 source build.** [Build the Windows application](#build-from-source) to explore the new cavern. The earlier [Windows 2.0 ZIP](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Windows-x64.zip) includes Meridian and RT-64. [Release notes and checksums](https://github.com/Alfredo12111/AstraEngine/releases/tag/v2.0.0) · [Download the still gallery](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Gallery.zip) · [Camera and export guide](docs/TOUR.md)
+[Download for Windows · 2.0](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Windows-x64.zip) · [Build 2.1 with Selenite](#build-from-source) · [Architecture](docs/ARCHITECTURE.md) · [Benchmarks](benchmarks/README.md) · [Controls](docs/TOUR.md)
 
-![Selenite in the Astra library, looking across a lake at the underground falls](docs/images/cavern.png)
+![Inside Meridian, looking through a honeycomb hull toward a succession of illuminated rings around the spindle](docs/frames/meridian.png)
 
-## Open the library
+**84,339,084 rays. 41,472 characters.** Read *Inside the Ring* as [96 lines of plain text](docs/frames/meridian.txt), [inspect the full-size render](docs/frames/meridian.png) or [replay it from the saved grid](docs/ARCHITECTURE.md#inside-the-ring).
 
-1. Extract the entire Windows ZIP. Quit any earlier Astra instance in the notification area, then **open `Astra.exe`**. Keep the Runtime folder beside it. The desktop runtime, fonts, shaders and scenes are included.
-2. Select a scene. Press **Space** to animate its opening view or **C** to see the available cameras. Click the image and zoom in to read the characters.
-3. Choose **Open viewer** or press **F11** for fullscreen. Drag to look around, travel with **W A S D**, and press **B** to return. **F1** in the library lists the shortcuts.
+## From light to letters
 
-The portable app is unsigned and runs locally without an account or a separate .NET installation. For best performance, use a current graphics driver with Vulkan ray queries. A CPU tracer is available for machines without compatible hardware. Real-time speed depends on resolution, density, lighting and scene complexity.
+A `/` and a `\` can be equally bright. Only one follows the slope of a steel brace. As the habitat turns, Astra has to keep that brace intact while its angle, shadow and reflection all change.
 
-## Three environments, 60 views
+1. **Build the world.** Astra generates meshes, animates assemblies and moves the camera through a 3D scene. The engine measures detail in character rows, so a truss can span the screen up close and shrink to a single stroke from orbit.
+2. **Trace the light.** The Vulkan renderer uses hardware ray queries. A separate multithreaded CPU tracer traverses its own bounding volume hierarchy. Both support direct lighting, reflections and multi-bounce path tracing.
+3. **Track motion.** Astra projects each visible surface back into the previous frame. It checks object identity, depth and surface orientation before reusing light samples, keeping fine details steady as the camera moves.
+4. **Choose the glyph.** The engine measures the ink coverage, shape and stroke direction of the actual font. It matches those shapes to light samples inside each cell, then writes one printable character and one foreground color on black.
 
-### Selenite · Subterranean Crystal Cavern
+The same grid drives the native viewer, terminal, live wallpaper and video encoder. Save it once and you can reconstruct the frame without loading the 3D world again.
 
-Start at **The Confluence**. For a direct flight from shore to falls, open `Selenite.cmd` after building on Windows. Look up at **Cathedral Falls**, follow the river back to its source in **Above the Rapids**, or drift through a submerged arch in **Below the Waterline**. **A Slow Crossing** follows a continuous circuit around the lake. The 24 views include four moving cameras and two close-ups of the same spring at very different scales. [Explore Selenite](docs/CAVERN.md) or [render its print collection](docs/GALLERY.md#selenite-prints).
+[Follow a frame through the source](docs/ARCHITECTURE.md#inside-the-ring) · [Explore the engine modules](docs/ARCHITECTURE.md#code-map) · [Build a scene](docs/SCENES.md)
 
-![The three environments in the Astra library](docs/images/library.png)
+## Three worlds, 60 camera views
 
-| Meridian · Orbital Megastructure | RT-64 · Soviet Brutalist Observatory |
+**Meridian · Orbital Megastructure**
+
+Look down the spindle at eight rotors turning in alternating directions. Fly past maintenance bridges and through the open honeycomb hull, then press **4** to see the entire habitat inside a tilted collector **12.22 km across**. [Six flight paths](docs/TOUR.md#meridian--orbital-megastructure) · [Geometry and rotation](docs/ARCHITECTURE.md#meridian)
+
+| RT-64 · Soviet Brutalist Observatory | Selenite · Subterranean Crystal Cavern |
 | --- | --- |
-| Six paths through the habitat, from the service decks to an exterior orbit. Follow the spindle past maintenance bridges, nested collars and independently rotating machinery. | Thirty cameras across the observatory, radar array, silos, forest and monument. Follow the aircraft through low cloud or look up into the reflector from its service platforms. |
-| Start **Inside the Ring**. Press **4** in the viewer to see the full structure. | Start **The long winter**. Press **J** for the approaching flyover. [Explore the field guide](docs/RT64.md). |
+| ![A radio telescope above a snowy access road as aircraft cross the clouds](docs/frames/rt64.png) | ![Underground falls between blue crystal blades reflected in a lake](docs/frames/selenite.png) |
+| Follow the access road to a 64-metre dish built from **1,824 reflector panels**. Climb behind the dish to see the steelwork or press **J** to bring three aircraft through the low cloud. | Fly through a cavern built from **4.25 million unique triangles**. Follow a glint through a crystal, dive beneath a moving reflection or watch a single drop send a ring across a pool. |
+| [30 views](docs/RT64.md) · [Plain text](docs/frames/rt64.txt) · [Replay grid](docs/frames/rt64.grid.json) | [24 views](docs/CAVERN.md) · [Plain text](docs/frames/selenite.txt) · [Replay grid](docs/frames/selenite.grid.json) |
 
-![RT-64 scene controls and four alternate camera compositions in Astra](docs/images/observatory.png)
+In the [RT-64 flyover benchmark](benchmarks/rt64/README.md#rt-64-launcher), Astra held its **30 fps cap at 3840 × 2160** on a GeForce RTX 5060 Ti. The test used a hidden Vulkan window with a 640 × 216 character grid and averaged [23.17 ms of rendering time per frame](benchmarks/rt64/desktop-live-2160p.json).
 
-Each cell holds one printable ASCII character and a foreground color on black. The engine traces moving geometry and picks glyphs using coverage, light distribution and edge direction. Windows, terminal and file outputs use the same character data. Even the library animations are stored as character grids and font masks.
+## Take the controls
+
+The [Windows 2.0 ZIP](https://github.com/Alfredo12111/AstraEngine/releases/download/v2.0.0/Astra-2.0.0-Windows-x64.zip) includes Meridian and RT-64. [Build 2.1](#build-from-source) for all three environments. After building on Windows, open `Selenite.cmd` for a four-minute flight from the shore to the falls.
+
+1. For the portable version, extract the entire ZIP and keep the Runtime folder beside `Astra.exe`. Quit any earlier Astra instance in the notification area, then launch **Astra.exe**.
+2. Choose a scene. **Space** plays a preview and **C** opens the camera sheet.
+3. Choose **Open viewer** or press **F11** to enter the live 3D scene. Drag to look around, use **W A S D** to fly and **Q / E** to descend or climb. Press **L** to rejoin the camera path or **B** to return to the library.
+
+The portable app is unsigned and includes the desktop runtime. A GPU with Vulkan ray queries gives the best performance. The CPU tracer also runs on machines without compatible graphics hardware. Speed depends on the scene, grid size and rendering settings.
+
+[Release notes and checksums](https://github.com/Alfredo12111/AstraEngine/releases/tag/v2.0.0) · [Desktop guide](docs/DESKTOP.md) · [Selenite print collection](docs/GALLERY.md#selenite-prints)
 
 ## Make a scene your own
 
@@ -41,19 +57,24 @@ Each cell holds one printable ASCII character and a foreground color on black. T
 
 ## Native commands
 
-From the extracted Windows folder, open PowerShell and try the following.
+Run the engine directly from PowerShell in the extracted Windows folder.
 
 ```powershell
 .\Runtime\ascii-render.exe library
-.\Runtime\ascii-render.exe views --scene crystal-cavern
-.\Runtime\ascii-render.exe desktop --scene crystal-cavern --preset tide --quality fine --fullscreen
 .\Runtime\ascii-render.exe views --scene rt64
 .\Runtime\ascii-render.exe terminal --scene rt64 --preset winter
 .\Runtime\ascii-render.exe render --scene orbital-megastructure --preset exterior --width 1920 --height 1080 --output orbit.png --metadata
 .\Runtime\ascii-render.exe replay --input orbit.grid.json --output replay.png
 ```
 
-Use `.\Astra.exe --list | Out-String` to include imported scenes. [Control the open app](docs/DESKTOP.md#control-a-running-library) or see the [native camera and command guide](docs/TOUR.md).
+For Selenite, run these commands from the repository root after [building 2.1](#build-from-source).
+
+```powershell
+.\.build\release\ascii-render.exe views --scene crystal-cavern
+.\.build\release\ascii-render.exe desktop --scene crystal-cavern --preset tide --quality fine --fullscreen
+```
+
+In the extracted Windows folder, use `.\Astra.exe --list | Out-String` to include imported scenes. [Control the open app](docs/DESKTOP.md#control-a-running-library) or see the [native camera and command guide](docs/TOUR.md).
 
 ## Build from source
 

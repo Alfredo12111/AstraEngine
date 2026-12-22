@@ -66,6 +66,9 @@ def shared_files():
                  'docs/RT64.md', 'docs/CAVERN.md', 'benchmarks/rt64/README.md']:
         include(docs, name)
     include(docs, 'gallery/rt64/README.md', 'tools/rt64-gallery.md.in')
+    for scene in ('meridian', 'rt64', 'selenite'):
+        for ext in ('png', 'txt', 'grid.json'):
+            include(docs, f'docs/frames/{scene}.{ext}')
     collect(docs, 'licenses/*.txt', 'licenses/*.md', 'assets/fonts/*.ttf', 'assets/fonts/OFL.txt',
             'assets/models/*.gltf', 'assets/library/*.json', 'assets/library/previews/*/*.agz',
             'assets/library/previews/*/scene.json', 'scenes/*.json', 'presets/*.json', 'benchmarks/*.json',
